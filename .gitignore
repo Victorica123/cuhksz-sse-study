@@ -1,0 +1,9 @@
+# Allowlist: original lectures/homework/personal files stay local.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/5918/
+!/5918/study-guides/
+!/5918/study-guides/2026-midterm/
+!/5918/study-guides/2026-midterm/**

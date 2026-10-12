@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>5918 English Cheat Sheet</title><style>@page{size:A4;margin:7mm}body{font-family:Cambria,Georgia,serif;color:#17242e;background:#e6eaed;margin:0}.page{background:white;width:195mm;min-height:280mm;padding:7mm;margin:8mm auto;break-after:page}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}h1{font:700 14pt Arial;margin:0}h2{font:700 8.4pt Arial;background:#19394c;color:white;padding:2mm}h3{font:700 9.3pt Arial;background:#e8eff1;padding:1mm;margin:2mm 0 1mm}p{line-height:1.16;margin:0 1mm 1.05mm;white-space:pre-wrap}pre{font:8pt Consolas;white-space:pre-wrap}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #acbac3;padding:3px;text-align:center}.sub,footer{font-size:8pt;color:#56616a}footer{margin-top:4mm}@media print{body{background:white}.page{margin:0;padding:0;width:auto;min-height:0}}</style>
+<section class="page"><h1>5918 DATA ANALYSIS / MIDTERM</h1><p class="sub">ENGLISH | FRONT | L2-L7 | Handwritten copy guide</p><div class="cols">
+<div style="font-size:8.4pt"><h2>SQL | L2</h2>
+<h3>01 Semantics &amp; query order</h3>
+<p>Table=bag: duplicates allowed; unordered without ORDER BY. Cardinality=rows; arity=columns. DDL: CREATE/ALTER/DROP; DML: INSERT/UPDATE/DELETE/query.</p>
+<p>Key=minimal unique identifier, possibly composite. Primary key: NOT NULL. Non-NULL foreign key values reference existing keys; may repeat.</p>
+<pre>SELECT [DISTINCT] cols
+FROM R r JOIN S s ON cond
+WHERE row_cond
+GROUP BY group_cols
+HAVING group_cond
+ORDER BY col [ASC|DESC];</pre>
+<p>Logical order: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY. Selection=rows; projection=columns. LIKE: % any length; _ one character. Strings: single quotes; &lt;&gt; not equal.</p>
+<h3>02 Joins, bags &amp; sets</h3>
+<p>INNER: matched only. LEFT: all left rows; unmatched right columns=NULL. RIGHT: reverse; FULL: both sides. No condition → Cartesian product.</p>
+<p>Matching key: a left rows, b right rows → a×b outputs. IN/EXISTS do not multiply outer rows. Projection keeps duplicates.</p>
+<p>LEFT JOIN: right filter in ON preserves unmatched rows; in WHERE may remove them. Unmatched row: COUNT(*)=1, COUNT(right.key)=0.</p>
+<p>UNION/INTERSECT/EXCEPT remove duplicates; ALL multiplicities: a+b / min(a, b) / max(a-b, 0). Same column count, compatible types; compare whole output tuples.</p>
+<p>Any empty input in FROM R, S, T → empty output, even with OR. SAME company in two locations: test company key before projecting city.</p>
+<h3>03 Aggregates, quantifiers &amp; NULL</h3>
+<p>COUNT(*) rows; COUNT(x) non-NULL; COUNT(DISTINCT x) unique non-NULL. SUM/AVG/MIN/MAX ignore NULL. Empty input: COUNT=0, others=NULL.</p>
+<p>WHERE filters rows; HAVING groups. Group nonaggregate SELECT columns; use IDs to separate namesakes. At least n: &gt;=n.</p>
+<pre>SELECT a.id, a.name FROM Author a
+JOIN Wrote w ON a.id=w.author_id
+GROUP BY a.id, a.name
+HAVING COUNT(*)&gt;=10;</pre>
+<p>EXISTS: any row. ANY: at least one; ALL: every comparison. Nonempty, no NULL: x&gt;ALL(Q) ⇔ x&gt;MAX(Q); x&gt;ANY(Q) ⇔ x&gt;MIN(Q). Empty: ANY=F, ALL=T.</p>
+<p>All prices&lt;100 = no counterexample:
+SELECT c.id FROM Company c
+WHERE NOT EXISTS (SELECT 1
+ FROM Product p WHERE p.cid=c.id
+ AND p.price&gt;=100);</p>
+<p>No products also qualifies; add EXISTS to require one. Unknown price unacceptable? Add OR p.price IS NULL to counterexample.</p>
+<p>NULL arithmetic → NULL; comparisons → UNKNOWN(U), even NULL=NULL. Use IS NULL. Filters keep T only. NOT U=U; F AND U=F; T AND U=U; T OR U=T; F OR U=U. NOT IN containing NULL may be U; prefer NOT EXISTS.</p>
+</div>
+<div style="font-size:9.0pt"><h2>SIMILARITY SEARCH | L3/L4</h2>
+<h3>04 Metrics &amp; shingles</h3>
+<p>Metric: d≥0; d=0 iff x=y; symmetry; triangle inequality. L1=Σ|x_i-y_i|; L2=√Σ(x_i-y_i)².</p>
+<p>Jaccard s=|A∩B|/|A∪B|; d=1-s. Binary: #11/(#11+#10+#01); ignore00.</p>
+<p>cosθ=(x·y)/(||x|| ||y||). Lecture distance=angle θ∈[0, π] (or θ/π), not 1-cosθ. cosθ∈[-1, 1], nonnegative vectors∈[0, 1].</p>
+<p>k-shingle: k consecutive tokens, deduplicated set. abcab, k=2 → {ab, bc, ca}. Shingles → MinHash → LSH candidates → exact check.</p>
+<p>All pairs N(N-1)/2, O(N²); single-query brute force O(N). LSH reduces comparisons but may miss neighbors.</p>
+<h3>05 MinHash calculation</h3>
+<p>SAME random permutation for all columns. hπ(C)=first 1 row (or permuted position; be consistent). K independent permutations → K-entry signature.</p>
+<p>M[i, c]=min{h_i(j): column c has 1 at j}; initialize∞; update only at1s.</p>
+<p>P[h(A)=h(B)]=s: first element of A∪B is uniform; collision iff in A∩B.</p>
+<p>s_hat=agreeing entries/K; E[s_hat]=s; longer signatures usually reduce error.</p>
+<p>A={1, 3}, B={2, 3}: (3, 1, 2) → 3/3; (2, 3, 1) → 3/2.</p>
+<h3>06 Banding &amp; amplification</h3>
+<p>K=b·r; b bands, r rows/band. All rows agree (AND) in ≥1 band (OR) → candidate. Separate band bucket tables.</p>
+<p>One row p  →  one band p^r
+No matching band=(1-p^r)^b
+P(candidate)=1-(1-p^r)^b</p>
+<p>MinHash p=s. s≥target: FN=(1-s^r)^b. s&lt;target: FP=1-(1-s^r)^b. Exact check removes FP, not FN.</p>
+<p>Fixed r, b↑ → FP↑, FN↓. Fixed b, r↑ → FP↓, FN↑. Fixed K, r↑ and b↓ → stricter.</p>
+<p>b=20, r=5: s=.8 → FN≈.000356; s=.3 → candidate≈.04749.</p>
+<p>AND_r: p^r; OR_b: 1-(1-p)^b
+AND → OR: 1-(1-p^r)^b
+OR → AND: [1-(1-p)^b]^r
+Cascade in order; hash counts multiply.</p>
+<p>(d1, d2, p1, p2)-sensitive: d&lt;d1 → collision≥p1; d&gt;d2 → ≤p2; no middle guarantee. d1&lt;d2, p1&gt;p2. Amplify p1, p2 separately; keep distance bounds.</p>
+<p>MinHash: (d1, d2, 1-d1, 1-d2). Nontrivial f(t)=t separates increasing/decreasing p under repeated amplification.</p>
+<h3>07 Other LSH families</h3>
+<p>Hyperplanes: h_v(x)=+1 if v·x≥0, else-1. Uniform random direction: P(same)=1-θ/π; 60° → 2/3. Amplify ±1 signatures.</p>
+<p>Angular family: (d1, d2, 1-d1/π, 1-d2/π), radians; if d=θ/π, p=1-d.</p>
+<p>Euclidean: random-line projection → width-a bins. Nearby points may cross boundaries; distant points may project close. Lecture 2D family: (a/2, 2a, 1/2, 1/3), then amplify.</p>
+</div>
+<div style="font-size:8.5pt"><h2>ML &amp; EVALUATION | L5</h2>
+<h3>08 Learning &amp; model distinctions</h3>
+<p>Experience E improves performance P on task T. Supervised: (x, y); unsupervised: x only; RL: interaction/rewards.</p>
+<p>Regression: continuous y_hat=w·x+b. Classification: discrete, argmax_k P(y=k|x). Logistic classification: p=1/(1+e^(-z)), z=w·x+b.</p>
+<p>KNN: k nearest; vote for class, mean for regression; nonparametric/instance-based. SVM: maximum margin; boundary distance |w·x+b|/||w||; kernel implicit inner product; slack permits violations.</p>
+<p>DT: node tests → leaf prediction; RF: many random trees, vote/average. CNN: local connections/shared weights.</p>
+<p>Classification: image label; localization: one box; detection: boxes+labels; segmentation: pixel labels.</p>
+<h3>09 Confusion matrix &amp; metrics</h3>
+<table><tr><th></th><th>Actual +</th><th>Actual -</th></tr><tr><th>Predict +</th><td>TP</td><td>FP</td></tr><tr><th>Predict -</th><td>FN</td><td>TN</td></tr></table>
+<p>N=TP+FP+FN+TN; P=TP+FN, Q=TN+FP. FP=false alarm/Type I; FN=miss/Type II.</p>
+<p>Accuracy=(TP+TN)/N
+Precision=TP/(TP+FP)
+Recall=Sensitivity=TP/(TP+FN)
+Specificity=TN/(TN+FP)
+FPR=FP/(FP+TN)=1-Specificity
+FNR=FN/(TP+FN)=1-Recall</p>
+<p>F1=2·Prec·Rec/(Prec+Rec)
+  =2TP/(2TP+FP+FN)
+IoU=TP/(TP+FP+FN)
+mIoU=mean of per-class IoUs
+F1=2IoU/(1+IoU) (same positive class)</p>
+<p>TP9, TN8, FP2, FN1 → Acc.85, Prec.818, Rec.9, Spec.8, F1.857, IoU.75.</p>
+<p>Prevalence π=P/N; majority baseline Acc=max(π, 1-π). Zero denominator: follow question.</p>
+<h3>10 Thresholds, ROC &amp; PR</h3>
+<p>Positive if score≥τ. τ↑: TP/FP cannot rise; FN/TN cannot fall; recall↓/same, specificity↑/same. Precision/accuracy not necessarily monotonic.</p>
+<p>Sort scores descending; start all negative. Move ties together: positive → TP++/FN--; negative → FP++/TN--.</p>
+<p>Standard ROC: x=FPR, y=TPR, ideal(0, 1). Lecture rotated ROC uses Sen/Spec; inspect axes.</p>
+<p>AUROC=P(pos&gt;neg)+.5P(tie). Perfect1, random.5. Trapezoids: ΣΔx·(y_i+y_(i+1))/2.</p>
+<p>PR: x=recall, y=precision. All-positive predictions → recall1, precisionπ. Random reference≈π; actual precision may be lower.</p>
+<p>AUPRC integrates over recall; use specified interpolation. Prevalence changes: ROC unchanged if class-conditional scores unchanged; PR baseline changes. High accuracy may be majority guessing.</p>
+<h3>11 Calculation checks</h3>
+<p>Check axes, total N, denominators. Threshold changes preserve actual-class totals; ties move together. LSH FP/FN above are conditional on s, not overall rates.</p>
+</div>
+</div><footer>Editable study version; use the verified PDF for exact two-page A4 layout.</footer></section>
+<section class="page"><h1>5918 DATA ANALYSIS / MIDTERM</h1><p class="sub">ENGLISH | BACK | L2-L7 | Handwritten copy guide</p><div class="cols">
+<div style="font-size:8.9pt"><h2>CNN &amp; OPTIMIZATION | L5</h2>
+<h3>12 Shapes &amp; parameters</h3>
+<p>Local receptive fields reduce connections. Weights shared across positions; one filter → one output channel.</p>
+<p>O=floor((I+2P-K)/S)+1
+I=input, P=padding per side, K=kernel, S=stride. H/W separately; dilation1.</p>
+<p>Conv params=(K_h K_w C_in+1)C_out, with bias; FC=(n_in+1)n_out. Conv params independent of output H/W.</p>
+<p>32×32×3, K3, P1, S2, 16 filters → 16×16×16; params448.</p>
+<p>Patch×kernel, sum over space/channels, +bias. Usual CNN kernels not flipped; follow convention.</p>
+<p>Pooling: max/mean per channel, no learned weights, preserves channels. Conv translation-equivariant; pooling gives local robustness.</p>
+<h3>13 Activations &amp; backprop</h3>
+<p>ReLU=max(0, z): derivative1(z&gt;0), 0(z&lt;0). σ=1/(1+e^(-z)); σ′=σ(1-σ); tanh′=1-tanh².</p>
+<p>No nonlinear activation → stacked affine layers collapse. Saturation → small sigmoid/tanh gradients; negative ReLU → zero.</p>
+<p>∂L/∂w=Σ_j(∂L/∂z_j)(∂z_j/∂w). Shared weights: sum all position contributions.</p>
+<p>Max pool: gradient to argmax; average pool: equally distribute; overlapping windows: add.</p>
+<h3>14 Normalization</h3>
+<p>x_norm=(x-μ)/√(v+ε); y=γx_norm+β. Learned γ, β. N×C×H×W statistics: BN: N, H, W; LN: C, H, W; IN: H, W; GN: group C, H, W per sample.</p>
+<p>BN uses batch stats, usually running stats at inference. LN/IN/GN do not aggregate across samples.</p>
+<h3>15 Initialization &amp; updates</h3>
+<p>Zero hidden weights → symmetry. Random initialization breaks it. Xavier Var(w)≈1/n_in(tanh); He≈2/n_in(ReLU). std=√Var.</p>
+<p>J=Σ_iℓ_i; W_next=W-ηg. SGD: one ∇ℓ; mini-batch: g=Σ_B∇ℓ_i/|B|.</p>
+<p>Momentum (lecture):
+W_next=W-ηg+α(W-W_prev)
+Accelerates consistent directions; damps oscillations.</p>
+<p>Adagrad: s←s+g²
+W←W-ηg/(√s+ε)
+RMSprop: s←βs+(1-β)g²
+Same update; forgets old gradients.</p>
+<p>Adam (lecture simplified):
+m←β1m+(1-β1)g
+s←β2s+(1-β2)g²
+W←W-ηm/(√s+ε)
+β1=.9, β2=.999; standard version bias-corrects.</p>
+<p>Large η → oscillation/divergence; small → slow. Reduce on loss plateau. NN nonconvex: no global guarantee. Mini-batch stabilizes/parallelizes. Clip exploding gradients; pretrain/fine-tune. Backprop computes gradients; optimizer updates weights.</p>
+</div>
+<div style="font-size:8.9pt"><h2>CLUSTERING | L6</h2>
+<h3>16 Hierarchical clustering</h3>
+<p>Unlabeled: close within clusters, far between. High dimensions: volume f → side f^(1/d); .001^(1/10)=.501.</p>
+<p>Agglomerative: one point/cluster → merge nearest → update → stop at k/threshold. Divisive: recursively split.</p>
+<p>Centroid μ=Σx/|C|, may be artificial. Merged μ=(n_Aμ_A+n_Bμ_B)/(n_A+n_B).</p>
+<p>Clustroid: EXISTING point minimizing sum/max/squared distances. Lecture: argmin_(c∈C)Σ_(x∈C)d(x, c)².</p>
+<p>Single-link: min cross-distance; average-link: cross sum/(|A||B|); centroid-link: d(μ_A, μ_B). Recompute after merging.</p>
+<p>Cohesion: diameter/mean distance. Stop: k, diameter too large, density too low, quality drop. Single-link may chain; centroid-link may fail on concentric clusters.</p>
+<h3>17 k-means / Lloyd</h3>
+<p>SSE=Σ_jΣ_(x∈C_j)||x-μ_j||². Given k, Euclidean; global optimum NP-hard. Lloyd: initialize → assign ALL points → update ALL means → repeat until stable.</p>
+<p>{0, 2, 8, 10}, centers0, 8 → {0, 2}/{8, 10} → means1, 9; SSE4.</p>
+<p>SSE nonincreasing; local optimum possible. Sensitive to initial centers, scale, outliers; compact clusters; true Gaussian not required.</p>
+<p>k-means++: first random; then sample ∝D(x)², nearest chosen-center distance. Choose k by elbow; k=N gives SSE0.</p>
+<h3>18 BFR: summaries &amp; batches</h3>
+<p>Disk data; Gaussian, axis-aligned clusters; unequal σ allowed. Summary N, SUM, SUMSQ: 2d+1 values.</p>
+<p>μ_i=SUM_i/N
+σ_i²=SUMSQ_i/N-μ_i²
+MD=√Σ_i[(x_i-μ_i)/σ_i]²</p>
+<p>DS: assigned final cluster, summarized. CS: compact group, not final-assigned, summarized. RS: isolated pending points, raw coordinates. Discard raw points only.</p>
+<p>Batch: close → DS; remaining+RS → CS/RS; merge compatible groups; update. Last round: lecture assigns leftovers to nearest final cluster.</p>
+<p>Merge N, SUM, SUMSQ by ADDITION, recompute μ, σ². MD threshold per question (lecture2√d); CS merge by combined variance.</p>
+<p>N2, SUM(4, 6), SUMSQ(10, 20) → μ(2, 3), σ²(1, 1); x(3, 5) → MD√5. Divide by σ THEN square; handle σ0 as specified.</p>
+<h3>19 CURE: representatives</h3>
+<p>Euclidean, given k, complex shapes. Sample → hierarchical clusters → dispersed representatives → shrink toward centroid → merge nearest representatives. Rescan: assign by nearest representative.</p>
+<p>r′=(1-α)r+αμ. Distance=min representative distance. r(0, 0), μ(10, 5), α.2 → r′(2, 1).</p>
+<p>k-means: one center; BFR: Gaussian/axis-aligned/summaries/MD; CURE: multiple shrunken representatives.</p>
+</div>
+<div style="font-size:9.0pt"><h2>DIMENSIONALITY REDUCTION | L7</h2>
+<h3>20 SVD: dimensions &amp; solution</h3>
+<p>A: m×n, rankρ; A=UΣV^T. U: m×ρ; Σ: ρ×ρ; V: n×ρ. U^TU=V^TV=I; σ1≥…≥σρ&gt;0.</p>
+<p>A=Σ_i σ_i u_i v_i^T. Rank=#nonzeroσ. U/V: left/right singular vectors; σ: factor strength.</p>
+<p>A^TA=VΣ²V^T; AA^T=UΣ²U^T
+A^TA v_i=λ_i v_i
+σ_i=√λ_i; u_i=Av_i/σ_i (σ_i&gt;0)</p>
+<p>A^TA → det(M-λI)=0 → sort λ → unit v → √λ → Av/σ → check reconstruction.</p>
+<p>M=[[a, b], [b, c]]:
+λ±=(a+c±√((a-c)²+4b²))/2
+Solve(M-λI)v=0, normalize.</p>
+<p>Power: x_next=Mx/||Mx||; λ=x^TMx(unit x). Deflation: M←M-λxx^T. Largest |λ| generally; A^TA semidefinite → largest λ.</p>
+<p>σ unique; paired u/v signs may flip; repeated σ allow basis rotations.</p>
+<h3>21 Truncation, error &amp; projection</h3>
+<p>A_k=U_kΣ_kV_k^T
+   =Σ_(i=1..k)σ_i u_i v_i^T
+Keep k largest σ.</p>
+<p>||A||_F=√Σ_ij A_ij²
+||A-A_k||_F²=Σ_(i&gt;k)σ_i²
+||A-A_k||_F=√Σ_(i&gt;k)σ_i²
+Minimum Frobenius error, rank≤k.</p>
+<p>Energy=Σσ²; retain ratio=Σ_(i≤k)σ_i²/Σσ². Smallest k meeting target, e.g.90%; use SQUARED σ.</p>
+<p>σ(4, 3, 1) → energy26; k1: .615, k2: .962; rank2 error1, relative squared error1/26.</p>
+<p>Z=AV_k=U_kΣ_k(m×k). New ROW q → z=qV_k → reconstruct zV_k^T; COLUMN q → V_k^Tq.</p>
+<p>q(5, 0, 0, 0, 0), first V_k row(.56, .12) → z(2.8, .6). Coordinates UΣ, not U.</p>
+<p>Optimal low-rank, orthogonal, dense, hard to interpret; storage≈k(m+n+1). Uncentered SVD need not maximize variance.</p>
+<h3>22 CUR &amp; pseudoinverse</h3>
+<p>A≈C U_CUR R. C: m×c; R: r×n; intersection W: r×c; U_CUR=W^+: c×r. Different U from SVD.</p>
+<p>W=XZY^T → W^+=Y Z^+ X^T. Nonzeroσ → 1/σ; zero stays0; swap vectors. Invertible square W: W^+=W^(-1). diag(2, 0)^+=diag(.5, 0).</p>
+<p>Column importance I_j=Σ_i A_ij²; p_j=I_j/||A||_F²; rows likewise. With replacement: duplicates possible.</p>
+<p>Scaling: c column draws → A[: , j]/√(c p_j); r row draws → A[i, : ]/√(r q_i). W intersection needs consistent scaling.</p>
+<p>[3, 4, 5]/[3, 0, 1] → importance50/10 → p5/6, 1/6.</p>
+<p>SVD: synthetic orthogonal basis, optimal error. CUR: actual rows/columns, interpretable, sparse if input sparse; duplicates, nonorthogonality possible.</p>
+<h3>23 Matrix checks</h3>
+<p>Check dimensions; σ=√λ; sort then truncate; coordinates UΣ; error vs squared error; swap vectors in pseudoinverse.</p>
+</div>
+</div><footer>Editable study version; use the verified PDF for exact two-page A4 layout.</footer></section>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>5918 A4 双面手抄参考稿</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#ddd;color:#16202b;font-family:SimSun,'Noto Serif CJK SC',serif}
+.page{width:210mm;min-height:297mm;background:white;margin:8mm auto;padding:7.4mm;break-after:page}
+header{display:flex;justify-content:space-between;align-items:center}h1{font:700 15pt Arial;margin:0}header span{font-size:8pt}.sub{font-size:8pt;margin:3mm 0 4mm}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3.9mm}.column{min-width:0}h2{font:700 9pt SimHei,sans-serif;background:#19394c;color:white;padding:2mm;margin:0 0 1.5mm;border-radius:1mm}
+h3{font-family:SimHei,sans-serif;background:#e8eff1;padding:1mm 1.7mm;margin:1.4mm 0 1.2mm;line-height:1.2}p{margin:0 1.7mm .92mm;line-height:1.18;overflow-wrap:anywhere;white-space:pre-wrap}
+footer{font-size:7.3pt;color:#555;margin-top:3mm}@media print{body{background:white}.page{margin:0;box-shadow:none}}@media screen{.page{box-shadow:0 2px 16px #999}}
+</style>
+<section class="page"><header><h1>5918 DATA ANALYSIS / MIDTERM</h1><span>正面 · 1/2</span></header><div class="sub">L2-L7 · 手抄参考稿 · 2026-10-29 15:30-17:00 · 一张 A4 双面手写</div><div class="cols">
+<div class="column" style="font-size:8.3pt"><h2>SQL · L2</h2>
+<h3 style="font-size:9.3pt">01 语义与基本查询</h3>
+<p>表默认 bag：可重复；无 ORDER BY 则无顺序。cardinality=行数；arity=列数。DDL: CREATE/ALTER/DROP；DML: INSERT/UPDATE/DELETE/查询。</p>
+<p>key=最小唯一标识，可复合；一个 PRIMARY KEY，非NULL。FK 的非NULL值须引用已有键，FK 可重复。</p>
+<p>SELECT [DISTINCT] cols
+FROM R r JOIN S s ON cond
+WHERE row_cond
+GROUP BY group_cols
+HAVING group_cond
+ORDER BY col [ASC|DESC];</p>
+<p>逻辑顺序：FROM/JOIN→WHERE→GROUP BY→HAVING→SELECT→DISTINCT→ORDER BY。选择筛行；投影选列。</p>
+<p>LIKE：%=任意长度（可空）；_=一个字符。字符串单引号；&lt;&gt;不等。</p>
+<h3 style="font-size:9.3pt">02 JOIN、重复与集合</h3>
+<p>INNER：匹配行；LEFT：全左行，右无匹配补NULL；RIGHT 类推；FULL 两边保留。无条件JOIN=笛卡尔积。</p>
+<p>同一键左a行、右b行→a×b行。投影保留重复；IN/EXISTS 不因子查询多个匹配复制外层行。</p>
+<p>LEFT JOIN 右表条件放ON 可保留无匹配左行；放WHERE 可能滤掉NULL行。无匹配行 COUNT(*)=1，COUNT(s.key)=0。</p>
+<p>UNION/INTERSECT/EXCEPT 默认去重；ALL 保留重复。两边同列数、对应类型兼容，按整个输出元组运算。ALL计数：并a+b，交min(a,b)，差max(a-b,0)。</p>
+<p>陷阱：FROM R,S,T 中任一表空→结果空，即使用OR。“同一公司两地有工厂”：先按公司key判定，再投影城市；交城市会误合并公司。</p>
+<h3 style="font-size:9.3pt">03 聚合、量词、NULL</h3>
+<p>COUNT(*)数行；COUNT(x)数非NULL；COUNT(DISTINCT x)数不同非NULL。SUM/AVG/MIN/MAX忽略NULL；空输入COUNT=0，其余=NULL。</p>
+<p>WHERE筛行；HAVING筛组。非聚合SELECT列应在GROUP BY；实体按唯一id分组，勿只用姓名。at least n：&gt;=n。</p>
+<p>SELECT a.id,a.name FROM Author a
+JOIN Wrote w ON a.id=w.author_id
+GROUP BY a.id,a.name
+HAVING COUNT(*)&gt;=10;</p>
+<p>EXISTS(Q)：有行；ANY：至少一个；ALL：每个。非空无NULL：x&gt;ALL(Q)⇔x&gt;MAX(Q)，x&gt;ANY(Q)⇔x&gt;MIN(Q)。空集ANY=F，ALL=T。</p>
+<p>“全部价格&lt;100”=无反例：
+SELECT c.id FROM Company c
+WHERE NOT EXISTS (SELECT 1
+ FROM Product p WHERE p.cid=c.id
+ AND p.price&gt;=100);</p>
+<p>无产品公司也入选；要求有产品加EXISTS。NULL价格不算合格时，反例加 OR p.price IS NULL。</p>
+<p>NULL算术→NULL；普通比较含NULL→U(UNKNOWN)；用IS NULL。WHERE/HAVING只留T。NOT U=U；F AND U=F；T AND U=U；T OR U=T；F OR U=U。</p>
+<p>NOT IN含NULL可得到U；优先相关NOT EXISTS。EXISTS只看有无行，不看SELECT值。</p>
+</div>
+<div class="column" style="font-size:8.3pt"><h2>SIMILARITY SEARCH · L3/L4</h2>
+<h3 style="font-size:9.3pt">04 距离与表示</h3>
+<p>metric：d≥0；d=0 iff x=y；对称；三角不等式。L1=Σ|x_i-y_i|；L2=√Σ(x_i-y_i)²。</p>
+<p>Jaccard s=|A∩B|/|A∪B|；d_J=1-s。二值列：s=#11/(#11+#10+#01)，00不计。</p>
+<p>cosθ=(x·y)/(||x|| ||y||)。课件角距离 θ=arccos(cosθ)∈[0,π]，可除π；cosθ∈[-1,1]，非负向量∈[0,1]。θ≠1-cosθ。</p>
+<p>k-shingle：连续k个字符/词，集合去重。abcab,k=2→{ab,bc,ca}。shingle→MinHash→LSH候选→精确验证。</p>
+<p>全对 N(N-1)/2，O(N²)；单查询暴力O(N)。LSH减少候选但可漏检，成本取决于桶及候选数。</p>
+<h3 style="font-size:9.3pt">05 MinHash 手算</h3>
+<p>同次随机排列用于所有列；hπ(C)=排列后首个1的行（或排列位置，保持一致）。K次独立排列→K维签名。</p>
+<p>行哈希：M[i,c]=min{h_i(j):该列第j行为1}；初值∞，只扫1更新最小值。</p>
+<p>Pr[h(A)=h(B)]=s；理由：A∪B中首个元素等概率，首个相同 iff 属于A∩B。</p>
+<p>ŝ=签名相同位置数/K，E[ŝ]=s；长签名误差通常更小，但不是精确s。</p>
+<p>例 A={1,3},B={2,3}；排列(3,1,2)首个均3；(2,3,1)首个分别3、2。</p>
+<h3 style="font-size:9.3pt">06 Banding 与概率放大</h3>
+<p>K=b·r：b bands，每band r rows；band内全相同(AND)，任一band匹配(OR)→candidate。不同band各用桶表。</p>
+<p>单行p→单band p^r
+无band匹配=(1-p^r)^b
+P(candidate)=1-(1-p^r)^b</p>
+<p>MinHash代p=s。给定s≥题设阈值：FN=(1-s^r)^b；s&lt;阈值：FP=1-(1-s^r)^b。精确验证除FP，找不回FN。</p>
+<p>固定r，b↑：候选↑、FN↓、FP↑；固定b，r↑：候选↓、FN↑、FP↓。固定K时r↑、b↓更严格。</p>
+<p>b=20,r=5：s=.8→FN≈.000356；s=.3→候选≈.04749。先s^r，再补概率，再^b，最后补概率。</p>
+<p>AND_r：p^r；OR_b：1-(1-p)^b。
+AND→OR：1-(1-p^r)^b
+OR→AND：[1-(1-p)^b]^r
+级联顺序代入；原函数数相乘。</p>
+<p>(d1,d2,p1,p2)-sensitive：d&lt;d1→碰撞≥p1；d&gt;d2→碰撞≤p2；中间无保证。d1&lt;d2,p1&gt;p2；放大时p1,p2分别代公式，距离界不变。</p>
+<p>MinHash族：(d1,d2,1-d1,1-d2)。重复放大分界为非平凡 f(t)=t；其上p提高，其下p降低。</p>
+<h3 style="font-size:9.3pt">07 其他 LSH</h3>
+<p>Random hyperplanes：h_v(x)=+1 若v·x≥0，否则-1。均匀方向P(同号)=1-θ/π；60°→2/3。±1签名再AND/OR。</p>
+<p>角距离族：(d1,d2,1-d1/π,1-d2/π)。弧度代入；若角已除π则p=1-d。</p>
+<p>Euclidean：随机直线投影→宽a的桶；近点可跨桶，远点可投影到同桶。课件二维模型：(a/2,2a,1/2,1/3)-sensitive，再放大。</p>
+</div>
+<div class="column" style="font-size:8.3pt"><h2>ML BASICS &amp; METRICS · L5</h2>
+<h3 style="font-size:9.3pt">08 学习与模型辨析</h3>
+<p>学习：经验E改善任务T的性能P。Supervised有(x,y)；unsupervised只有x；RL通过交互奖励学策略。</p>
+<p>Regression连续输出 ŷ=w·x+b；classification离散类，ŷ=argmax_k P(y=k|x)。Logistic常用于分类：p=1/(1+e^(-z))，z=w·x+b。</p>
+<p>KNN：k近邻，分类投票/回归均值；非参数、实例式。SVM：最大间隔，点到边界 |w·x+b|/||w||；support vectors靠近边界；kernel隐式高维内积，slack允许违规。</p>
+<p>DT：条件分支→叶子预测；RF：随机多树，分类投票/回归均值。CNN：局部连接+共享权重。</p>
+<p>图像分类=整图类；localization=单物体框；detection=多框+类别；segmentation=逐像素类。</p>
+<h3 style="font-size:9.3pt">09 混淆矩阵：先标轴</h3>
+<p>           真正类  真负类
+预测正类     TP     FP
+预测负类     FN     TN</p>
+<p>N=TP+FP+FN+TN；真正类P=TP+FN，真负类Q=TN+FP。FP误报/Type I；FN漏报/Type II。</p>
+<p>Acc=(TP+TN)/N
+Precision=TP/(TP+FP)
+Recall=Sensitivity=TP/(TP+FN)
+Specificity=TN/(TN+FP)
+FPR=FP/(FP+TN)=1-Specificity
+FNR=FN/(TP+FN)=1-Recall</p>
+<p>F1=2·Prec·Rec/(Prec+Rec)
+  =2TP/(2TP+FP+FN)
+IoU=TP/(TP+FP+FN)
+mIoU=Σ各类别IoU/类别数
+F1=2IoU/(1+IoU)（同正类）</p>
+<p>例 TP=9,TN=8,FP=2,FN=1：Acc=.85；Prec=9/11=.818；Rec=.9；Spec=.8；F1=.857；IoU=.75。</p>
+<p>prevalence π=P/N；恒猜多数类Acc=max(π,1-π)。分母0时按题设处理，可能未定义。</p>
+<h3 style="font-size:9.3pt">10 阈值、ROC、PR</h3>
+<p>分数≥τ判正。τ↑：TP、FP不增；FN、TN不减；Recall不增、Specificity不减。Precision/Acc不必单调。</p>
+<p>扫阈值：按分数降序，起始全负TP=FP=0；同分组一起纳入；正样本TP++/FN--，负样本FP++/TN--。</p>
+<p>standard ROC：x=FPR,y=TPR，理想(0,1)；课件rotated ROC用Sen/Spec，先认轴。</p>
+<p>AUROC=P(正分数&gt;负分数)+.5P(同分)，完美1，随机.5。梯形面积 ΣΔx·(y_i+y_(i+1))/2。</p>
+<p>PR：x=Recall,y=Precision。全判正→Recall=1,Prec=π；随机排序baseline≈π，但实际Prec可低于π。正类稀少时重点看PR。</p>
+<p>AUPRC对Recall积分；按题设插值。类别比例不变类内排序时ROC可保持；PR baseline随π改变。高Acc可能只是多数类恒猜。</p>
+<h3 style="font-size:9.3pt">11 做题快速检查</h3>
+<p>先标真实/预测轴→四格求和N→写分母→算指标。阈值变化列和固定；同分一起移动。LSH的FN/FP是给定s的条件概率，非总错误率。</p>
+</div>
+</div><footer>按课件制作；勘误与来源见附带说明。可编辑此 HTML；打印以已核验的 PDF 为准。</footer></section>
+<section class="page"><header><h1>5918 DATA ANALYSIS / MIDTERM</h1><span>背面 · 2/2</span></header><div class="sub">L2-L7 · 手抄参考稿 · 2026-10-29 15:30-17:00 · 一张 A4 双面手写</div><div class="cols">
+<div class="column" style="font-size:8.4pt"><h2>CNN &amp; OPTIMIZATION · L5</h2>
+<h3 style="font-size:9.4pt">12 卷积形状与参数</h3>
+<p>局部连接减少连接数；filter各位置共享权重；一个filter→一个输出通道。深层感受野通常更大。</p>
+<p>O=floor((I+2P-K)/S)+1
+I输入，P每侧padding，K核，S步长；H,W分别算，dilation=1。</p>
+<p>Conv2D参数=(K_h K_w C_in+1)C_out（含bias）；FC=(n_in+1)n_out。卷积参数与输出空间尺寸无关。</p>
+<p>32×32×3，K=3,P=1,S=2，16 filters：输出16×16×16；参数(27+1)·16=448。</p>
+<p>卷积：patch与核逐项乘求和+b，多通道再跨通道求和。常见CNN不翻核；按题设约定。</p>
+<p>Pooling逐通道max/avg，无训练权重、不改通道数；空间公式同上。卷积translation equivariance（平移→图平移）；pooling提供局部平移鲁棒性。</p>
+<h3 style="font-size:9.4pt">13 激活与反向传播</h3>
+<p>ReLU=max(0,z)，正区导数1、负区0；σ(z)=1/(1+e^(-z))，σ′=σ(1-σ)；tanh′=1-tanh²。</p>
+<p>无非线性激活，多层仿射等价一层；sigmoid/tanh饱和→梯度小，ReLU负区梯度0。</p>
+<p>链式法则：∂L/∂w=Σ_j (∂L/∂z_j)(∂z_j/∂w)。共享权重梯度=所有使用位置贡献之和。</p>
+<p>Max pool反传只到max位置（同值按约定）；avg pool窗口内均分；重叠窗口梯度相加。</p>
+<h3 style="font-size:9.4pt">14 Normalization</h3>
+<p>x̂=(x-μ)/√(v+ε)，y=γx̂+β；γ,β可学。对N×C×H×W，统计轴：BN:N,H,W；LN:C,H,W；IN:H,W；GN:每样本组内C,H,W。</p>
+<p>BN跨样本，推理通常用running统计；LN/IN/GN不跨样本。归一化后仍可γ缩放、β平移。</p>
+<h3 style="font-size:9.4pt">15 初始化与优化</h3>
+<p>隐藏权重全0→神经元对称；随机破对称。课件简式：Xavier Var(w)≈1/n_in（tanh）；He≈2/n_in（ReLU）；std=√Var。</p>
+<p>J=Σ_i ℓ_i；W_next=W-ηg。SGD:g=单样本∇ℓ；mini-batch:g=Σ_B∇ℓ_i/|B|。</p>
+<p>Momentum（课件）：
+W_next=W-ηg+α(W-W_prev)
+方向一致加速，反复方向减振。</p>
+<p>Adagrad:s←s+g²；
+W←W-ηg/(√s+ε)
+RMSprop:s←βs+(1-β)g²
+（忘记旧梯度，更新式同上）。</p>
+<p>Adam课件简式：
+m←β1m+(1-β1)g
+s←β2s+(1-β2)g²
+W←W-ηm/(√s+ε)
+β1=.9,β2=.999；标准版还偏差修正。</p>
+<p>η大可振荡/发散，小则慢；监测loss，停滞可降η。NN非凸，无全局保证；mini-batch较稳、便并行。梯度爆炸可clipping；pretrain再fine-tune。backprop算梯度，optimizer更新。</p>
+</div>
+<div class="column" style="font-size:8.4pt"><h2>CLUSTERING · L6</h2>
+<h3 style="font-size:9.4pt">16 高维与层次聚类</h3>
+<p>无标签，簇内近簇间远。高维覆盖体积分数f→边长f^(1/d)；f=.001,d=10→.501。</p>
+<p>Agglomerative：每点一簇→合最近两簇→更新距离→到k/阈值；divisive：一大簇递归拆分。</p>
+<p>Centroid μ=Σx/|C|，可非已有点。合并中心 μ=(n_Aμ_A+n_Bμ_B)/(n_A+n_B)。</p>
+<p>Clustroid为已有点；按题设min sum / min max / min sum squared distance。课件 c*=argmin_(c∈C)Σ_(x∈C)d(x,c)²。</p>
+<p>single-link=min跨簇距离；average-link=跨簇距离和/(|A||B|)；centroid-link=d(μ_A,μ_B)。每次合并重算。</p>
+<p>cohesion：diameter=max簇内两点距离，或平均距离。停止k/直径阈值/密度低/质量骤降。Single-link可chaining；centroid-link易误并同心簇。</p>
+<h3 style="font-size:9.4pt">17 k-means / Lloyd</h3>
+<p>SSE=Σ_jΣ_(x∈C_j)||x-μ_j||²，给k、Euclidean；全局最优NP-hard。Lloyd近似：选中心→统一分配最近簇→各簇均值更新→重复至稳定。</p>
+<p>例{0,2,8,10}，初中心0,8→{0,2}/{8,10}→中心1,9，稳定；SSE=4。先全分配再全更新。</p>
+<p>SSE每步不增，可能局部最优；依赖初值、尺度、离群点；适合紧凑簇，不必真高斯。</p>
+<p>k-means++：首中心随机，其后按D(x)²比例抽，D为到最近已选中心距离。选k用elbow；k=N可令SSE=0，不能只追最小误差。</p>
+<h3 style="font-size:9.4pt">18 BFR：批读 + 统计量</h3>
+<p>BFR磁盘分批；Gaussian、轴对齐簇，各维σ可不同。每簇摘要N,SUM,SUMSQ，共2d+1数。</p>
+<p>μ_i=SUM_i/N
+σ_i²=SUMSQ_i/N-μ_i²
+MD(x)=√Σ_i[(x_i-μ_i)/σ_i]²</p>
+<p>DS：已归最终簇，用摘要；CS：紧凑但未归最终簇，也用摘要；RS：孤立待定，留原点。discard仅丢原始坐标。</p>
+<p>每批：近中心→DS；剩余+旧RS聚类→CS/RS；合并适合子簇，更新摘要；最后按课件并至最近最终簇。</p>
+<p>合并N、SUM、SUMSQ分别相加，再算μ,σ²；不直接平均方差。MD按题给阈值（课件例2√d）；CS合并可按新方差阈值。</p>
+<p>N=2,SUM=(4,6),SUMSQ=(10,20)→μ=(2,3),σ²=(1,1)；x=(3,5)→MD=√5。先除σ再平方；σ=0按题设处理。</p>
+<h3 style="font-size:9.4pt">19 CURE：多个代表点</h3>
+<p>CURE：Euclidean，给k，允许复杂形状。抽样→层次聚类→选分散代表点→向centroid收缩α→按最近代表点合并；第二遍全数据按最近代表点归簇。</p>
+<p>r′=(1-α)r+αμ；簇间距=min代表点距。r=(0,0),μ=(10,5),α=.2→r′=(2,1)。</p>
+<p>k-means：一个中心；BFR：高斯轴对齐+摘要+MD；CURE：多个收缩代表点。</p>
+</div>
+<div class="column" style="font-size:8.1pt"><h2>DIMENSIONALITY REDUCTION · L7</h2>
+<h3 style="font-size:9.1pt">20 SVD：维度与求解</h3>
+<p>A:m×n，rankρ；compact A=UΣV^T。U:m×ρ，Σ:ρ×ρ，V:n×ρ；U^TU=V^TV=I；σ1≥…≥σρ&gt;0。</p>
+<p>A=Σ_i σ_i u_i v_i^T；rank=非零σ个数。U/V左/右奇异向量；σ=概念强度。</p>
+<p>A^TA=VΣ²V^T；AA^T=UΣ²U^T
+A^TA v_i=λ_i v_i
+σ_i=√λ_i；u_i=Av_i/σ_i</p>
+<p>手算：A^TA→det(M-λI)=0→λ降序→单位特征向量v→σ=√λ→u=Av/σ（σ&gt;0）→核对重构。</p>
+<p>M=[[a,b],[b,c]]：
+λ±=(a+c±√((a-c)²+4b²))/2
+解(M-λI)v=0，单位化。</p>
+<p>Power：x_next=Mx/||Mx||；λ=x^TMx（单位x）；deflation:M←M-λxx^T。一般求最大|λ|；A^TA半正定→最大λ。</p>
+<p>σ唯一；u,v可同时翻号；重复σ的子空间基可旋转，U,V不完全唯一。</p>
+<h3 style="font-size:9.1pt">21 截断、误差与投影</h3>
+<p>A_k=U_kΣ_kV_k^T
+   =Σ_(i=1..k)σ_i u_i v_i^T
+保留最大k个σ、丢小值。</p>
+<p>||A||_F=√Σ_ij A_ij²
+||A-A_k||_F²=Σ_(i&gt;k)σ_i²
+||A-A_k||_F=√Σ_(i&gt;k)σ_i²
+rank≤k时Frobenius误差最小。</p>
+<p>energy=Σσ_i²；保留率=Σ_(i≤k)σ_i²/Σσ_i²。选最小k满足≥90%等门槛，不是Σσ比例。</p>
+<p>σ=(4,3,1)：energy26；k=1→.615，k=2→.962；rank-2 error=1，relative squared error=1/26。</p>
+<p>行样本投影 Z=AV_k=U_kΣ_k (m×k)；新行q:1×n，z=qV_k；重构 q̂=zV_k^T。列查询改用V_k^Tq。</p>
+<p>q=(5,0,0,0,0)，V_k第一行(.56,.12)→qV_k=(2.8,.6)。投影坐标为UΣ，非单独U。</p>
+<p>SVD：最优低秩、正交，基通常dense、难解释；存储约k(m+n+1)数。未经中心化SVD不一定是最大方差方向。</p>
+<h3 style="font-size:9.1pt">22 CUR 与 pseudoinverse</h3>
+<p>A≈C U_CUR R；C:m×c，R:r×n，交叉W:r×c；U_CUR=W^+:c×r。这里U不是SVD的U。</p>
+<p>W=XZY^T→W^+=Y Z^+ X^T；非零σ→1/σ，零仍0，左右交换。可逆方阵W^+=W^(-1)；diag(2,0)^+=diag(.5,0)。</p>
+<p>列重要度 I_j=Σ_i A_ij²；p_j=I_j/||A||_F²；行类似。独立有放回，可重复。</p>
+<p>课件缩放：抽c次，列j→A[:,j]/√(c p_j)；行i→A[i,:]/√(r q_i)。若要求缩放，W也须用一致尺度的交叉矩阵。</p>
+<p>两列[3,4,5]与[3,0,1]→重要度50,10，p=(5/6,1/6)，按范数平方抽。</p>
+<p>SVD合成正交基、误差最优；CUR原行/列（可缩放），解释直观、可保留稀疏，但重复、未必正交。</p>
+<h3 style="font-size:9.1pt">23 矩阵题最后检查</h3>
+<p>先写尺寸；λ开方才是σ；先排序后截断；投影坐标UΣ；误差/平方误差分清；CUR伪逆左右交换。</p>
+</div>
+</div><footer>按课件制作；勘误与来源见附带说明。可编辑此 HTML；打印以已核验的 PDF 为准。</footer></section>
+</html>
