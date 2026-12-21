@@ -1,0 +1,492 @@
+[
+  {
+    "file": ".gitignore",
+    "bytes": 79,
+    "sha256": "526714372514c35801c59a1e4e5c85e00d60f0e5e9eda5bb24752b59420c1be3"
+  },
+  {
+    "file": "artifacts/block_bootstrap.json",
+    "bytes": 154,
+    "sha256": "ae457c036a504543c516dd2a3e72450be42307aca512815ba992d2cb532099f7"
+  },
+  {
+    "file": "artifacts/coefficients.csv",
+    "bytes": 18695,
+    "sha256": "ae8ca590aa9c81bad8f8843eeb3d98ab6708aea0fc1ee7cf2f1b9959aacaa706"
+  },
+  {
+    "file": "artifacts/cv_metrics.csv",
+    "bytes": 1389,
+    "sha256": "4e0d21f9d058afb7a82caa8c9446682f41f364ec192c0507dd08cd88e7ca92de"
+  },
+  {
+    "file": "artifacts/data_audit.json",
+    "bytes": 703,
+    "sha256": "17165df67817e0f53121277bcb80179edb64b6b4046e7cdee29921b02d19e837"
+  },
+  {
+    "file": "artifacts/district_summary.csv",
+    "bytes": 1730,
+    "sha256": "a8a6305d721683517ba84ca2ff9342469b7aa8eca16110ec437de12cd3f38d32"
+  },
+  {
+    "file": "artifacts/median_2022.joblib",
+    "bytes": 4266,
+    "sha256": "93b6885e52bb2e6e66aff29dc2ff6acb9b51f8218bf69b1b89e1a9362452b65d"
+  },
+  {
+    "file": "artifacts/metrics.csv",
+    "bytes": 2551,
+    "sha256": "bbb282c7d3427e8dc4034d477df1486bd10ab678477be05d6217fb54699973fe"
+  },
+  {
+    "file": "artifacts/metrics.json",
+    "bytes": 5313,
+    "sha256": "9cd0ffd60161ad89bc15d03c7b9d6b9e9b6d7bdb81a175b5f6b439c764aaec1e"
+  },
+  {
+    "file": "artifacts/metro_bins.csv",
+    "bytes": 748,
+    "sha256": "3da0978088d44b50d21e8cbe705f56df7dad95aeea20675ecb768ae03861cc46"
+  },
+  {
+    "file": "artifacts/ols_diagnostics.csv",
+    "bytes": 573,
+    "sha256": "677ebbab18c2908d05ae2974435b490de259653772bb957966854dda50f2ccc2"
+  },
+  {
+    "file": "artifacts/ols_summary.txt",
+    "bytes": 4593,
+    "sha256": "365abaeca0beb0900174dac3942d61bea3c84dfd9e2e0eb98940fb0db8996a54"
+  },
+  {
+    "file": "artifacts/oof_predictions.csv",
+    "bytes": 568856,
+    "sha256": "00e7c8209c047d4fb6ab39c4c69f988dd7486c3581008879c3c76c6e131e0ce1"
+  },
+  {
+    "file": "artifacts/package_validation.json",
+    "bytes": 697,
+    "sha256": "184a903cf40c9502482cfadf6aa44d6dbd7209e5e718b4fa57acc5ee8e887f83"
+  },
+  {
+    "file": "artifacts/permutation_importance.csv",
+    "bytes": 616,
+    "sha256": "49dad4b96e4d9c1e20d1ccdd2a4df60586e9b27c2203564cd8d06826de7131a5"
+  },
+  {
+    "file": "artifacts/protocol.json",
+    "bytes": 1097,
+    "sha256": "204c07cc79b5fd9be635d860f8e9df51c088a97460b2c2c54afad35395a79f43"
+  },
+  {
+    "file": "artifacts/README.md",
+    "bytes": 1219,
+    "sha256": "2b2bd6ae5b3329aadb85f8f99abb8209562b2916f0d1e34c0bf384ed5e708807"
+  },
+  {
+    "file": "artifacts/report_facts.json",
+    "bytes": 581,
+    "sha256": "9ebc4f6a0ddca737b8bb029ef54e7cd688eb3105164469ebd23fe19787da1c39"
+  },
+  {
+    "file": "artifacts/residual_moran.json",
+    "bytes": 249,
+    "sha256": "9cd69a7581a8107a75e71870eb1eb99358c355da05df91846e98529a388c5425"
+  },
+  {
+    "file": "artifacts/ridge_2022.joblib",
+    "bytes": 4602,
+    "sha256": "3e9c441a4cd0e07cfe3a8b4dbe93103dafd11cca59f73537c416d8b79a734356"
+  },
+  {
+    "file": "artifacts/run_environment.json",
+    "bytes": 385,
+    "sha256": "1f7626bf3add17e8c96c8cdbdd3ffe88910dd7b666c93f210140ad08157ca666"
+  },
+  {
+    "file": "artifacts/shap_importance.csv",
+    "bytes": 1022,
+    "sha256": "9bf4071e0d0489b606289e98047e1af4ab6ce1fcc345a88ccbdd5373495787da"
+  },
+  {
+    "file": "artifacts/shap_sample.npz",
+    "bytes": 40510,
+    "sha256": "4d1b972a5434a63a7099603223ddec4f9555d7e5ef689252b3394c8f97cac191"
+  },
+  {
+    "file": "artifacts/supplied_osm_nodes_audit.csv",
+    "bytes": 28695,
+    "sha256": "4835ba373eaeb3448657fa99ca119964391e3033722cc9690776af5b15a58629"
+  },
+  {
+    "file": "artifacts/supplied_source_audit.json",
+    "bytes": 746,
+    "sha256": "222bceaec735caf3c33807e9aa42106883e80467da9370915ea4290ba7f77419"
+  },
+  {
+    "file": "artifacts/transfer_predictions.csv",
+    "bytes": 722078,
+    "sha256": "af6486af5b7919f93a7353c4c4ecad61c4fe5efb19eec6d49bb876336e4faa1a"
+  },
+  {
+    "file": "artifacts/validation.json",
+    "bytes": 10422,
+    "sha256": "cce4cd3665a1bf7f83fc1f6ccbab6a2db759b7cfb8aa0d2c2d720651541356ce"
+  },
+  {
+    "file": "artifacts/vif.csv",
+    "bytes": 1102,
+    "sha256": "92f7c0f626aef530b92fea26a41cb5c5bb6ca0f4562011428034884911bbb715"
+  },
+  {
+    "file": "artifacts/xgb_2022.joblib",
+    "bytes": 283316,
+    "sha256": "9cb951c10b483e6ad397d727ff53a3f58560affefa1d492d3954b07e28c40093"
+  },
+  {
+    "file": "artifacts/year_summary.csv",
+    "bytes": 200,
+    "sha256": "6cda2d4bc85d6eb4451acf531d802885e47ddef5731be8d753de94982fda16a3"
+  },
+  {
+    "file": "code/audit_supplied_sources.py",
+    "bytes": 3084,
+    "sha256": "8ea59faf431c4a0e32bccbcf8e2715f636143818207dca5e0e27687d209ae2e5"
+  },
+  {
+    "file": "code/build_slides.mjs",
+    "bytes": 11920,
+    "sha256": "f84d36aa5b039553ad6d428af86381376a072e6c2d2957a8abdd12e4caf94ba4"
+  },
+  {
+    "file": "code/make_project_intro.py",
+    "bytes": 7325,
+    "sha256": "b1a5908b851a0754102ae001b51beaffa9aaa027ca969ec895fbe3e55a8de579"
+  },
+  {
+    "file": "code/package_project.py",
+    "bytes": 1851,
+    "sha256": "b5535381743d8acc20b4298d58d57379e4e448d4b631cc5bbce059a0cab6dc7b"
+  },
+  {
+    "file": "code/paper_figures.py",
+    "bytes": 2054,
+    "sha256": "a890db2c8811bfde40f02fecc4990ace63db5920f2faf8e67b9962da09173489"
+  },
+  {
+    "file": "code/pdf_vector_figure.py",
+    "bytes": 2124,
+    "sha256": "fedaeb8d1b418975e83c9317416f657a82af127a754a4f93ef2fa85f5c0ed062"
+  },
+  {
+    "file": "code/README.md",
+    "bytes": 4363,
+    "sha256": "ad3c4058e4945ee88ae51d45bf69540668378f3efe3ad4788ac1b66c686f7bff"
+  },
+  {
+    "file": "code/render_reports.py",
+    "bytes": 5004,
+    "sha256": "27a7fb45445f8985a125cecf903d2e67a36cf4b4b0f7a6eef7ec72dcf28f7ec6"
+  },
+  {
+    "file": "code/render_slides.mjs",
+    "bytes": 771,
+    "sha256": "1dc2494ed266611b454660992e29cd6b949513e57717f45d43fdec0b1716de36"
+  },
+  {
+    "file": "code/requirements.lock.txt",
+    "bytes": 1079,
+    "sha256": "1f97940413da5795a2db28352acea1f5883f778774ade56210a6797deae13cfe"
+  },
+  {
+    "file": "code/requirements.txt",
+    "bytes": 158,
+    "sha256": "2b9ca95f8ad7554694a1708f4a87765daead7e042c56bff2f4b3718e767701a7"
+  },
+  {
+    "file": "code/run_project.py",
+    "bytes": 23884,
+    "sha256": "8403f9f5a96edaf764f50d1f24288f98ebb73201d5bffe369614e1b6cff3380c"
+  },
+  {
+    "file": "code/validate_project.py",
+    "bytes": 6620,
+    "sha256": "c2a4557bd34b7387e068b256df8237dcff3c7c0873a7d733f140e453d2ad04a7"
+  },
+  {
+    "file": "code/verify_package.py",
+    "bytes": 2623,
+    "sha256": "a20353c240f0ab574a8baf933716c8d1c3d2fbacac4601133eaad687e0e45522"
+  },
+  {
+    "file": "code/write_reports.py",
+    "bytes": 39695,
+    "sha256": "da68a517e34fe0e725e9cd05df8b44a66faa040040520eb02ebf792a87a1cee1"
+  },
+  {
+    "file": "data/geo/beijing_districts_16.json",
+    "bytes": 101117,
+    "sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95"
+  },
+  {
+    "file": "data/geo/beijing_metro_stations.json",
+    "bytes": 166634,
+    "sha256": "249588a992d087d189583b2ff54d85e5288739b253c51daab4c4c8598544ed7b"
+  },
+  {
+    "file": "data/processed/data_dictionary.csv",
+    "bytes": 2551,
+    "sha256": "c78cac2945c3c5556dc0c5313b8c9dfb35e60948b18d014662c292e7f01168f6"
+  },
+  {
+    "file": "data/processed/model_table.csv",
+    "bytes": 3084546,
+    "sha256": "6f11b628511d78d8b9a94fb0ae1d76a79d40226d2e2ca79948935b2a046797fa"
+  },
+  {
+    "file": "data/processed/model_table.parquet",
+    "bytes": 861695,
+    "sha256": "5cb36323fa78151cedd86abfc33d3ff9a1649ec570d00d78b2b89b904a3f3d33"
+  },
+  {
+    "file": "data/processed/rejected_rows.csv",
+    "bytes": 240991,
+    "sha256": "6e2b73f60d5fcf8f5aacd3191d5073399f2116d938b12e596f5900017f98fe4a"
+  },
+  {
+    "file": "data/processed/stations_2020.csv",
+    "bytes": 22253,
+    "sha256": "271da95ab2ded1bf2d7e08bd2b829723f334f8d67b179c471b8d420c5f08b529"
+  },
+  {
+    "file": "data/raw/2022.csv",
+    "bytes": 823873,
+    "sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c"
+  },
+  {
+    "file": "data/raw/2023.csv",
+    "bytes": 974840,
+    "sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b"
+  },
+  {
+    "file": "data/raw/beijing-rent-dataset.zip",
+    "bytes": 326294,
+    "sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e"
+  },
+  {
+    "file": "data/raw/district_gcj02.json",
+    "bytes": 101117,
+    "sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95"
+  },
+  {
+    "file": "data/raw/manifest.csv",
+    "bytes": 1991,
+    "sha256": "69203a32472d77399fa65e1092a661e239dba2d573d997a4e54863f9d06b6cad"
+  },
+  {
+    "file": "data/raw/rent/2022.csv",
+    "bytes": 823873,
+    "sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c"
+  },
+  {
+    "file": "data/raw/rent/2023.csv",
+    "bytes": 974840,
+    "sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b"
+  },
+  {
+    "file": "data/raw/rent.zip",
+    "bytes": 326294,
+    "sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e"
+  },
+  {
+    "file": "data/raw/stations_2020.csv",
+    "bytes": 21912,
+    "sha256": "0d16ba5499ba474687817fca1e961cfe5229d112fdaf77861bd16ee84cf10551"
+  },
+  {
+    "file": "data/raw/stations_LICENSE.txt",
+    "bytes": 1064,
+    "sha256": "630e0742a13d6f1ff728388f22650d000fef4459a4e8754abb9ea691fc3cab93"
+  },
+  {
+    "file": "data/raw/stations_README.md",
+    "bytes": 14701,
+    "sha256": "19222769b4be6bdfd1ad2db23f1a90ae676fdff3fea91e455aca76bb835d71a9"
+  },
+  {
+    "file": "data/README.md",
+    "bytes": 955,
+    "sha256": "c96abb8bf66ce47d3ad730ca764633d21002fdbd256574cdabf6626c5bcb4e8b"
+  },
+  {
+    "file": "docs/archive/原始数据清单_仅作对照.md",
+    "bytes": 4435,
+    "sha256": "e8daab9d40967b435d383989709fb8b4e8e3c1d2c9932db72a623b552db6e1de"
+  },
+  {
+    "file": "docs/archive/原始选题方案_仅作对照.md",
+    "bytes": 14873,
+    "sha256": "67497312519b9b3a8fbb7230a4df2b8a2e622d5b5931104c3e3712cd9d23634b"
+  },
+  {
+    "file": "docs/delivery/目录与交付说明.md",
+    "bytes": 1916,
+    "sha256": "811a6be4b43a7727d6235634cd30a280c9e5ecf17de265bab25710bc12893513"
+  },
+  {
+    "file": "docs/delivery/目录整理记录.json",
+    "bytes": 24946,
+    "sha256": "db59c5347cb8f66b0a3094de61e9334b2f90ea61bcd5cec9e9cbedc98d1625be"
+  },
+  {
+    "file": "docs/guides/组员阅读与答辩指南.md",
+    "bytes": 3743,
+    "sha256": "e155775458dc8a01fba23d42693de0142212e85e686f45cf05a959ded90be0c2"
+  },
+  {
+    "file": "docs/proposal/课程要求摘录.txt",
+    "bytes": 3160,
+    "sha256": "0eee87a22bc38bba1fc2ed447e442f2d4469d677623560344d74511423d4005f"
+  },
+  {
+    "file": "docs/proposal/选题改进与要求核查.md",
+    "bytes": 6006,
+    "sha256": "14d3ea2c1813daf38017ef0c288e1997756fcda5646cc0357043712a68686fa8"
+  },
+  {
+    "file": "README.md",
+    "bytes": 4652,
+    "sha256": "cf341dac3b06beda0f2e0c5794a863ae5572365f45e10f1a4b823f23ab252e7e"
+  },
+  {
+    "file": "reports/course_paper/images/importance.pdf",
+    "bytes": 13679,
+    "sha256": "f1163c4a441beabf221932f7a14f0d667e0d16c0911c39a28956fb72f018e81c"
+  },
+  {
+    "file": "reports/course_paper/images/map.pdf",
+    "bytes": 219507,
+    "sha256": "f14ca92fab02757c86963a03371c81f077e4c346825322423147d79a03aa2c2f"
+  },
+  {
+    "file": "reports/course_paper/images/transfer.pdf",
+    "bytes": 13720,
+    "sha256": "b39236458a03dbd28a2caec526c4cb3d5adfd6ba434ee48c0f2172bf48c2b86e"
+  },
+  {
+    "file": "reports/course_paper/main.tex",
+    "bytes": 13413,
+    "sha256": "550c936f426333fd00a5af371ae4aa1e3e9f22565a55b9ed16b3a1aa809bfacf"
+  },
+  {
+    "file": "reports/course_paper/北京租房_四页双栏.pdf",
+    "bytes": 384497,
+    "sha256": "4cdbe13c74e34d93d9808bd8e8c99a3ec1855a2d78783bc8987826ce0acf9b14"
+  },
+  {
+    "file": "reports/dataset/北京租房_数据集报告.pdf",
+    "bytes": 83903,
+    "sha256": "b3c5da58d49cd107b83361d36a0eae71385fae34cb9a45014d49000b20eb42f2"
+  },
+  {
+    "file": "reports/dataset/数据集报告.md",
+    "bytes": 5183,
+    "sha256": "e2fcff498b820e65ff1671da110cfc8d7bd3d555cd05f7d56d37d0be7bdd1ade"
+  },
+  {
+    "file": "reports/figures/importance.pdf",
+    "bytes": 15675,
+    "sha256": "32d25990616ea7b5fe931350a2ee20ed17c3d0784eccaca2459eb1acba738329"
+  },
+  {
+    "file": "reports/figures/importance.png",
+    "bytes": 48189,
+    "sha256": "cd03e44146861121db9346b818f2aaeb7ef83443f755dba1dac66513e908676c"
+  },
+  {
+    "file": "reports/figures/metro_association.pdf",
+    "bytes": 15154,
+    "sha256": "4a39e42355ecbb120039259b1fbd42823af6af5796739f2686b29a23040c7be1"
+  },
+  {
+    "file": "reports/figures/metro_association.png",
+    "bytes": 44962,
+    "sha256": "21183f783c7629433c18f7b5784d79242dd212231baea07a50a61472133ca520"
+  },
+  {
+    "file": "reports/figures/metro_gradient.pdf",
+    "bytes": 16218,
+    "sha256": "0f18390429af658fb9848c9144516ea818b043880df035bd37d38455bd93f9dc"
+  },
+  {
+    "file": "reports/figures/metro_gradient.png",
+    "bytes": 83290,
+    "sha256": "d5288037e964ba1697abcffe9453de9c3edd84d0d66caa1183beded06fc8ce9b"
+  },
+  {
+    "file": "reports/figures/prediction_scatter.pdf",
+    "bytes": 14616,
+    "sha256": "723703df58b1a6919cce0ce6e2b549c415b19efc676a788ae2636f2a7472b9d5"
+  },
+  {
+    "file": "reports/figures/prediction_scatter.png",
+    "bytes": 97620,
+    "sha256": "7387273e230f14ccf2b23b227cb310efb9910e63710fbb5ec44c45fe69c69083"
+  },
+  {
+    "file": "reports/figures/sample_shift.pdf",
+    "bytes": 18583,
+    "sha256": "bbc024124d5d9ebb4cfadca4932cf7e3edad05dca6bd311c71e730a0d3288429"
+  },
+  {
+    "file": "reports/figures/sample_shift.png",
+    "bytes": 72398,
+    "sha256": "08425556b64fa638d1264bbe242d6e569c7bdaf8b9b185b4e39df7f3a5f376d3"
+  },
+  {
+    "file": "reports/figures/spatial_rent.pdf",
+    "bytes": 222302,
+    "sha256": "5695afdca9122b324ae8d038be96217108c98ec1a872075c9404fb3cc98b34c0"
+  },
+  {
+    "file": "reports/figures/spatial_rent.png",
+    "bytes": 368166,
+    "sha256": "a084932e617060a3476ab1cb68042f54c95ae23a765d43149785e302d451f255"
+  },
+  {
+    "file": "reports/figures/transfer_error.pdf",
+    "bytes": 15537,
+    "sha256": "b87036fce9187ede816d1b7b7c378a14fe3b05736625417bb68917d7f850e99d"
+  },
+  {
+    "file": "reports/figures/transfer_error.png",
+    "bytes": 35348,
+    "sha256": "e52ebcfbabd4b0ebea05e6febb06d202973f35ba61ff5b0a2c27af59dc22c18b"
+  },
+  {
+    "file": "reports/introduction/北京租房项目简要介绍.docx",
+    "bytes": 38940,
+    "sha256": "4dee61a2a0d4cc3c62c95a21772c02e1a761a834ad4dffda08e5358f38ee5b21"
+  },
+  {
+    "file": "reports/presentation/Group43_BeijingRent.pptx",
+    "bytes": 434288,
+    "sha256": "609997fde90a92f6585b8a7c8a779f292e5d308fef928f36c9fd0ccb10b8f91c"
+  },
+  {
+    "file": "reports/project/北京租房_完整项目报告.pdf",
+    "bytes": 410638,
+    "sha256": "2fcb44733eb9c141cdc860d3819722bb4f14e254600a8e60fb0a55e5ea4b5419"
+  },
+  {
+    "file": "reports/project/项目完整报告.md",
+    "bytes": 13564,
+    "sha256": "99d9472c59d9fb3ba04ea6a993dc2095eb67957ce338b65b4cd8ca5655b29dac"
+  },
+  {
+    "file": "THIRD_PARTY_NOTICES.md",
+    "bytes": 1747,
+    "sha256": "a07df6a7ea7703d6fed621ebd3d6a37e2a95aef98d2360ab99cbc08210252d5f"
+  }
+]

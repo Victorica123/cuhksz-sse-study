@@ -1,0 +1,120 @@
+=== 2026-11-27T18:53:03.518438 (Step 1) ===
+
+tray> inspect
+[ INFO:0@258.585] global registry_parallel.impl.hpp:96 ParallelBackendRegistry core(parallel): Enabled backends(0, sorted by priority): N/A
+SLOT A expected=washer got=washer status=OK confidence=0.895
+SLOT B expected=nut got=nut status=OK confidence=0.984
+SLOT C expected=screw got=screw status=OK confidence=0.879
+TRAY OK latency_us=1136117 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:53:15.576304 (Step 2) ===
+
+tray> inspect
+SLOT A expected=washer got=washer status=OK confidence=0.879
+SLOT B expected=nut got=empty status=MISSING confidence=0.992
+SLOT C expected=screw got=unknown status=UNKNOWN confidence=0.738
+TRAY RECHECK latency_us=1104277 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:53:44.423723 (Step 1) ===
+
+tray> inspect
+SLOT A expected=washer got=washer status=OK confidence=0.953
+SLOT B expected=nut got=nut status=OK confidence=0.988
+SLOT C expected=screw got=screw status=OK confidence=0.977
+TRAY OK latency_us=1109972 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:53:48.500202 (Step 2) ===
+
+tray> inspect
+SLOT A expected=washer got=washer status=OK confidence=0.945
+SLOT B expected=nut got=nut status=OK confidence=0.977
+SLOT C expected=screw got=screw status=OK confidence=0.977
+TRAY OK latency_us=1111993 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:53:58.318370 (Step 3) ===
+
+tray> inspect
+SLOT A expected=washer got=washer status=OK confidence=0.945
+SLOT B expected=nut got=empty status=MISSING confidence=0.992
+SLOT C expected=screw got=screw status=OK confidence=0.926
+TRAY NG latency_us=1071165 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:54:12.438872 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=unknown status=UNKNOWN confidence=0.770
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.957
+TRAY RECHECK latency_us=1092438 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:54:17.455780 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.820
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.930
+TRAY NG latency_us=1124006 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:54:34.040554 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.879
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=empty status=MISSING confidence=0.992
+TRAY NG latency_us=1071249 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:54:56.020758 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.926
+SLOT B expected=nut got=screw status=WRONG confidence=0.996
+SLOT C expected=screw got=empty status=MISSING confidence=0.992
+TRAY NG latency_us=1096158 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:55:17.008642 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=screw status=WRONG confidence=0.980
+SLOT B expected=nut got=empty status=MISSING confidence=0.992
+SLOT C expected=screw got=nut status=WRONG confidence=0.996
+TRAY NG latency_us=1107904 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:55:30.885379 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=empty status=MISSING confidence=0.992
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=nut status=WRONG confidence=0.996
+TRAY NG latency_us=1104109 threshold=0.80
+tray> 
+tray> 
+
+=== 2026-11-27T18:55:45.785312 (Step 4) ===
+
+tray> inspect
+SLOT A expected=washer got=empty status=MISSING confidence=0.992
+SLOT B expected=nut got=empty status=MISSING confidence=0.992
+SLOT C expected=screw got=empty status=MISSING confidence=0.992
+TRAY NG latency_us=971748 threshold=0.80
+tray> 
+tray> 

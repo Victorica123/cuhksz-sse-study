@@ -1,0 +1,17 @@
+numpy
+pandas
+pyarrow
+geopandas
+shapely
+pyproj
+scipy
+scikit-learn
+xgboost
+statsmodels
+joblib
+shap
+requests
+matplotlib
+reportlab
+pypdf
+pymupdf

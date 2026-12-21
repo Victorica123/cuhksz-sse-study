@@ -1,0 +1,3 @@
+Part A hard path metric=1; soft squared-distance metric=4.0000
+Part B Lapp=-10.00000000; Le=-8.00000000
+Part C one-iteration APP original order=-71.99966459,79.30685282

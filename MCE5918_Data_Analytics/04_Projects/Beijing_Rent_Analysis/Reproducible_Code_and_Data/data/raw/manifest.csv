@@ -1,0 +1,13 @@
+file,bytes,sha256,url
+data/raw/2022.csv,823873,cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c,extracted from archived rent ZIP
+data/raw/2023.csv,974840,24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b,extracted from archived rent ZIP
+data/raw/beijing-rent-dataset.zip,326294,d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e,https://www.kaggle.com/api/v1/datasets/download/lumoscheng/beijing-rent-dataset
+data/raw/district_gcj02.json,101117,7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95,https://geo.datav.aliyun.com/areas_v3/bound/110000_full.json
+data/raw/rent.zip,326294,d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e,https://www.kaggle.com/api/v1/datasets/download/lumoscheng/beijing-rent-dataset
+data/raw/stations_2020.csv,21912,0d16ba5499ba474687817fca1e961cfe5229d112fdaf77861bd16ee84cf10551,https://github.com/Jzjsnow/navi-complexity/tree/e94265994137727ddecf2474c60de739e363959f
+data/raw/stations_LICENSE.txt,1064,630e0742a13d6f1ff728388f22650d000fef4459a4e8754abb9ea691fc3cab93,https://github.com/Jzjsnow/navi-complexity/tree/e94265994137727ddecf2474c60de739e363959f
+data/raw/stations_README.md,14701,19222769b4be6bdfd1ad2db23f1a90ae676fdff3fea91e455aca76bb835d71a9,https://github.com/Jzjsnow/navi-complexity/tree/e94265994137727ddecf2474c60de739e363959f
+data/raw/rent/2022.csv,823873,cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c,extracted from archived rent ZIP
+data/raw/rent/2023.csv,974840,24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b,extracted from archived rent ZIP
+data/geo/beijing_districts_16.json,101117,7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95,https://geo.datav.aliyun.com/areas_v3/bound/110000_full.json
+data/geo/beijing_metro_stations.json,166634,249588a992d087d189583b2ff54d85e5288739b253c51daab4c4c8598544ed7b,https://overpass-api.de/api/interpreter (merged user download; exact snapshot metadata absent)

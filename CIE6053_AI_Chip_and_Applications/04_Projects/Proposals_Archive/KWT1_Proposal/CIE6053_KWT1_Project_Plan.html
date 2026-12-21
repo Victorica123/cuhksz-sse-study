@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIE6053 KWT-1 项目说明</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6f3;color:#193c35;font:17px/1.85 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:960px;margin:40px auto;background:white;padding:52px 64px;border-radius:16px}h1{font-size:30px;line-height:1.5}h2{font-size:25px;color:#146b58;margin-top:32px;scroll-margin-top:20px}h3{font-size:19px;margin:26px 0 8px}p{margin:12px 0}strong{font-weight:700}code{font-size:.9em;color:#155c4c;overflow-wrap:anywhere}pre{background:#f1f6f3;padding:22px;border-radius:10px;white-space:pre-wrap;font:15px/1.8 "Microsoft YaHei",sans-serif}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}td,th{text-align:left;padding:12px 14px;border-bottom:1px solid #d8e5de;vertical-align:top;overflow-wrap:anywhere}th{background:#146b58;color:white}tr:nth-child(odd) td{background:#f1f6f3}.table-scroll{overflow-x:auto}hr{border:0;border-top:1px solid #d8e5de;margin:42px 0}.list-item{padding-left:15px}nav{display:flex;flex-wrap:wrap;gap:8px 20px;background:#f1f6f3;padding:20px;border-radius:10px;font-size:14px}a{color:#146b58;text-underline-offset:4px}.meta{font-size:13px;color:#5d706a}@media(max-width:700px){body{font-size:16px}main{margin:0;padding:24px 18px;border-radius:0}h1{font-size:25px}h2{font-size:22px}td,th{padding:8px;font-size:13px}}@media print{body{background:white}main{padding:0;margin:0;max-width:none}nav{display:none}h2{break-before:page}h2:first-of-type{break-before:auto}hr{display:none}table,tr{break-inside:avoid}}
+</style><main><h1>KWT-1 FFN1 定点硬件加速与并行优化</h1>
+<p>CIE6053 课程项目说明 · 修订：2026-11-10 · 硬件结果：2026-10-27记录，已核对源码校验值</p><nav aria-label="章节导航"><a href="#chapter-1">01 项目要解决什么问题</a><a href="#chapter-2">02 设计怎样减少计算周期</a><a href="#chapter-3">03 结果说明了怎样的收益与代价</a><a href="#chapter-4">04 正确性和量化误差分别怎样验证</a><a href="#chapter-5">05 怎样满足CIE6053的项目要求</a><a href="#chapter-6">06 团队怎样组织成果与汇报</a><a href="#chapter-7">07 技术附录：数值规则与复现入口</a></nav>
+<h2 id="chapter-1">01 项目要解决什么问题</h2>
+<p><strong>本项目研究：增加乘加单元，能让神经网络中的一个线性层少用多少计算周期，又会增加多少硬件开销？</strong></p>
+<p>KWT-1 是一个用于语音关键词识别的 Transformer 模型。课程项目取其中的 FFN1（前馈网络的第一线性层），实现定点硬件，并对比单路与四路乘加结构。当前已有软件参考、两种硬件描述、仿真测试和本地演示。</p>
+<h3>总体方案：软件准备任务，硬件完成算子，测试核对结果</h3>
+<pre>官方预训练权重 + 固定种子合成输入
+                ↓
+软件编码器提取 FFN1 输入，生成整数参考
+                ↓
+相同数据 → 单路硬件 / 四路硬件 → 输出逐位核对
+                ↓
+比较计算周期、量化误差和乘加数据通路资源</pre>
+<p>完整模型中的位置：Attention → 残差与层归一化 → <strong>FFN1</strong> → GELU → FFN2 → 残差与层归一化。当前硬件独立执行提取出的 FFN1 任务。</p>
+<h3>一次任务算什么</h3>
+<p>计算为 <code>Y = XW + b</code>，同一份偏置加到每一行输出上。</p>
+<div class="table-scroll"><table><tr><th>数据</th><th>形状</th><th>含义</th></tr><tr><td>输入 X</td><td>99 × 64</td><td>99个位置，每个位置64个特征</td></tr><tr><td>权重 W</td><td>64 × 256</td><td>把64维特征映射为256维</td></tr><tr><td>偏置 b</td><td>256</td><td>每个输出通道一个偏置</td></tr><tr><td>输出 Y</td><td>99 × 256</td><td>每次任务25,344个数值</td></tr></table></div>
+<h3>目前得到的结论</h3>
+<p>四路结构将单次任务计算周期从 <strong>1,672,704降至456,192，约为原来的27.3%</strong>；代价是乘加数据通路逻辑单元约增至 <strong>3.84倍</strong>，并需要更高的内部读带宽。两种硬件均与整数参考逐位一致。测量范围和推导见第2至4节。</p>
+<p>阅读路线：第2节看设计，第3至4节看证据，第5至6节看课程交付，第7节查数值规则与复现步骤。</p>
+<hr>
+<h2 id="chapter-2">02 设计怎样减少计算周期</h2>
+<p><strong>两种结构完成完全相同的乘加总量；四路结构每个周期处理更多数据。</strong> MAC（乘加）指先做乘法，再将乘积加到累加值中。</p>
+<h3>同一个输出，如何计算</h3>
+<p>一个输出由64对输入与权重相乘、求和，再加偏置得到。用更小的例子理解：<code>[1, 2, 3, 4] · [2, 1, 0, -1] + 1 = 1</code>。单路分4轮处理乘积；四路可在一轮并行处理。这个例子仅解释机制。</p>
+<div class="table-scroll"><table><tr><th>设计项</th><th>单路基线</th><th>四路优化</th></tr><tr><td>每个MAC周期处理</td><td>1对输入与权重</td><td>4对输入与权重</td></tr><tr><td>每个输出的MAC阶段</td><td>64周期</td><td>16周期</td></tr><tr><td>初始化与输出</td><td>各1周期</td><td>各1周期</td></tr><tr><td>每个输出合计</td><td>66周期</td><td>18周期</td></tr><tr><td>内部操作数读带宽</td><td>4字节/周期</td><td>16字节/周期</td></tr></table></div>
+<p>读带宽按每个操作数16位计算，只计MAC阶段的输入和权重读取；偏置读取、输出写回及外部装载另计。当前使用可多路读取的行为数组，实际存储实现仍需分bank或采用宽字。</p>
+<h3>为什么计算周期加速是3.67倍</h3>
+<p>每个输出还要初始化累加器、发送结果，因此总周期比为 <code>66 ÷ 18 ≈ 3.67</code>。一次任务共有25,344个输出：</p>
+<p class="list-item">- 单路：<code>25,344 × (64 + 2) = 1,672,704周期</code>。</p>
+<p class="list-item">- 四路：<code>25,344 × (16 + 2) = 456,192周期</code>。</p>
+<h3>软件与硬件如何配合</h3>
+<p>软件准备输入、权重、偏置和期望输出。RTL（寄存器传输级硬件描述）实现装载接口、计算数据通路和状态机：初始化 → 乘加 → 输出。输出端暂时不接收数据时，硬件保持输出，等待对方接收，这称为背压。</p>
+<p>两种结构使用相同的位宽、缩放、舍入、饱和和输出顺序。四路结构增加乘法器和求和逻辑，减少计算周期；并没有减少数学上的乘加次数。</p>
+<p>对应实现：单路 <code>rtl/linear_accel.sv</code>；四路 <code>rtl/linear_accel_parallel.sv</code>；并行乘加核心 <code>rtl/mac_group.sv</code>。数值规格见第7节。</p>
+<hr>
+<h2 id="chapter-3">03 结果说明了怎样的收益与代价</h2>
+<p><strong>当前证据支持：同条件下，四路结构显著减少算子周期，同时增加计算逻辑和内部读带宽需求。</strong></p>
+<h3>测量条件</h3>
+<p>使用官方第1层和第12层FFN1参数，输入种子为2026。每套任务均为 <code>99 × 64</code> 乘 <code>64 × 256</code> 加偏置。两种结构分别在相同数据下测试；性能记录期间输出端持续接收数据，没有背压停顿。</p>
+<div class="table-scroll"><table><tr><th>指标：每套参数的一次任务</th><th>单路</th><th>四路</th></tr><tr><td>输出数值</td><td>25,344项</td><td>25,344项</td></tr><tr><td>乘加总量</td><td>1,622,016次</td><td>1,622,016次</td></tr><tr><td>计算周期</td><td>1,672,704</td><td>456,192</td></tr><tr><td>输入、权重和偏置装载周期</td><td>22,976</td><td>22,976</td></tr><tr><td>首次装载至最终输出窗口</td><td>1,695,681</td><td>479,169</td></tr><tr><td>MAC组合数据通路通用逻辑单元</td><td>2,124</td><td>8,159</td></tr></table></div>
+<h3>怎样读这些数字</h3>
+<p class="list-item">- <strong>计算周期加速3.67倍</strong>：基线周期除以四路周期；所需周期减少约72.7%。这是算子周期比较，实际时间还取决于实现后的时钟频率。</p>
+<p class="list-item">- <strong>含装载窗口加速3.54倍</strong>：窗口包含装载、启动与计算。装载工作相同，因此整体窗口的改善小于纯计算阶段。</p>
+<p class="list-item">- <strong>逻辑单元增至3.84倍</strong>：<code>8,159 ÷ 2,124 ≈ 3.84</code>。Yosys统计的是MAC组合数据通路的通用逻辑单元，不含存储、控制器和量化器。该计数用于结构对照；芯片面积、频率和功耗需另用目标工艺评测。</p>
+<h3>装载周期也能核对</h3>
+<p>输入有 <code>99 × 64 = 6,336</code> 项，权重有 <code>64 × 256 = 16,384</code> 项，偏置有256项。一项一周期装载，共 <code>6,336 + 16,384 + 256 = 22,976周期</code>。完整窗口再包含1个启动周期。</p>
+<p>这组结果展示了并行度带来的取舍：在当前行为存储条件下，用更多计算逻辑和读带宽换取更少周期。继续提高并行度前，应先验证实际存储带宽和时序能否支持。</p>
+<p>证据：<code>build/course/benchmark.json</code>、<code>benchmark.log</code> 与 <code>mac-*-stats.json</code>。硬件记录时间为2026-10-27；2026-11-10已核对记录中的9项文件SHA-256，均与当前文件一致。本次文档修订未重跑硬件回归。</p>
+<hr>
+<h2 id="chapter-4">04 正确性和量化误差分别怎样验证</h2>
+<p><strong>先检查硬件是否算对，再检查定点数与浮点数有多大差异。两项检查回答不同的问题。</strong></p>
+<h3>检查一：硬件能否准确实现既定整数规则</h3>
+<p>将两种RTL输出分别与NumPy int64独立整数参考比较。现有记录中，所有已测输出逐位一致。</p>
+<div class="table-scroll"><table><tr><th>输出核对记录</th><th>计算方式</th><th>核对次数</th></tr><tr><td>完整矩阵</td><td>25,344项 × 2套层参数 × 2种结构</td><td>101,376</td></tr><tr><td>小矩阵边界测试</td><td>15项 × 2套数据 × 2种结构</td><td>60</td></tr></table></div>
+<p>101,376是累计核对次数：两套完整任务各有25,344项输出，每套又分别测试两种结构。它不表示有101,376个不同输入样本，也不表示完整语音模型已经完成硬件推理。</p>
+<p>边界测试包含：K=7时四路尾部处理、正负数、半格舍入、输出饱和、背压期间输出保持、任务中复位、忙时start/load干扰和连续换参。测试平台为 <code>tb/tb_course.sv</code>。</p>
+<h3>检查二：定点化相对浮点引入多大误差</h3>
+<p>2026-11-10重新运行软件比较，seed=2026，分别提取第1层和第12层FFN1输入。将INT16结果解码为实数，与同一算子的FP32（32位浮点）矩阵参考比较：</p>
+<div class="table-scroll"><table><tr><th>所选FFN1</th><th>归一化均方根误差（NRMSE）</th><th>饱和输出</th></tr><tr><td>第1层</td><td>0.09621%</td><td>0项</td></tr><tr><td>第12层</td><td>0.05491%</td><td>0项</td></tr></table></div>
+<p>NRMSE把整体误差的均方根除以浮点输出的均方根，用于衡量误差相对于参考信号的大小。它不代表每个输出都具有相同百分比误差。定义和精确数值见第7节及 <code>build/course/document-reference.json</code>。</p>
+<p><strong>“逐位一致”与“存在量化误差”可以同时成立</strong>：前者比较RTL与整数参考，后者比较解码后的定点输出与浮点输出。</p>
+<h3>结论适用到哪里</h3>
+<p>上述结果来自官方预训练权重和合成编码器输入，评价对象是线性算子。真实语音分类准确率需使用真实数据、完整预处理和分类流程另行测量。软件编码器参考与指定TensorFlow环境的逐层一致性也仍待独立校验。</p>
+<hr>
+<h2 id="chapter-5">05 怎样满足CIE6053的项目要求</h2>
+<p><strong>课程主线是矩阵计算优化，神经网络与量化提供任务和数值依据，RTL设计及综合提供第四项支撑。</strong> 指南第1页要求至少体现三个课程主题，并有具体设计、实验、原型、仿真、部署或定量分析。</p>
+<div class="table-scroll"><table><tr><th>指南中的课程主题</th><th>本项目的设计与证据</th></tr><tr><td>Neural Networks</td><td>解释KWT-1与FFN1的位置、张量规格，使用官方参数生成算子参考</td></tr><tr><td>Quantization</td><td>定义INT16与48位累加规则，比较定点和浮点输出误差</td></tr><tr><td>Matrix and Convolution Optimization</td><td>对照单路与四路矩阵乘加，解释周期、逻辑和带宽取舍；本项目实现其中的矩阵优化</td></tr><tr><td>ASIC Development</td><td>Verilog RTL、自检查仿真、MAC数据通路逻辑综合与网表；工作覆盖ASIC开发流程的前端阶段</td></tr></table></div>
+<h3>已经具备的工程成果</h3>
+<p>模型参数与软件参考、数值规则、串行和并行RTL、测试平台、周期与综合记录、本地交互Demo及复现脚本均已存在。当前结果可以支撑“一个线性算子的设计与优化”这一课程范围。</p>
+<h3>课程交付仍需完成</h3>
+<div class="table-scroll"><table><tr><th>优先级</th><th>待完成事项</th><th>完成标准</th></tr><tr><td>1</td><td>确认3至4人实际分工</td><td>每项成果能对应到成员实际承担的工作</td></tr><tr><td>2</td><td>制作并联演小组PPT</td><td>5分钟讲清问题、设计、结果、代价与贡献</td></tr><tr><td>3</td><td>各自完成个人报告</td><td>写清个人方法、证据、反思及团队衔接</td></tr></table></div>
+<p>第6节提供分工与汇报建议。文档中的A至D是工作包示例，成员姓名和实际工作量尚未记录。</p>
+<h3>后续竞赛扩展，按依赖顺序安排</h3>
+<p>先把行为存储映射为可实现的分bank或宽字存储，再接入E203处理器接口与驱动；随后扩展完整编码器硬件和真实语音分类评测，最后进行目标工艺的时序、面积与功耗分析。</p>
+<p>课程指南第2页的RK3588部署是案例。当前课程项目以算子仿真与定量分析作为交付形式；整模型部署保留为后续工程目标。</p>
+<p>依据：本地《Final Project Guideline(1).pdf》第1页的主题、组队与提交要求，第2页的示例说明。</p>
+<hr>
+<h2 id="chapter-6">06 团队怎样组织成果与汇报</h2>
+<p><strong>小组共同展示工程，每个人单独说明自己完成的方法和结果。</strong> 指南要求3至4人组队，全员出席5分钟展示与3分钟问答，PPT注明每人的贡献和工作量，报告按个人提交。</p>
+<h3>建议工作包</h3>
+<div class="table-scroll"><table><tr><th>工作包</th><th>负责内容</th><th>个人报告可使用的证据</th></tr><tr><td>A 模型与量化</td><td>说明FFN1，核对参数与格式，测量量化误差</td><td>张量表、数值规则、软件参考结果</td></tr><tr><td>B 架构与RTL</td><td>解释并实现两种结构、状态机和操作数供给</td><td>架构图、RTL、周期公式与带宽分析</td></tr><tr><td>C 验证与评测</td><td>构造测试、核对输出、整理周期和综合记录</td><td>测试平台、覆盖项、日志与结果表</td></tr><tr><td>D 整合与展示</td><td>整理复现入口、Demo和PPT，统一实验条件</td><td>运行记录、演示流程与成果索引</td></tr></table></div>
+<p>三人组可将D分配给A至C共同承担。最终署名与工作量按实际完成情况填写；个人报告应选取自己实际承担的工作包。</p>
+<h3>5分钟展示安排</h3>
+<div class="table-scroll"><table><tr><th>时间</th><th>讲什么</th><th>展示什么</th></tr><tr><td>0:00至0:40</td><td>为什么选FFN1，任务范围是什么</td><td>总体方案与模型位置</td></tr><tr><td>0:40至1:30</td><td>如何用整数表示数据</td><td>一张格式表，解释缩放与舍入</td></tr><tr><td>1:30至2:20</td><td>单路如何改为四路</td><td>64轮变16轮，66与18周期</td></tr><tr><td>2:20至3:50</td><td>怎样证明结果与代价</td><td>周期表、输出核对、量化误差</td></tr><tr><td>3:50至4:30</td><td>每个人实际完成什么</td><td>贡献与工作量表</td></tr><tr><td>4:30至5:00</td><td>当前结论和下一步</td><td>3.67倍周期改善及带宽约束</td></tr></table></div>
+<h3>个人报告建议顺序</h3>
+<p>先用一段话说明自己负责的问题与团队关系，再介绍方法和关键实现；随后展示自己的实验与证据，解释结果及限制，最后写反思与下一步。共有背景可以简述，把主要篇幅用于个人贡献。</p>
+<h3>问答前应能解释</h3>
+<p>为什么四路只有3.67倍周期加速？为什么逐位一致仍有量化误差？101,376项如何得到？逻辑单元增多带来什么代价？实际存储怎样供给四对数据？相应依据分别位于第2、4、4、3、2节。</p>
+<hr>
+<h2 id="chapter-7">07 技术附录：数值规则与复现入口</h2>
+<p>本节支撑第2至4节的设计和结果。完整接口、补码布局及范围约束见 <code>docs/numeric-format.md</code>；本文各格式均为有符号整数。</p>
+<h3>数值规则</h3>
+<div class="table-scroll"><table><tr><th>数据</th><th>位宽</th><th>整数解码为实数</th></tr><tr><td>输入X与输出Y</td><td>16位</td><td>整数 ÷ 2^10</td></tr><tr><td>权重W</td><td>16位</td><td>整数 ÷ 2^13</td></tr><tr><td>偏置与累加器</td><td>48位</td><td>整数 ÷ 2^23</td></tr></table></div>
+<p>浮点编码：乘对应尺度，按最近整数舍入，半格远离零，再裁剪到位宽范围。累加整数为 <code>A = bq + Σ(Xq × Wq)</code>；输出为 <code>Yq = sat16(round_away(A / 2^13))</code>。sat16将结果限制到[-32768, 32767]。右移13位把乘积尺度2^23还原为输出尺度2^10。</p>
+<p>示例：实数激活1.5编码为1536；1536除1024得到1.5。这是解释缩放的示例。累加器每步不饱和；输入须满足 <code>abs(bq) + K × 2^30 &lt; 2^47</code>，以保证整个点积不溢出。</p>
+<p>误差定义：<code>NRMSE = sqrt(mean((Yfixed - Yfloat)^2)) / max(sqrt(mean(Yfloat^2)), 1e-8)</code>。表中百分数等于该比值乘100。<code>benchmark.json</code>里的12层误差使用float64数学参考；第4节使用本次单独保存的FP32矩阵参考，不混用两套精确值。</p>
+<h3>在当前电脑复现</h3>
+<p class="list-item">1. 工程目录：<code>D:\Vibe Coding\IC Learning\competition-demo</code>。</p>
+<p class="list-item">2. 双击 <code>start-demo.cmd</code>，打开 <code>http://127.0.0.1:8766</code>，查看项目全景、对照实验、交付与分工。</p>
+<p class="list-item">3. 双击 <code>run-course-benchmark.cmd</code>，或在工程目录执行 <code>python scripts/course_benchmark.py</code>，复跑两种RTL与综合。</p>
+<p class="list-item">4. 查看 <code>build/course/benchmark.json</code> 和日志；页面更换种子或层只改变软件参考，硬件基准固定为seed=2026、第1与第12层。</p>
+<p class="list-item">5. 修改本文后运行 <code>python scripts/build_course_pdf.py</code>，同步生成PDF和HTML。生成器会校验硬件记录的源码哈希及文档中的关键数字。</p>
+<p>运行环境：Python与NumPy；文档生成另需ReportLab。当前Windows脚本通过WSL的Ubuntu-24.04调用Icarus与Yosys，工具放在 <code>.tools/eda</code>。页面可直接查看已有记录；复跑硬件需要上述工具链。</p>
+<p>本文源文件为 <code>docs/course-project.md</code>；权重来源见 <code>data/kwt1/manifest.json</code>。</p></main></html>

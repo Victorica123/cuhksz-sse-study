@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MCE5901 Homework Set 5 — Solutions</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.58in 0.68in 0.62in 0.68in;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Cambria", "Georgia", "Times New Roman", serif;
+      font-size: 9.2pt;
+      color: #4a5568;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Cambria", "Georgia", "Times New Roman", serif;
+    font-size: 10.0pt;
+    line-height: 1.42;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  math {
+    font-family: "Cambria Math", "STIX Two Math", serif;
+    font-size: 1.02em;
+  }
+
+  math[display="block"] {
+    margin: 5pt 0 6pt 0;
+    font-size: 1.02em;
+  }
+
+  .header {
+    text-align: center;
+    padding-bottom: 7pt;
+    margin-bottom: 10pt;
+    border-bottom: 1.5pt solid #1e3a5f;
+  }
+
+  .header h1 {
+    font-size: 16.5pt;
+    font-weight: 700;
+    letter-spacing: 0.2pt;
+    color: #102a43;
+    margin: 0 0 2pt 0;
+  }
+
+  .header .subtitle {
+    font-size: 9.6pt;
+    color: #486581;
+    margin: 0;
+  }
+
+  h2.problem-title {
+    font-size: 12.2pt;
+    font-weight: 700;
+    color: #102a43;
+    margin: 10pt 0 6pt 0;
+    padding: 3.5pt 8pt;
+    background: #eef4fa;
+    border-left: 3.5pt solid #1e3a5f;
+    border-radius: 0 2pt 2pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h3.part-title {
+    font-size: 10.4pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin: 8pt 0 3.5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h4.sub-title {
+    font-size: 9.9pt;
+    font-weight: 700;
+    color: #243b53;
+    margin: 7pt 0 3.5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 5pt 0;
+    text-align: justify;
+  }
+
+  ul.calc-list {
+    margin: 2.5pt 0 5.5pt 0;
+    padding-left: 15pt;
+  }
+
+  ul.calc-list li {
+    margin-bottom: 2.5pt;
+    text-align: left;
+  }
+
+  .answer-box {
+    background: #f7fafc;
+    border: 0.75pt solid #cbd5e0;
+    border-left: 3pt solid #2b6cb0;
+    padding: 5pt 9pt;
+    margin: 5pt 0 7pt 0;
+    border-radius: 2pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .answer-label {
+    font-weight: 700;
+    color: #1e3a5f;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5pt 0 7pt 0;
+    font-size: 9.4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table.compact {
+    font-size: 9.1pt;
+  }
+
+  th, td {
+    border: 0.6pt solid #cbd5e0;
+    padding: 4pt 6pt;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #edf2f7;
+    color: #102a43;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  td.num {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  td.center {
+    text-align: center;
+  }
+
+  td.left {
+    text-align: left;
+  }
+
+  tr.highlight-row td {
+    background: #f8fbff;
+  }
+
+  .best-val {
+    font-weight: 700;
+    color: #1a365d;
+    background: #ebf4ff;
+  }
+
+  .note {
+    font-size: 9.1pt;
+    color: #4a5568;
+    margin-top: -1.5pt;
+    margin-bottom: 5.5pt;
+    text-align: justify;
+  }
+
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .keep-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .svg-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20pt;
+    margin: 5pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .svg-card {
+    text-align: center;
+  }
+
+  .svg-caption {
+    font-size: 8.9pt;
+    color: #334e68;
+    margin-top: 2pt;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>MCE5901 Homework Set 5 — Solutions</h1>
+  <p class="subtitle">Single-Head Causal Self-Attention &amp; MDPs / Reinforcement Learning</p>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PROBLEM 1                                                             -->
+<!-- ===================================================================== -->
+<h2 class="problem-title" style="margin-top:0;">Problem 1. Single-Head Causal Self-Attention</h2>
+
+<p>
+  We consider the three tokens <em>“students opened books”</em> indexed by
+  <math><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>}</mo></math>
+  with key dimension <math><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><mn>2</mn></math> and vectors
+</p>
+
+<math display="block">
+  <msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>,</mo><mspace width="0.8em"/>
+  <msub><mi>q</mi><mn>2</mn></msub><mo>=</mo><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>,</mo><mspace width="0.8em"/>
+  <msub><mi>q</mi><mn>3</mn></msub><mo>=</mo><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>,</mo><mspace width="1.2em"/>
+  <msub><mi>v</mi><mn>1</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>,</mo><mspace width="0.8em"/>
+  <msub><mi>v</mi><mn>2</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>,</mo><mspace width="0.8em"/>
+  <msub><mi>v</mi><mn>3</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>.</mo>
+</math>
+
+<p class="note">Full floating-point precision is retained throughout all intermediate steps; final numerical answers are rounded to three decimal places.</p>
+
+<!-- 1(a) -->
+<h3 class="part-title">(a) Causal Masking</h3>
+
+<p>
+  By definition, <math><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn></math> for <math><mi>j</mi><mo>≤</mo><mi>i</mi></math> and <math><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow></math> for <math><mi>j</mi><mo>&gt;</mo><mi>i</mi></math>. Therefore, the <math><mn>3</mn><mo>×</mo><mn>3</mn></math> causal mask matrix is
+</p>
+
+<math display="block">
+  <mi>M</mi><mo>=</mo>
+  <mrow>
+    <mo stretchy="true">[</mo>
+    <mtable columnspacing="1.0em" rowspacing="0.3em">
+      <mtr><mtd><mn>0</mn></mtd><mtd><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow></mtd><mtd><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow></mtd></mtr>
+      <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow></mtd></mtr>
+      <mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+    </mtable>
+    <mo stretchy="true">]</mo>
+  </mrow>
+  <mo>.</mo>
+</math>
+
+<div class="answer-box">
+  <p><span class="answer-label">Tokens attended to by position 2:</span> Row 2 of <math><mi>M</mi></math> is <math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><mn>0</mn><mo>,</mo><mspace width="0.2em"/><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow><mo stretchy="false">]</mo></math>, so position 2 (<em>“opened”</em>) can attend to <strong>position 1 (<em>“students”</em>) and position 2 (<em>“opened”</em>)</strong>, and is blocked from attending to position 3 (<em>“books”</em>).</p>
+  <p style="margin-bottom:0;"><span class="answer-label">Why masking is needed for next-token prediction:</span> When position <math><mi>i</mi></math> predicts the token at position <math><mi>i</mi><mo>+</mo><mn>1</mn></math>, its representation must depend only on past and current tokens <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>i</mi><mo stretchy="false">)</mo></math>. During parallel training (teacher forcing), the entire sequence is processed simultaneously; without the causal mask, position <math><mi>i</mi></math> could attend to future positions <math><mi>j</mi><mo>&gt;</mo><mi>i</mi></math>—including token <math><mi>i</mi><mo>+</mo><mn>1</mn></math> itself—causing <em>information leakage</em> (peeking at the target). The model would trivially copy the ground-truth next token instead of learning genuine conditional probabilities, creating a fatal train–inference mismatch since future tokens do not exist at generation time. Adding <math><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow></math> to scores with <math><mi>j</mi><mo>&gt;</mo><mi>i</mi></math> forces <math><mi>exp</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>, ensuring zero attention weight on future tokens.</p>
+</div>
+
+<!-- 1(b) -->
+<h3 class="part-title">(b) Attention Weights</h3>
+
+<p>
+  <strong>Step 1: Score matrix <math><mi>S</mi><mo>=</mo><mo stretchy="false">[</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">]</mo></math>.</strong>
+  Computing all dot products <math><msubsup><mi>q</mi><mi>i</mi><mo>⊤</mo></msubsup><msub><mi>k</mi><mi>j</mi></msub></math> and scaling by <math><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></math>:
+</p>
+
+<math display="block">
+  <mi>Q</mi><msup><mi>K</mi><mo>⊤</mo></msup><mo>=</mo>
+  <mrow>
+    <mo stretchy="true">[</mo>
+    <mtable columnspacing="0.9em" rowspacing="0.25em">
+      <mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr>
+      <mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr>
+      <mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr>
+    </mtable>
+    <mo stretchy="true">]</mo>
+  </mrow>
+  <mspace width="0.8em"/><mo>⇒</mo><mspace width="0.8em"/>
+  <mi>S</mi><mo>=</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mo>⊤</mo></msup></mrow><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo>
+  <mrow>
+    <mo stretchy="true">[</mo>
+    <mtable columnspacing="0.9em" rowspacing="0.35em">
+      <mtr><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd></mtr>
+      <mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd></mtr>
+      <mtr><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd><mtd><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mtd><mtd><msqrt><mn>2</mn></msqrt></mtd></mtr>
+    </mtable>
+    <mo stretchy="true">]</mo>
+  </mrow>
+  <mo>≈</mo>
+  <mrow>
+    <mo stretchy="true">[</mo>
+    <mtable columnspacing="0.8em" rowspacing="0.3em">
+      <mtr><mtd><mn>0.707</mn></mtd><mtd><mn>0.000</mn></mtd><mtd><mn>0.707</mn></mtd></mtr>
+      <mtr><mtd><mn>0.000</mn></mtd><mtd><mn>0.707</mn></mtd><mtd><mn>0.707</mn></mtd></mtr>
+      <mtr><mtd><mn>0.707</mn></mtd><mtd><mn>0.707</mn></mtd><mtd><mn>1.414</mn></mtd></mtr>
+    </mtable>
+    <mo stretchy="true">]</mo>
+  </mrow>
+  <mo>,</mo>
+</math>
+<p class="note">where <math><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>0.70710678</mn></math> and <math><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>1.41421356</mn></math>.</p>
+
+<div class="keep-block">
+<p>
+  <strong>Step 2: Masked scores and row-wise softmax for <math><mi>A</mi><mo>=</mo><mo stretchy="false">[</mo><msub><mi>α</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">]</mo></math>.</strong>
+  Let <math><mi>c</mi><mo>=</mo><mi>exp</mi><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo><mo>≈</mo><mn>2.02811498</mn></math>, so <math><mi>exp</mi><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>≈</mo><mn>4.11325038</mn></math>. Adding <math><mi>M</mi></math> and applying row-wise softmax gives:
+</p>
+
+<ul class="calc-list">
+  <li>
+    <strong>Row 1</strong> (masked scores <math><mo stretchy="false">[</mo><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mspace width="0.15em"/><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow><mo>,</mo><mspace width="0.15em"/><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow><mo stretchy="false">]</mo></math>):
+    exponentials <math><mo stretchy="false">[</mo><mi>c</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></math>, sum <math><mi>c</mi></math>
+    <math><mo>⇒</mo><msub><mi>α</mi><mn>11</mn></msub><mo>=</mo><mn>1.000</mn><mo>,</mo><mspace width="0.35em"/><msub><mi>α</mi><mn>12</mn></msub><mo>=</mo><mn>0.000</mn><mo>,</mo><mspace width="0.35em"/><msub><mi>α</mi><mn>13</mn></msub><mo>=</mo><mn>0.000</mn><mo>.</mo></math>
+  </li>
+  <li>
+    <strong>Row 2</strong> (masked scores <math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mspace width="0.15em"/><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mspace width="0.15em"/><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow><mo stretchy="false">]</mo></math>):
+    exponentials <math><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mspace width="0.15em"/><mi>c</mi><mo>,</mo><mspace width="0.15em"/><mn>0</mn><mo stretchy="false">]</mo></math>, sum <math><mn>1</mn><mo>+</mo><mi>c</mi><mo>≈</mo><mn>3.02811498</mn></math>
+    <math><mo>⇒</mo>
+      <msub><mi>α</mi><mn>21</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≈</mo><mn>0.330238</mn><mo>→</mo><mn>0.330</mn><mo>,</mo><mspace width="0.5em"/>
+      <msub><mi>α</mi><mn>22</mn></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≈</mo><mn>0.669762</mn><mo>→</mo><mn>0.670</mn><mo>,</mo><mspace width="0.5em"/>
+      <msub><mi>α</mi><mn>23</mn></msub><mo>=</mo><mn>0.000</mn><mo>.</mo>
+    </math>
+  </li>
+  <li>
+    <strong>Row 3</strong> (masked scores <math><mo stretchy="false">[</mo><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mspace width="0.15em"/><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mspace width="0.15em"/><msqrt><mn>2</mn></msqrt><mo stretchy="false">]</mo></math>):
+    exponentials <math><mo stretchy="false">[</mo><mi>c</mi><mo>,</mo><mspace width="0.15em"/><mi>c</mi><mo>,</mo><mspace width="0.15em"/><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="false">]</mo></math>, sum <math><mn>2</mn><mi>c</mi><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mi>c</mi><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mo>≈</mo><mn>8.16948034</mn></math> (canceling <math><mi>c</mi></math> leaves denominator <math><mn>2</mn><mo>+</mo><mi>c</mi><mo>≈</mo><mn>4.02811498</mn></math>)
+    <math><mo>⇒</mo>
+      <msub><mi>α</mi><mn>31</mn></msub><mo>=</mo><msub><mi>α</mi><mn>32</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≈</mo><mn>0.248255</mn><mo>→</mo><mn>0.248</mn><mo>,</mo><mspace width="0.5em"/>
+      <msub><mi>α</mi><mn>33</mn></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>2</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≈</mo><mn>0.503490</mn><mo>→</mo><mn>0.503</mn><mo>.</mo>
+    </math>
+  </li>
+</ul>
+
+<div class="answer-box">
+  <math display="block" style="margin:2pt 0 4pt 0;">
+    <mi>A</mi><mo>=</mo>
+    <mrow>
+      <mo stretchy="true">[</mo>
+      <mtable columnspacing="0.9em" rowspacing="0.35em">
+        <mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr>
+        <mtr><mtd><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup></mrow></mfrac></mtd><mtd><mfrac><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup></mrow></mfrac></mtd><mtd><mn>0</mn></mtd></mtr>
+        <mtr><mtd><mfrac><mn>1</mn><mrow><mn>2</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup></mrow></mfrac></mtd><mtd><mfrac><mn>1</mn><mrow><mn>2</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup></mrow></mfrac></mtd><mtd><mfrac><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup><mrow><mn>2</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt></mrow></msup></mrow></mfrac></mtd></mtr>
+      </mtable>
+      <mo stretchy="true">]</mo>
+    </mrow>
+    <mo>≈</mo>
+    <mrow>
+      <mo stretchy="true">[</mo>
+      <mtable columnspacing="0.85em" rowspacing="0.3em">
+        <mtr><mtd><mn>1.000</mn></mtd><mtd><mn>0.000</mn></mtd><mtd><mn>0.000</mn></mtd></mtr>
+        <mtr><mtd><mn>0.330</mn></mtd><mtd><mn>0.670</mn></mtd><mtd><mn>0.000</mn></mtd></mtr>
+        <mtr><mtd><mn>0.248</mn></mtd><mtd><mn>0.248</mn></mtd><mtd><mn>0.503</mn></mtd></mtr>
+      </mtable>
+      <mo stretchy="true">]</mo>
+    </mrow>
+    <mo>.</mo>
+  </math>
+  <p style="margin-bottom:0;">
+    <span class="answer-label">Row-sum verification:</span>
+    Row 1: <math><mn>1.000</mn><mo>+</mo><mn>0.000</mn><mo>+</mo><mn>0.000</mn><mo>=</mo><mn>1.000</mn></math> (exact: <math><mn>1</mn></math>).
+    Row 2: <math><mn>0.330</mn><mo>+</mo><mn>0.670</mn><mo>+</mo><mn>0.000</mn><mo>=</mo><mn>1.000</mn></math> (exact: <math><mn>1</mn></math>).
+    Row 3: <math><mn>0.248</mn><mo>+</mo><mn>0.248</mn><mo>+</mo><mn>0.503</mn><mo>=</mo><mn>0.999</mn></math> (exact: <math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mo>/</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></math>; the <math><mrow><mo lspace="0" rspace="0">−</mo><mn>0.001</mn></mrow></math> difference arises solely because all three weights round slightly downward). Thus every row of <math><mi>A</mi></math> sums to <math><mn>1</mn></math>, allowing for rounding.
+  </p>
+</div>
+</div>
+
+<!-- 1(c) -->
+<div class="keep-block">
+<h3 class="part-title">(c) Attention Outputs</h3>
+
+<p>Using full-precision weights in <math><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>α</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>j</mi></msub></math>:</p>
+
+<ul class="calc-list">
+  <li>
+    <math>
+      <msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>·</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mn>0</mn><mo>·</mo><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mn>0</mn><mo>·</mo><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo>
+      <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.000</mn></mtd></mtr><mtr><mtd><mn>0.000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow><mo>.</mo>
+    </math>
+  </li>
+  <li>
+    <math>
+      <msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><msub><mi>α</mi><mn>21</mn></msub><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>+</mo><msub><mi>α</mi><mn>22</mn></msub><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>=</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0.330238</mn></mtd></mtr><mtr><mtd><mn>2</mn><mo stretchy="false">(</mo><mn>0.669762</mn><mo stretchy="false">)</mo></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>=</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0.330238</mn></mtd></mtr><mtr><mtd><mn>1.339523</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>≈</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0.330</mn></mtd></mtr><mtr><mtd><mn>1.340</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow><mo>.</mo>
+    </math>
+  </li>
+  <li>
+    <math>
+      <msub><mi>z</mi><mn>3</mn></msub><mo>=</mo><msub><mi>α</mi><mn>31</mn></msub><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>+</mo><msub><mi>α</mi><mn>32</mn></msub><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>+</mo><msub><mi>α</mi><mn>33</mn></msub><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>=</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><msub><mi>α</mi><mn>31</mn></msub><mo>+</mo><mn>2</mn><msub><mi>α</mi><mn>33</mn></msub></mtd></mtr><mtr><mtd><mn>2</mn><msub><mi>α</mi><mn>32</mn></msub><mo>+</mo><msub><mi>α</mi><mn>33</mn></msub></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>=</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.255235</mn></mtd></mtr><mtr><mtd><mn>1.000000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+      <mo>≈</mo><mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.255</mn></mtd></mtr><mtr><mtd><mn>1.000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow><mo>.</mo>
+    </math>
+    <br/>
+    <span style="font-size:8.9pt; color:#4a5568;">(Exact check: since <math><msub><mi>α</mi><mn>31</mn></msub><mo>=</mo><msub><mi>α</mi><mn>32</mn></msub></math>, the second entry satisfies <math><mn>2</mn><msub><mi>α</mi><mn>32</mn></msub><mo>+</mo><msub><mi>α</mi><mn>33</mn></msub><mo>=</mo><msub><mi>α</mi><mn>31</mn></msub><mo>+</mo><msub><mi>α</mi><mn>32</mn></msub><mo>+</mo><msub><mi>α</mi><mn>33</mn></msub><mo>=</mo><mn>1</mn></math> identically.)</span>
+  </li>
+</ul>
+
+<div class="answer-box">
+  <p><span class="answer-label">Largest attention weight at position 3:</span> <strong>Position 3 (<em>“books”</em>)</strong> receives the largest weight, <math><msub><mi>α</mi><mn>33</mn></msub><mo>≈</mo><mn>0.503</mn></math> (versus <math><msub><mi>α</mi><mn>31</mn></msub><mo>=</mo><msub><mi>α</mi><mn>32</mn></msub><mo>≈</mo><mn>0.248</mn></math>).</p>
+  <p style="margin-bottom:0;"><span class="answer-label">Why <math><msub><mi>z</mi><mn>3</mn></msub></math> differs from <math><msub><mi>v</mi><mn>3</mn></msub></math>:</span> Softmax distributes probability mass across all unmasked tokens rather than performing a hard argmax selection. Although token 3 has the largest single weight (<math><mn>0.503</mn></math>), the preceding tokens <em>“students”</em> and <em>“opened”</em> jointly carry nearly half of the attention mass (<math><msub><mi>α</mi><mn>31</mn></msub><mo>+</mo><msub><mi>α</mi><mn>32</mn></msub><mo>≈</mo><mn>0.497</mn></math>). Consequently, <math><msub><mi>z</mi><mn>3</mn></msub></math> is a convex combination of <math><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub></math>: blending in <math><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math> and <math><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math> pulls the first coordinate down from <math><mn>2.000</mn></math> to <math><mn>1.255</mn></math>, producing a contextualized representation of <em>“books”</em> informed by its left context.</p>
+</div>
+</div>
+
+<!-- 1(d) -->
+<div class="keep-block">
+<h3 class="part-title">(d) Residual Connection and Layer Normalization</h3>
+
+<p>
+  With <math><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>1</mn></mrow><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math> and the full-precision attention output <math><msub><mi>z</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">[</mo><mn>1.25523477</mn><mo>,</mo><mspace width="0.2em"/><mn>1</mn><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math>, the residual sum is
+</p>
+
+<math display="block">
+  <mi>u</mi><mo>=</mo><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>z</mi><mn>3</mn></msub><mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mrow><mo lspace="0" rspace="0">−</mo><mn>1</mn></mrow></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>+</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.25523477</mn></mtd></mtr><mtr><mtd><mn>1.00000000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>2.25523477</mn></mtd></mtr><mtr><mtd><mn>0.00000000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>≈</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>2.255</mn></mtd></mtr><mtr><mtd><mn>0.000</mn></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow><mo>.</mo>
+</math>
+
+<p>Computing the mean, variance, standard deviation, and normalized vector across the two features <math><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub></math> (with <math><mi>ϵ</mi><mo>=</mo><mn>0</mn></math>, unit scale, and zero shift):</p>
+
+<math display="block">
+  <mi>μ</mi><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac>
+  <mo>=</mo><mfrac><mrow><mn>2.25523477</mn><mo>+</mo><mn>0</mn></mrow><mn>2</mn></mfrac>
+  <mo>=</mo><mn>1.12761738</mn><mo>≈</mo><mn>1.128</mn><mo>,</mo>
+</math>
+
+<math display="block">
+  <msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac>
+  <mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1.12761738</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>1.12761738</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac>
+  <mo>=</mo><mn>1.27152096</mn><mo>≈</mo><mn>1.272</mn><mo>,</mo>
+</math>
+
+<math display="block">
+  <msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt><mo>=</mo><mn>1.12761738</mn><mo>≈</mo><mn>1.128</mn>
+  <mo>,</mo><mspace width="1.3em"/>
+  <mi>y</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt></mfrac>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><msub><mi>u</mi><mn>1</mn></msub><mo>−</mo><mi>μ</mi></mtd></mtr><mtr><mtd><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><mi>μ</mi></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>=</mo><mfrac><mn>1</mn><mn>1.12761738</mn></mfrac>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.12761738</mn></mtd></mtr><mtr><mtd><mrow><mo lspace="0" rspace="0">−</mo><mn>1.12761738</mn></mrow></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow>
+  <mo>=</mo>
+  <mrow><mo stretchy="true">[</mo><mtable><mtr><mtd><mn>1.000</mn></mtd></mtr><mtr><mtd><mrow><mo lspace="0" rspace="0">−</mo><mn>1.000</mn></mrow></mtd></mtr></mtable><mo stretchy="true">]</mo></mrow><mo>.</mo>
+</math>
+
+<div class="answer-box">
+  <p>
+    <span class="answer-label">Summary of values (3 d.p.):</span>
+    <math><mi>u</mi><mo>≈</mo><mo stretchy="false">[</mo><mn>2.255</mn><mo>,</mo><mspace width="0.15em"/><mn>0.000</mn><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math>,
+    <math><mi>μ</mi><mo>≈</mo><mn>1.128</mn></math>,
+    <math><msup><mi>σ</mi><mn>2</mn></msup><mo>≈</mo><mn>1.272</mn></math>,
+    and <math><mi>y</mi><mo>=</mo><mo stretchy="false">[</mo><mn>1.000</mn><mo>,</mo><mspace width="0.15em"/><mrow><mo lspace="0" rspace="0">−</mo><mn>1.000</mn></mrow><msup><mo stretchy="false">]</mo><mo>⊤</mo></msup></math> (exact, because any 2-feature vector with <math><msub><mi>u</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>u</mi><mn>2</mn></msub></math> and <math><mi>ϵ</mi><mo>=</mo><mn>0</mn></math> satisfies <math><msub><mi>u</mi><mn>1</mn></msub><mo>−</mo><mi>μ</mi><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt></math>).
+  </p>
+  <p style="margin-bottom:0;">
+    <span class="answer-label">Normalization axis:</span> Layer normalization is performed <strong>across features within each token</strong> (here, across <math><msub><mi>u</mi><mn>1</mn></msub></math> and <math><msub><mi>u</mi><mn>2</mn></msub></math> inside token 3 independently of tokens 1 and 2), <em>not</em> across tokens. Normalizing per token keeps statistics independent of sequence length and batch size and prevents future tokens from influencing the normalization of earlier positions.
+  </p>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PROBLEM 2                                                             -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<h2 class="problem-title" style="margin-top:0;">Problem 2. MDPs and Reinforcement Learning</h2>
+
+<p>
+  The grid world has two rows <math><mi>r</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>}</mo></math> (bottom to top) and three columns <math><mi>c</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>}</mo></math> (left to right), with discount factor <math><mi>γ</mi><mo>=</mo><mn>0.9</mn></math>.
+  Nonterminal states are <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>; terminal states are <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (entry reward <math><mrow><mo lspace="0" rspace="0">+</mo><mn>5</mn></mrow></math>) and <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (entry reward <math><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow></math>), both held at value <math><mn>0</mn></math>. Every action moves in the intended direction with probability <math><mn>0.8</mn></math> and in each perpendicular direction with probability <math><mn>0.1</mn></math>; hitting a boundary wall leaves the agent in its current state.
+</p>
+
+<!-- 2(a) -->
+<h3 class="part-title">(a) Value Iteration with a Known Model</h3>
+
+<p>
+  Initialize <math><msub><mi>V</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math> for all six states. In sweep <math><mi>k</mi><mo>+</mo><mn>1</mn></math> (<math><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></math>), the expected one-step action backup and synchronous value update for each nonterminal state <math><mi>s</mi></math> are
+</p>
+
+<math display="block">
+  <msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <munder><mo largeop="true">∑</mo><mrow><msup><mi>s</mi><mo>′</mo></msup><mo>∈</mo><mi>𝒮</mi></mrow></munder>
+  <mi>P</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>∣</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo>
+  <mrow><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>,</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><msub><mi>V</mi><mi>k</mi></msub><mo stretchy="false">(</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow>
+  <mo>,</mo><mspace width="1.4em"/>
+  <msub><mi>V</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <munder><mo>max</mo><mrow><mi>a</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder>
+  <msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>.</mo>
+</math>
+
+<h4 class="sub-title">(1) Summary Table of <math><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math> and <math><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math> for All Six States</h4>
+
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:14%;">State <math><mi>s</mi></math></th>
+      <th style="width:32%;">Type</th>
+      <th style="width:16%;"><math><msub><mi>V</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math></th>
+      <th style="width:19%;"><math><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math></th>
+      <th style="width:19%;"><math><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center"><strong>(1, 1)</strong></td>
+      <td class="center">Nonterminal (Start)</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(1, 2)</strong></td>
+      <td class="center">Nonterminal</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2.38</strong></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 1)</strong></td>
+      <td class="center">Nonterminal</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2.88</strong></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 2)</strong></td>
+      <td class="center">Nonterminal</td>
+      <td class="num">0</td>
+      <td class="num"><strong>4.0</strong></td>
+      <td class="num"><strong>4.36</strong></td>
+    </tr>
+    <tr class="highlight-row">
+      <td class="center"><strong>(1, 3)</strong></td>
+      <td class="center">Terminal (entry reward <math><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow></math>)</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+    <tr class="highlight-row">
+      <td class="center"><strong>(2, 3)</strong></td>
+      <td class="center">Terminal (entry reward <math><mrow><mo lspace="0" rspace="0">+</mo><mn>5</mn></mrow></math>)</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Compact SVG Grid Visualizations for V1 and V2 -->
+<div class="svg-row">
+  <div class="svg-card">
+    <svg width="234" height="110" viewBox="0 0 246 116" xmlns="http://www.w3.org/2000/svg">
+      <text x="12" y="34" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">2</text>
+      <text x="12" y="80" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">1</text>
+      <text x="61" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">1</text>
+      <text x="131" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">2</text>
+      <text x="201" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">3</text>
+      <rect x="26" y="6" width="70" height="45" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="96" y="6" width="70" height="45" fill="#e6f4ea" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="166" y="6" width="70" height="45" fill="#edf2f7" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="26" y="51" width="70" height="45" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="96" y="51" width="70" height="45" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="166" y="51" width="70" height="45" fill="#edf2f7" stroke="#2b6cb0" stroke-width="1.2"/>
+      <text x="61" y="26" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#102a43" text-anchor="middle">0</text>
+      <text x="61" y="42" font-family="Cambria, serif" font-size="8.8" fill="#486581" text-anchor="middle">N, S, W, E</text>
+      <text x="131" y="26" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#1b5e20" text-anchor="middle">4.0</text>
+      <text x="131" y="42" font-family="Cambria, serif" font-size="9.2" fill="#1b5e20" text-anchor="middle">East →</text>
+      <text x="201" y="26" font-family="Cambria, serif" font-size="11.2" font-weight="bold" fill="#2f855a" text-anchor="middle">0 (+5)</text>
+      <text x="201" y="42" font-family="Cambria, serif" font-size="8.5" fill="#4a5568" text-anchor="middle">Terminal</text>
+      <text x="61" y="71" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#102a43" text-anchor="middle">0</text>
+      <text x="61" y="87" font-family="Cambria, serif" font-size="8.8" fill="#486581" text-anchor="middle">N, S, W, E</text>
+      <text x="131" y="71" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#102a43" text-anchor="middle">0</text>
+      <text x="131" y="87" font-family="Cambria, serif" font-size="9.2" fill="#1e3a5f" text-anchor="middle">← West</text>
+      <text x="201" y="71" font-family="Cambria, serif" font-size="11.2" font-weight="bold" fill="#c53030" text-anchor="middle">0 (−5)</text>
+      <text x="201" y="87" font-family="Cambria, serif" font-size="8.5" fill="#4a5568" text-anchor="middle">Terminal</text>
+    </svg>
+    <div class="svg-caption">Sweep 1: <math><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math> &amp; maximizing action(s)</div>
+  </div>
+
+  <div class="svg-card">
+    <svg width="234" height="110" viewBox="0 0 246 116" xmlns="http://www.w3.org/2000/svg">
+      <text x="12" y="34" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">2</text>
+      <text x="12" y="80" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">1</text>
+      <text x="61" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">1</text>
+      <text x="131" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">2</text>
+      <text x="201" y="110" font-family="Cambria, serif" font-size="11" fill="#334e68" text-anchor="middle">3</text>
+      <rect x="26" y="6" width="70" height="45" fill="#edf7ed" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="96" y="6" width="70" height="45" fill="#dff2e3" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="166" y="6" width="70" height="45" fill="#edf2f7" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="26" y="51" width="70" height="45" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="96" y="51" width="70" height="45" fill="#f1f8e9" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="166" y="51" width="70" height="45" fill="#edf2f7" stroke="#2b6cb0" stroke-width="1.2"/>
+      <text x="61" y="26" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#1b5e20" text-anchor="middle">2.88</text>
+      <text x="61" y="42" font-family="Cambria, serif" font-size="9.2" fill="#1b5e20" text-anchor="middle">East →</text>
+      <text x="131" y="26" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#1b5e20" text-anchor="middle">4.36</text>
+      <text x="131" y="42" font-family="Cambria, serif" font-size="9.2" fill="#1b5e20" text-anchor="middle">East →</text>
+      <text x="201" y="26" font-family="Cambria, serif" font-size="11.2" font-weight="bold" fill="#2f855a" text-anchor="middle">0 (+5)</text>
+      <text x="201" y="42" font-family="Cambria, serif" font-size="8.5" fill="#4a5568" text-anchor="middle">Terminal</text>
+      <text x="61" y="71" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#102a43" text-anchor="middle">0</text>
+      <text x="61" y="87" font-family="Cambria, serif" font-size="8.8" fill="#486581" text-anchor="middle">N, S, W, E</text>
+      <text x="131" y="71" font-family="Cambria, serif" font-size="12" font-weight="bold" fill="#1b5e20" text-anchor="middle">2.38</text>
+      <text x="131" y="87" font-family="Cambria, serif" font-size="9.2" fill="#1b5e20" text-anchor="middle">North ↑</text>
+      <text x="201" y="71" font-family="Cambria, serif" font-size="11.2" font-weight="bold" fill="#c53030" text-anchor="middle">0 (−5)</text>
+      <text x="201" y="87" font-family="Cambria, serif" font-size="8.5" fill="#4a5568" text-anchor="middle">Terminal</text>
+    </svg>
+    <div class="svg-caption">Sweep 2: <math><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math> &amp; maximizing action(s)</div>
+  </div>
+</div>
+
+<div class="keep-block">
+<h4 class="sub-title">(2) Expected One-Step Backups for All Four Actions and Maximizing Action(s)</h4>
+
+<p>
+  <strong>Sweep 1 (<math><mi>k</mi><mo>=</mo><mn>0</mn></math>, computing <math><msub><mi>V</mi><mn>1</mn></msub></math> from <math><msub><mi>V</mi><mn>0</mn></msub><mo>≡</mo><mn>0</mn></math>):</strong>
+  Because <math><msub><mi>V</mi><mn>0</mn></msub><mo stretchy="false">(</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math> for every state <math><msup><mi>s</mi><mo>′</mo></msup></math>, each backup equals the expected immediate reward <math><msub><mi>Q</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mo>∑</mo><mi>P</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>∣</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mspace width="0.15em"/><mi>r</mi><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>,</mo><msup><mi>s</mi><mo>′</mo></msup><mo stretchy="false">)</mo></math>.
+</p>
+
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:9%;">State</th>
+      <th style="width:17%;">North (<math><msub><mi>Q</mi><mn>1</mn></msub></math>)</th>
+      <th style="width:17%;">South (<math><msub><mi>Q</mi><mn>1</mn></msub></math>)</th>
+      <th style="width:13%;">West (<math><msub><mi>Q</mi><mn>1</mn></msub></math>)</th>
+      <th style="width:17%;">East (<math><msub><mi>Q</mi><mn>1</mn></msub></math>)</th>
+      <th style="width:8%;"><math><msub><mi>V</mi><mn>1</mn></msub></math></th>
+      <th style="width:19%;">Maximizing Action(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center"><strong>(1, 1)</strong></td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td class="center">All 4 (N, S, W, E)</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(1, 2)</strong></td>
+      <td class="num"><math><mn>0.1</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>0.5</mn></mrow></math></td>
+      <td class="num"><math><mn>0.1</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>0.5</mn></mrow></math></td>
+      <td class="num best-val">0</td>
+      <td class="num"><math><mn>0.8</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>4.0</mn></mrow></math></td>
+      <td class="num"><strong>0</strong></td>
+      <td class="center"><strong>West</strong></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 1)</strong></td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td class="center">All 4 (N, S, W, E)</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 2)</strong></td>
+      <td class="num"><math><mn>0.1</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></math></td>
+      <td class="num"><math><mn>0.1</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></math></td>
+      <td class="num">0</td>
+      <td class="num best-val"><math><mn>0.8</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.0</mn></math></td>
+      <td class="num"><strong>4.0</strong></td>
+      <td class="center"><strong>East</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">
+  Sweep 1 justification: States <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> and <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> cannot reach any terminal state in one step, so all actions yield <math><mn>0</mn></math>. From <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>, East enters <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> with probability <math><mn>0.8</mn></math>, North and South slip East into <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> with probability <math><mn>0.1</mn></math>, whereas West only reaches <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>, <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>, or <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (bottom-wall bounce). Symmetrically, from <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>, East enters <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mrow><mo lspace="0" rspace="0">+</mo><mn>5</mn></mrow></math>) with probability <math><mn>0.8</mn></math>, North and South slip East into <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> with probability <math><mn>0.1</mn></math>, and West cannot enter <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math>.
+</p>
+</div>
+
+<div class="page-break"></div>
+
+<div class="keep-block">
+<p>
+  <strong>Sweep 2 (<math><mi>k</mi><mo>=</mo><mn>1</mn></math>, computing <math><msub><mi>V</mi><mn>2</mn></msub></math> from <math><msub><mi>V</mi><mn>1</mn></msub></math>):</strong>
+  From Sweep 1, the only nonzero value is <math><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.0</mn></math>, contributing discounted continuation value <math><mi>γ</mi><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.9</mn><mo>×</mo><mn>4.0</mn><mo>=</mo><mn>3.6</mn></math> whenever a transition lands in <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (including top-wall bounces from <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> back into itself). All other states have <math><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></math>.
+</p>
+
+<ul class="calc-list">
+  <li>
+    <strong>State <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>:</strong>
+    Reachable next states are <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>, all with <math><mi>r</mi><mo>=</mo><mn>0</mn></math> and <math><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></math>.
+    Thus <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math> for all <math><mi>a</mi><mo>∈</mo><mo>{</mo><mtext>N, S, W, E</mtext><mo>}</mo></math>
+    <math><mo>⇒</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math> (all four actions tie).
+  </li>
+  <li>
+    <strong>State <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>:</strong>
+    North <math><mo>→</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>);
+    South <math><mo>→</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> wall (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>);
+    West <math><mo>→</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> wall (<math><mn>0.1</mn></math>);
+    East <math><mo>→</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> wall (<math><mn>0.1</mn></math>).
+    <br/>
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>N</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>2.88</mn><mo>−</mo><mn>0.50</mn><mo>=</mo><mn>2.38</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>S</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>0.50</mn></mrow></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>W</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.36</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>E</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>4.00</mn></mrow><mo>+</mo><mn>0.36</mn><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>3.64</mn></mrow></math>.
+    <math><mo>⇒</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.38</mn></math> (unique maximizer: <strong>North</strong>).
+  </li>
+  <li>
+    <strong>State <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>:</strong>
+    All immediate rewards are <math><mn>0</mn></math>; East reaches <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), North and South each slip East into <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), and West stays in <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.9</mn></math>) or moves to <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>).
+    <br/>
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>N</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.36</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>S</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.36</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>W</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>E</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.88</mn></math>.
+    <math><mo>⇒</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.88</mn></math> (unique maximizer: <strong>East</strong>).
+  </li>
+  <li>
+    <strong>State <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>:</strong>
+    North <math><mo>→</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> top wall (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>);
+    South <math><mo>→</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>);
+    West <math><mo>→</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> top wall (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>);
+    East <math><mo>→</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math> (<math><mn>0.8</mn></math>), <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> top wall (<math><mn>0.1</mn></math>), <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> (<math><mn>0.1</mn></math>).
+    <br/>
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>N</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.88</mn><mo>+</mo><mn>0.50</mn><mo>=</mo><mn>3.38</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>S</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.50</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>W</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.36</mn></math>;
+    <math><msub><mi>Q</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>E</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.1</mn><mo stretchy="false">(</mo><mn>3.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.00</mn><mo>+</mo><mn>0.36</mn><mo>=</mo><mn>4.36</mn></math>.
+    <math><mo>⇒</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.36</mn></math> (unique maximizer: <strong>East</strong>).
+  </li>
+</ul>
+
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:10%;">State</th>
+      <th style="width:14%;">North (<math><msub><mi>Q</mi><mn>2</mn></msub></math>)</th>
+      <th style="width:14%;">South (<math><msub><mi>Q</mi><mn>2</mn></msub></math>)</th>
+      <th style="width:14%;">West (<math><msub><mi>Q</mi><mn>2</mn></msub></math>)</th>
+      <th style="width:14%;">East (<math><msub><mi>Q</mi><mn>2</mn></msub></math>)</th>
+      <th style="width:12%;"><math><msub><mi>V</mi><mn>2</mn></msub></math></th>
+      <th style="width:22%;">Maximizing Action(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center"><strong>(1, 1)</strong></td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num best-val">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td class="center">All 4 (N, S, W, E)</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(1, 2)</strong></td>
+      <td class="num best-val">2.38</td>
+      <td class="num">−0.50</td>
+      <td class="num">0.36</td>
+      <td class="num">−3.64</td>
+      <td class="num"><strong>2.38</strong></td>
+      <td class="center"><strong>North</strong></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 1)</strong></td>
+      <td class="num">0.36</td>
+      <td class="num">0.36</td>
+      <td class="num">0</td>
+      <td class="num best-val">2.88</td>
+      <td class="num"><strong>2.88</strong></td>
+      <td class="center"><strong>East</strong></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>(2, 2)</strong></td>
+      <td class="num">3.38</td>
+      <td class="num">0.50</td>
+      <td class="num">0.36</td>
+      <td class="num best-val">4.36</td>
+      <td class="num"><strong>4.36</strong></td>
+      <td class="center"><strong>East</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- 2(b) -->
+<div class="keep-block">
+<h3 class="part-title" style="margin-top:10pt;">(b) Monte Carlo Evaluation from Observed Episodes</h3>
+
+<p>
+  Under the policy <math><mi>π</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>East</mtext></math> with <math><mi>γ</mi><mo>=</mo><mn>0.9</mn></math>, the three episodes and their step rewards <math><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>r</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>,</mo><msub><mi>A</mi><mi>t</mi></msub><mo>,</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></math> are:
+</p>
+
+<ul class="calc-list">
+  <li>
+    <strong>Episode 1</strong> (<math><mi>T</mi><mo>=</mo><mn>2</mn></math>):
+    <math>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mo>.</mo>
+    </math>
+  </li>
+  <li>
+    <strong>Episode 2</strong> (<math><mi>T</mi><mo>=</mo><mn>3</mn></math>):
+    <math>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mrow><mo lspace="0" rspace="0">+</mo><mn>5</mn></mrow></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mo>.</mo>
+    </math>
+  </li>
+  <li>
+    <strong>Episode 3</strong> (<math><mi>T</mi><mo>=</mo><mn>3</mn></math>):
+    <math>
+      <mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow>
+      <mover><mo>→</mo><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mrow><mo lspace="0" rspace="0">+</mo><mn>5</mn></mrow></mrow></mover>
+      <mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mo>.</mo>
+    </math>
+  </li>
+</ul>
+
+<h4 class="sub-title">(1) First-Visit Returns <math><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>γ</mi><mi>k</mi></msup><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></math></h4>
+
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:13%;">Episode</th>
+      <th style="width:52%;">First Visit to <math><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math></th>
+      <th style="width:35%;">First Visit to <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center"><strong>Episode 1</strong></td>
+      <td class="left">
+        <math><mi>t</mi><mo>=</mo><mn>0</mn></math>:
+        <math><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><mi>γ</mi><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>+</mo><mn>0.9</mn><mo stretchy="false">(</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>5</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mrow><mo lspace="0" rspace="0">−</mo><mn>4.5</mn></mrow></math>
+      </td>
+      <td class="center" style="color:#718096;"><em>Not visited (no sample)</em></td>
+    </tr>
+    <tr>
+      <td class="center"><strong>Episode 2</strong></td>
+      <td class="left">
+        <math><mi>t</mi><mo>=</mo><mn>0</mn></math>:
+        <math><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>+</mo><mn>0.9</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.81</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.05</mn></math>
+      </td>
+      <td class="left">
+        <math><mi>t</mi><mo>=</mo><mn>2</mn></math>:
+        <math><msub><mi>G</mi><mn>2</mn></msub><mo>=</mo><msup><mn>0.9</mn><mn>0</mn></msup><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn></math>
+      </td>
+    </tr>
+    <tr>
+      <td class="center"><strong>Episode 3</strong></td>
+      <td class="left">
+        <math><mi>t</mi><mo>=</mo><mn>0</mn></math>:
+        <math><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>+</mo><mn>0.9</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.81</mn><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4.05</mn></math>
+      </td>
+      <td class="left">
+        <math><mi>t</mi><mo>=</mo><mn>2</mn></math>:
+        <math><msub><mi>G</mi><mn>2</mn></msub><mo>=</mo><msup><mn>0.9</mn><mn>0</mn></msup><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn></math>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 class="sub-title">(2) First-Visit Monte Carlo Value Estimates</h4>
+
+<div class="answer-box">
+  <math display="block" style="margin:2pt 0 4pt 0;">
+    <msub><mover accent="true"><mi>V</mi><mo>^</mo></mover><mi>π</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo>
+    <mo>=</mo>
+    <mfrac><mrow><mrow><mo lspace="0" rspace="0">−</mo><mn>4.5</mn></mrow><mo>+</mo><mn>4.05</mn><mo>+</mo><mn>4.05</mn></mrow><mn>3</mn></mfrac>
+    <mo>=</mo>
+    <mfrac><mn>3.6</mn><mn>3</mn></mfrac>
+    <mo>=</mo>
+    <mn>1.2</mn>
+    <mo>,</mo><mspace width="2.0em"/>
+    <msub><mover accent="true"><mi>V</mi><mo>^</mo></mover><mi>π</mi></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo>
+    <mo>=</mo>
+    <mfrac><mrow><mn>5</mn><mo>+</mo><mn>5</mn></mrow><mn>2</mn></mfrac>
+    <mo>=</mo>
+    <mn>5</mn><mo>.</mo>
+  </math>
+  <p style="margin-bottom:0; font-size:9.1pt; color:#334e68;">
+    (Episode 1 does not visit <math><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>, so <math><msub><mover accent="true"><mi>V</mi><mo>^</mo></mover><mi>π</mi></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> is averaged over the 2 episodes that visit it.)
+  </p>
+</div>
+
+<h4 class="sub-title">(3) Comparison with Every-Visit Monte Carlo</h4>
+
+<div class="answer-box">
+  <p style="margin-bottom:0;">
+    <span class="answer-label">No — every-visit MC gives the exact same estimates</span> (<math><msub><mover accent="true"><mi>V</mi><mo>^</mo></mover><mi>π</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.2</mn></math> and <math><msub><mover accent="true"><mi>V</mi><mo>^</mo></mover><mi>π</mi></msub><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></math>).
+    Every-visit MC can differ from first-visit MC only when a state is visited <em>more than once within the same episode</em>. Across all three observed episodes, every visited state appears at most once per episode (there are no repeated visits or wall-bounce self-loops), so every visit is also a first visit, producing the identical set of sampled returns and identical averages.
+  </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+.runtime/
+.venv/
+__pycache__/
+tmp/
+MCE5922_Project3_verification_partial.pdf

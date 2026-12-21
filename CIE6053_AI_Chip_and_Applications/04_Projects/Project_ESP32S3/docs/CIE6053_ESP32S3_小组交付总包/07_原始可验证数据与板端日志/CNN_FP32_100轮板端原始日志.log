@@ -1,0 +1,273 @@
+esptool.py v4.14.0
+Serial port COM3
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x00098fff...
+Compressed 560016 bytes to 341337...
+Writing at 0x00010000... (4 %)
+Writing at 0x0001c1c3... (9 %)
+Writing at 0x00024092... (14 %)
+Writing at 0x00028e9f... (19 %)
+Writing at 0x00031599... (23 %)
+Writing at 0x000378b0... (28 %)
+Writing at 0x0003d756... (33 %)
+Writing at 0x00042d5e... (38 %)
+Writing at 0x00047f28... (42 %)
+Writing at 0x0004d0ec... (47 %)
+Writing at 0x00052457... (52 %)
+Writing at 0x0005883a... (57 %)
+Writing at 0x000600cd... (61 %)
+Writing at 0x00066835... (66 %)
+Writing at 0x0006c598... (71 %)
+Writing at 0x0007284f... (76 %)
+Writing at 0x00079557... (80 %)
+Writing at 0x0007f9e2... (85 %)
+Writing at 0x00086d01... (90 %)
+Writing at 0x0008d0fe... (95 %)
+Writing at 0x00093356... (100 %)
+Wrote 560016 bytes (341337 compressed) at 0x00010000 in 4.1 seconds (effective 1096.6 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+
+I (146) boot: Loaded app from partition at offset 0x10000
+I (146) boot: Disabling RNG early entropy source...
+I (148) octal_psram: vendor id    : 0x0d (AP)
+I (148) octal_psram: dev id       : 0x02 (generation 3)
+I (148) octal_psram: density      : 0x03 (64 Mbit)
+I (149) octal_psram: good-die     : 0x01 (Pass)
+I (149) octal_psram: Latency      : 0x01 (Fixed)
+I (150) octal_psram: VCC          : 0x01 (3V)
+I (150) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (151) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (151) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (152) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (152) octal_psram: DriveStrength: 0x00 (1/1)
+I (153) MSPI Timing: Enter psram timing tuning
+I (154) esp_psram: Found 8MB PSRAM device
+I (154) esp_psram: Speed: 80MHz
+I (154) cpu_start: Multicore app
+I (587) esp_psram: SPI SRAM memory test OK
+I (596) cpu_start: Pro cpu start user code
+I (596) cpu_start: cpu freq: 240000000 Hz
+I (597) app_init: Application information:
+I (597) app_init: Project name:     parts_tray
+I (597) app_init: App version:      1
+I (598) app_init: Compile time:     Nov 25 2026 16:55:38
+I (598) app_init: ELF file SHA256:  26f0ee049...
+I (598) app_init: ESP-IDF:          v5.5.2
+I (599) efuse_init: Min chip rev:     v0.0
+I (599) efuse_init: Max chip rev:     v0.99 
+I (600) efuse_init: Chip rev:         v0.2
+I (600) heap_init: Initializing. RAM available for dynamic allocation:
+I (601) heap_init: At 3FCA24C8 len 00047248 (284 KiB): RAM
+I (601) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (601) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (601) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (602) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (603) spi_flash: detected chip: generic
+I (603) spi_flash: flash io: dio
+I (604) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (604) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (605) main_task: Started on CPU0
+I (615) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (615) main_task: Calling app_main()
+I (615) s3 ll_cam: DMA Channel=0
+I (615) cam_hal: cam init ok
+I (625) ov7725: Mismatch PID=0xe8
+I (625) ov7760: Mismatch PID=0xe8
+I (625) gc032a: Mismatch PID=0x201
+I (625) camera: Camera PID=0x9b VER=0x00 MIDL=0x00 MIDH=0x00
+I (625) camera: Detected GC0308 camera
+I (625) camera: Detected camera at address=0x21
+I (865) cam_hal: PSRAM DMA mode disabled
+I (865) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 6
+I (865) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 24, dma_buffer_size: 30720
+I (865) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 10
+I (865) cam_hal: Allocating 153600 Byte frame buffer in PSRAM
+I (865) cam_hal: cam config ok
+I (865) gc0308: subsample win:640x480, ratio:0.500000
+CAMERA QVGA RGB565 PID=0x9b
+MODEL FP32 file=27756 arena_reserved=393216 arena_used=165704
+QUANT in=(0.00000000,0) out=(0.00000000,0)
+PREPROCESS contrast
+HEAP internal_free=281187 psram_free=7837524
+
+
+Type 'help' to get the list of commands.
+
+Use UP/DOWN arrows to navigate through command history.
+
+Press TAB when typing command name to auto-complete.
+
+
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Windows Terminal or Putty instead.
+
+tray> I (2645) main_task: Returned from app_main()
+
+> replay S07P001
+
+tray> replay S07P001
+W (3265) esp32_s3_cam_ovxxxx: Warning: Long filenames on SD card are disabled in menuconfig!
+REPLAY S07P001A top=washer probs=0.00698,0.05687,0.92314,0.01301
+REPLAY S07P001B top=empty probs=0.99995,0.00001,0.00004,0.00000
+REPLAY S07P001C top=screw probs=0.00030,0.29367,0.23030,0.47573
+
+> replay S07P003
+tray> 
+tray> replay S07P003
+REPLAY S07P003A top=empty probs=0.99975,0.00005,0.00018,0.00001
+REPLAY S07P003B top=washer probs=0.00022,0.16465,0.80491,0.03022
+REPLAY S07P003C top=screw probs=0.00016,0.25535,0.13853,0.60596
+
+> replay S07P004
+tray> 
+tray> replay S07P004
+REPLAY S07P004A top=washer probs=0.00284,0.04315,0.94530,0.00871
+REPLAY S07P004B top=nut probs=0.00004,0.59276,0.32858,0.07863
+REPLAY S07P004C top=nut probs=0.00000,0.67292,0.01639,0.31069
+
+> replay S07P006
+
+tray> replay S07P006
+REPLAY S07P006A top=screw probs=0.00001,0.30424,0.13044,0.56532
+REPLAY S07P006B top=nut probs=0.00000,0.71239,0.01359,0.27402
+REPLAY S07P006C top=washer probs=0.00482,0.14359,0.82769,0.02390
+
+> replay S07P008
+tray> 
+tray> replay S07P008
+REPLAY S07P008A top=screw probs=0.00030,0.18297,0.13943,0.67730
+REPLAY S07P008B top=empty probs=0.99995,0.00001,0.00004,0.00000
+REPLAY S07P008C top=washer probs=0.04110,0.05185,0.89841,0.00864
+
+> replay S07P010
+tray> 
+tray> replay S07P010
+REPLAY S07P010A top=empty probs=0.99962,0.00010,0.00025,0.00003
+REPLAY S07P010B top=screw probs=0.00002,0.15272,0.08023,0.76704
+REPLAY S07P010C top=nut probs=0.00000,0.72082,0.07440,0.20478
+
+> bench S07P004
+tray> 
+tray> bench S07P004
+BENCH,round,A_us,B_us,C_us,three_roi_us
+BENCH,1,509367,509359,509357,1533018
+BENCH,2,509368,509352,509381,1533016
+BENCH,3,509369,509355,509353,1532993
+BENCH,4,509393,509358,509355,1533021
+BENCH,5,509370,509357,509356,1533019
+BENCH,6,509367,509359,509357,1533018
+BENCH,7,509368,509352,509381,1533016
+BENCH,8,509369,509355,509353,1532993
+BENCH,9,509393,509358,509355,1533021
+BENCH,10,509370,509357,509356,1533019
+BENCH,11,509367,509359,509357,1533018
+BENCH,12,509368,509352,509381,1533016
+BENCH,13,509369,509355,509353,1532993
+BENCH,14,509393,509358,509355,1533021
+BENCH,15,509370,509357,509356,1533019
+BENCH,16,509367,509359,509357,1533018
+BENCH,17,509368,509352,509381,1533016
+BENCH,18,509369,509355,509353,1532993
+BENCH,19,509393,509358,509355,1533021
+BENCH,20,509370,509357,509356,1533019
+BENCH,21,509367,509359,509357,1533018
+BENCH,22,509368,509352,509381,1533016
+BENCH,23,509369,509355,509353,1532993
+BENCH,24,509393,509358,509355,1533021
+BENCH,25,509370,509357,509356,1533019
+BENCH,26,509367,509359,509357,1533018
+BENCH,27,509368,509352,509381,1533016
+BENCH,28,509369,509355,509353,1532993
+BENCH,29,509393,509358,509355,1533021
+BENCH,30,509370,509357,509356,1533019
+BENCH,31,509367,509359,509357,1533018
+BENCH,32,509368,509352,509381,1533016
+BENCH,33,509369,509355,509353,1532993
+BENCH,34,509393,509358,509355,1533021
+BENCH,35,509370,509357,509356,1533019
+BENCH,36,509367,509359,509357,1533018
+BENCH,37,509368,509352,509381,1533016
+BENCH,38,509369,509355,509353,1532993
+BENCH,39,509393,509358,509355,1533021
+BENCH,40,509370,509357,509356,1533019
+BENCH,41,509367,509359,509357,1533018
+BENCH,42,509368,509352,509381,1533016
+BENCH,43,509369,509355,509353,1532993
+BENCH,44,509393,509358,509355,1533021
+BENCH,45,509370,509357,509356,1533019
+BENCH,46,509367,509359,509357,1533018
+BENCH,47,509368,509352,509381,1533016
+BENCH,48,509369,509355,509353,1532993
+BENCH,49,509393,509358,509355,1533021
+BENCH,50,509370,509357,509356,1533019
+BENCH,51,509367,509359,509357,1533018
+BENCH,52,509368,509352,509381,1533016
+BENCH,53,509369,509355,509353,1532993
+BENCH,54,509393,509358,509355,1533021
+BENCH,55,509370,509357,509356,1533019
+BENCH,56,509367,509359,509357,1533018
+BENCH,57,509368,509352,509381,1533016
+BENCH,58,509369,509355,509353,1532993
+BENCH,59,509393,509358,509355,1533021
+BENCH,60,509370,509357,509356,1533019
+BENCH,61,509367,509359,509357,1533018
+BENCH,62,509368,509352,509381,1533016
+BENCH,63,509369,509355,509353,1532993
+BENCH,64,509393,509358,509355,1533021
+BENCH,65,509370,509357,509356,1533019
+BENCH,66,509367,509359,509357,1533018
+BENCH,67,509368,509352,509381,1533016
+BENCH,68,509369,509355,509353,1532993
+BENCH,69,509393,509358,509355,1533021
+BENCH,70,509370,509357,509356,1533019
+BENCH,71,509367,509359,509357,1533018
+BENCH,72,509368,509352,509381,1533016
+BENCH,73,509369,509355,509353,1532993
+BENCH,74,509393,509358,509355,1533021
+BENCH,75,509370,509357,509356,1533019
+BENCH,76,509367,509359,509357,1533018
+BENCH,77,509368,509352,509381,1533016
+BENCH,78,509369,509355,509353,1532993
+BENCH,79,509393,509358,509355,1533021
+BENCH,80,509370,509357,509356,1533019
+BENCH,81,509367,509359,509357,1533018
+BENCH,82,509368,509352,509381,1533016
+BENCH,83,509369,509355,509353,1532993
+BENCH,84,509393,509358,509355,1533021
+BENCH,85,509370,509357,509356,1533019
+BENCH,86,509367,509359,509357,1533018
+BENCH,87,509368,509352,509381,1533016
+BENCH,88,509369,509355,509353,1532993
+BENCH,89,509393,509358,509355,1533021
+BENCH,90,509370,509357,509356,1533019
+BENCH,91,509367,509359,509357,1533018
+BENCH,92,509368,509352,509381,1533016
+BENCH,93,509369,509355,509353,1532993
+BENCH,94,509393,509358,509355,1533021
+BENCH,95,509370,509357,509356,1533019
+BENCH,96,509367,509359,509357,1533018
+BENCH,97,509368,509352,509381,1533016
+BENCH,98,509369,509355,509353,1532993
+BENCH,99,509393,509358,509355,1533021
+BENCH,100,509370,509357,509356,1533019
+
+> unmount
+tray> 
+tray> unmount
+SD_UNMOUNTED
+tray> 

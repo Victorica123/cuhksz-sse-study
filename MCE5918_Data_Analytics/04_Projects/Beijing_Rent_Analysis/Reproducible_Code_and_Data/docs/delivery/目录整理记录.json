@@ -1,0 +1,605 @@
+{
+  "date": "2026-11-02",
+  "operation": "directory organization; no training or report rerender",
+  "moves": [
+    {
+      "before": "reports/北京租房项目简要介绍.docx",
+      "after": "reports/introduction/北京租房项目简要介绍.docx"
+    },
+    {
+      "before": "reports/项目完整报告.md",
+      "after": "reports/project/项目完整报告.md"
+    },
+    {
+      "before": "reports/北京租房_完整项目报告.pdf",
+      "after": "reports/project/北京租房_完整项目报告.pdf"
+    },
+    {
+      "before": "reports/数据集报告.md",
+      "after": "reports/dataset/数据集报告.md"
+    },
+    {
+      "before": "reports/北京租房_数据集报告.pdf",
+      "after": "reports/dataset/北京租房_数据集报告.pdf"
+    },
+    {
+      "before": "reports/北京租房_四页双栏.pdf",
+      "after": "reports/course_paper/北京租房_四页双栏.pdf"
+    },
+    {
+      "before": "docs/选题改进与要求核查.md",
+      "after": "docs/proposal/选题改进与要求核查.md"
+    },
+    {
+      "before": "docs/课程要求摘录.txt",
+      "after": "docs/proposal/课程要求摘录.txt"
+    },
+    {
+      "before": "docs/组员阅读与答辩指南.md",
+      "after": "docs/guides/组员阅读与答辩指南.md"
+    },
+    {
+      "before": "docs/原始数据清单_仅作对照.md",
+      "after": "docs/archive/原始数据清单_仅作对照.md"
+    },
+    {
+      "before": "docs/原始选题方案_仅作对照.md",
+      "after": "docs/archive/原始选题方案_仅作对照.md"
+    },
+    {
+      "before": "docs/交付文件清单.json",
+      "after": "docs/delivery/交付文件清单.json"
+    },
+    {
+      "before": "tmp/initial_staging",
+      "after": "tmp/archives/initial_staging"
+    },
+    {
+      "before": "tmp/isolated_review",
+      "after": "tmp/archives/isolated_review"
+    },
+    {
+      "before": "tmp/previous_deck.pptx",
+      "after": "tmp/archives/previous_deck.pptx"
+    },
+    {
+      "before": "tmp/final_slides",
+      "after": "tmp/previews/final_slides"
+    },
+    {
+      "before": "tmp/intro_review",
+      "after": "tmp/previews/intro_review"
+    },
+    {
+      "before": "tmp/pdf_review",
+      "after": "tmp/previews/pdf_review"
+    },
+    {
+      "before": "tmp/paper_build",
+      "after": "tmp/builds/paper"
+    },
+    {
+      "before": "tmp/slides",
+      "after": "tmp/builds/slides"
+    },
+    {
+      "before": ".chart-data-54W84e",
+      "after": "tmp/cache/.chart-data-54W84e"
+    },
+    {
+      "before": ".chart-data-LKxZGw",
+      "after": "tmp/cache/.chart-data-LKxZGw"
+    },
+    {
+      "before": ".chart-data-LL2a7N",
+      "after": "tmp/cache/.chart-data-LL2a7N"
+    },
+    {
+      "before": ".chart-data-NKElb5",
+      "after": "tmp/cache/.chart-data-NKElb5"
+    },
+    {
+      "before": "tmp/final_run.log",
+      "after": "tmp/logs/final_run.log"
+    },
+    {
+      "before": "tmp/paper_compile.log",
+      "after": "tmp/logs/paper_compile.log"
+    },
+    {
+      "before": "tmp/polish.py",
+      "after": "tmp/scripts/polish.py"
+    },
+    {
+      "before": "tmp/render_review.py",
+      "after": "tmp/scripts/render_review.py"
+    },
+    {
+      "before": "tmp/slides.log",
+      "after": "tmp/logs/slides.log"
+    },
+    {
+      "before": "tmp/slides_delivered.log",
+      "after": "tmp/logs/slides_delivered.log"
+    },
+    {
+      "before": "tmp/slides_final.log",
+      "after": "tmp/logs/slides_final.log"
+    },
+    {
+      "before": "tmp/slides_polished.log",
+      "after": "tmp/logs/slides_polished.log"
+    },
+    {
+      "before": "tmp/verify_package.py",
+      "after": "tmp/scripts/verify_package.py"
+    }
+  ],
+  "protected_files": [
+    {
+      "before": "data/geo/beijing_districts_16.json",
+      "after": "data/geo/beijing_districts_16.json",
+      "sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95",
+      "after_sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95",
+      "unchanged": true
+    },
+    {
+      "before": "data/geo/beijing_metro_stations.json",
+      "after": "data/geo/beijing_metro_stations.json",
+      "sha256": "249588a992d087d189583b2ff54d85e5288739b253c51daab4c4c8598544ed7b",
+      "after_sha256": "249588a992d087d189583b2ff54d85e5288739b253c51daab4c4c8598544ed7b",
+      "unchanged": true
+    },
+    {
+      "before": "data/processed/data_dictionary.csv",
+      "after": "data/processed/data_dictionary.csv",
+      "sha256": "c78cac2945c3c5556dc0c5313b8c9dfb35e60948b18d014662c292e7f01168f6",
+      "after_sha256": "c78cac2945c3c5556dc0c5313b8c9dfb35e60948b18d014662c292e7f01168f6",
+      "unchanged": true
+    },
+    {
+      "before": "data/processed/model_table.csv",
+      "after": "data/processed/model_table.csv",
+      "sha256": "6f11b628511d78d8b9a94fb0ae1d76a79d40226d2e2ca79948935b2a046797fa",
+      "after_sha256": "6f11b628511d78d8b9a94fb0ae1d76a79d40226d2e2ca79948935b2a046797fa",
+      "unchanged": true
+    },
+    {
+      "before": "data/processed/model_table.parquet",
+      "after": "data/processed/model_table.parquet",
+      "sha256": "5cb36323fa78151cedd86abfc33d3ff9a1649ec570d00d78b2b89b904a3f3d33",
+      "after_sha256": "5cb36323fa78151cedd86abfc33d3ff9a1649ec570d00d78b2b89b904a3f3d33",
+      "unchanged": true
+    },
+    {
+      "before": "data/processed/rejected_rows.csv",
+      "after": "data/processed/rejected_rows.csv",
+      "sha256": "6e2b73f60d5fcf8f5aacd3191d5073399f2116d938b12e596f5900017f98fe4a",
+      "after_sha256": "6e2b73f60d5fcf8f5aacd3191d5073399f2116d938b12e596f5900017f98fe4a",
+      "unchanged": true
+    },
+    {
+      "before": "data/processed/stations_2020.csv",
+      "after": "data/processed/stations_2020.csv",
+      "sha256": "271da95ab2ded1bf2d7e08bd2b829723f334f8d67b179c471b8d420c5f08b529",
+      "after_sha256": "271da95ab2ded1bf2d7e08bd2b829723f334f8d67b179c471b8d420c5f08b529",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/2022.csv",
+      "after": "data/raw/2022.csv",
+      "sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c",
+      "after_sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/2023.csv",
+      "after": "data/raw/2023.csv",
+      "sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b",
+      "after_sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/beijing-rent-dataset.zip",
+      "after": "data/raw/beijing-rent-dataset.zip",
+      "sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e",
+      "after_sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/district_gcj02.json",
+      "after": "data/raw/district_gcj02.json",
+      "sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95",
+      "after_sha256": "7a333e5737d1e69a7e90400874ec908d5cb5c6a8d8efead24c0f137345054d95",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/manifest.csv",
+      "after": "data/raw/manifest.csv",
+      "sha256": "69203a32472d77399fa65e1092a661e239dba2d573d997a4e54863f9d06b6cad",
+      "after_sha256": "69203a32472d77399fa65e1092a661e239dba2d573d997a4e54863f9d06b6cad",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/rent.zip",
+      "after": "data/raw/rent.zip",
+      "sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e",
+      "after_sha256": "d1d249e55bd2b70e6b801f9b9e908947df37e4e7056f15137a9c1430d3134a9e",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/stations_2020.csv",
+      "after": "data/raw/stations_2020.csv",
+      "sha256": "0d16ba5499ba474687817fca1e961cfe5229d112fdaf77861bd16ee84cf10551",
+      "after_sha256": "0d16ba5499ba474687817fca1e961cfe5229d112fdaf77861bd16ee84cf10551",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/stations_LICENSE.txt",
+      "after": "data/raw/stations_LICENSE.txt",
+      "sha256": "630e0742a13d6f1ff728388f22650d000fef4459a4e8754abb9ea691fc3cab93",
+      "after_sha256": "630e0742a13d6f1ff728388f22650d000fef4459a4e8754abb9ea691fc3cab93",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/rent/2022.csv",
+      "after": "data/raw/rent/2022.csv",
+      "sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c",
+      "after_sha256": "cd9084dbead38684907760cd5815fc2f85c98123fd42ef41f5bce4a094e55c6c",
+      "unchanged": true
+    },
+    {
+      "before": "data/raw/rent/2023.csv",
+      "after": "data/raw/rent/2023.csv",
+      "sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b",
+      "after_sha256": "24aca5a315678dcd6dfeff7081c1f456425473406b1b7368a1eb9a9ab228828b",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/block_bootstrap.json",
+      "after": "artifacts/block_bootstrap.json",
+      "sha256": "ae457c036a504543c516dd2a3e72450be42307aca512815ba992d2cb532099f7",
+      "after_sha256": "ae457c036a504543c516dd2a3e72450be42307aca512815ba992d2cb532099f7",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/coefficients.csv",
+      "after": "artifacts/coefficients.csv",
+      "sha256": "ae8ca590aa9c81bad8f8843eeb3d98ab6708aea0fc1ee7cf2f1b9959aacaa706",
+      "after_sha256": "ae8ca590aa9c81bad8f8843eeb3d98ab6708aea0fc1ee7cf2f1b9959aacaa706",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/cv_metrics.csv",
+      "after": "artifacts/cv_metrics.csv",
+      "sha256": "4e0d21f9d058afb7a82caa8c9446682f41f364ec192c0507dd08cd88e7ca92de",
+      "after_sha256": "4e0d21f9d058afb7a82caa8c9446682f41f364ec192c0507dd08cd88e7ca92de",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/data_audit.json",
+      "after": "artifacts/data_audit.json",
+      "sha256": "17165df67817e0f53121277bcb80179edb64b6b4046e7cdee29921b02d19e837",
+      "after_sha256": "17165df67817e0f53121277bcb80179edb64b6b4046e7cdee29921b02d19e837",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/district_summary.csv",
+      "after": "artifacts/district_summary.csv",
+      "sha256": "a8a6305d721683517ba84ca2ff9342469b7aa8eca16110ec437de12cd3f38d32",
+      "after_sha256": "a8a6305d721683517ba84ca2ff9342469b7aa8eca16110ec437de12cd3f38d32",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/median_2022.joblib",
+      "after": "artifacts/median_2022.joblib",
+      "sha256": "93b6885e52bb2e6e66aff29dc2ff6acb9b51f8218bf69b1b89e1a9362452b65d",
+      "after_sha256": "93b6885e52bb2e6e66aff29dc2ff6acb9b51f8218bf69b1b89e1a9362452b65d",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/metrics.csv",
+      "after": "artifacts/metrics.csv",
+      "sha256": "bbb282c7d3427e8dc4034d477df1486bd10ab678477be05d6217fb54699973fe",
+      "after_sha256": "bbb282c7d3427e8dc4034d477df1486bd10ab678477be05d6217fb54699973fe",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/metrics.json",
+      "after": "artifacts/metrics.json",
+      "sha256": "9cd0ffd60161ad89bc15d03c7b9d6b9e9b6d7bdb81a175b5f6b439c764aaec1e",
+      "after_sha256": "9cd0ffd60161ad89bc15d03c7b9d6b9e9b6d7bdb81a175b5f6b439c764aaec1e",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/metro_bins.csv",
+      "after": "artifacts/metro_bins.csv",
+      "sha256": "3da0978088d44b50d21e8cbe705f56df7dad95aeea20675ecb768ae03861cc46",
+      "after_sha256": "3da0978088d44b50d21e8cbe705f56df7dad95aeea20675ecb768ae03861cc46",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/ols_diagnostics.csv",
+      "after": "artifacts/ols_diagnostics.csv",
+      "sha256": "677ebbab18c2908d05ae2974435b490de259653772bb957966854dda50f2ccc2",
+      "after_sha256": "677ebbab18c2908d05ae2974435b490de259653772bb957966854dda50f2ccc2",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/ols_summary.txt",
+      "after": "artifacts/ols_summary.txt",
+      "sha256": "365abaeca0beb0900174dac3942d61bea3c84dfd9e2e0eb98940fb0db8996a54",
+      "after_sha256": "365abaeca0beb0900174dac3942d61bea3c84dfd9e2e0eb98940fb0db8996a54",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/oof_predictions.csv",
+      "after": "artifacts/oof_predictions.csv",
+      "sha256": "00e7c8209c047d4fb6ab39c4c69f988dd7486c3581008879c3c76c6e131e0ce1",
+      "after_sha256": "00e7c8209c047d4fb6ab39c4c69f988dd7486c3581008879c3c76c6e131e0ce1",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/permutation_importance.csv",
+      "after": "artifacts/permutation_importance.csv",
+      "sha256": "49dad4b96e4d9c1e20d1ccdd2a4df60586e9b27c2203564cd8d06826de7131a5",
+      "after_sha256": "49dad4b96e4d9c1e20d1ccdd2a4df60586e9b27c2203564cd8d06826de7131a5",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/protocol.json",
+      "after": "artifacts/protocol.json",
+      "sha256": "204c07cc79b5fd9be635d860f8e9df51c088a97460b2c2c54afad35395a79f43",
+      "after_sha256": "204c07cc79b5fd9be635d860f8e9df51c088a97460b2c2c54afad35395a79f43",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/report_facts.json",
+      "after": "artifacts/report_facts.json",
+      "sha256": "9ebc4f6a0ddca737b8bb029ef54e7cd688eb3105164469ebd23fe19787da1c39",
+      "after_sha256": "9ebc4f6a0ddca737b8bb029ef54e7cd688eb3105164469ebd23fe19787da1c39",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/residual_moran.json",
+      "after": "artifacts/residual_moran.json",
+      "sha256": "9cd69a7581a8107a75e71870eb1eb99358c355da05df91846e98529a388c5425",
+      "after_sha256": "9cd69a7581a8107a75e71870eb1eb99358c355da05df91846e98529a388c5425",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/ridge_2022.joblib",
+      "after": "artifacts/ridge_2022.joblib",
+      "sha256": "3e9c441a4cd0e07cfe3a8b4dbe93103dafd11cca59f73537c416d8b79a734356",
+      "after_sha256": "3e9c441a4cd0e07cfe3a8b4dbe93103dafd11cca59f73537c416d8b79a734356",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/run_environment.json",
+      "after": "artifacts/run_environment.json",
+      "sha256": "1f7626bf3add17e8c96c8cdbdd3ffe88910dd7b666c93f210140ad08157ca666",
+      "after_sha256": "1f7626bf3add17e8c96c8cdbdd3ffe88910dd7b666c93f210140ad08157ca666",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/shap_importance.csv",
+      "after": "artifacts/shap_importance.csv",
+      "sha256": "9bf4071e0d0489b606289e98047e1af4ab6ce1fcc345a88ccbdd5373495787da",
+      "after_sha256": "9bf4071e0d0489b606289e98047e1af4ab6ce1fcc345a88ccbdd5373495787da",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/shap_sample.npz",
+      "after": "artifacts/shap_sample.npz",
+      "sha256": "4d1b972a5434a63a7099603223ddec4f9555d7e5ef689252b3394c8f97cac191",
+      "after_sha256": "4d1b972a5434a63a7099603223ddec4f9555d7e5ef689252b3394c8f97cac191",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/supplied_osm_nodes_audit.csv",
+      "after": "artifacts/supplied_osm_nodes_audit.csv",
+      "sha256": "4835ba373eaeb3448657fa99ca119964391e3033722cc9690776af5b15a58629",
+      "after_sha256": "4835ba373eaeb3448657fa99ca119964391e3033722cc9690776af5b15a58629",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/supplied_source_audit.json",
+      "after": "artifacts/supplied_source_audit.json",
+      "sha256": "222bceaec735caf3c33807e9aa42106883e80467da9370915ea4290ba7f77419",
+      "after_sha256": "222bceaec735caf3c33807e9aa42106883e80467da9370915ea4290ba7f77419",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/transfer_predictions.csv",
+      "after": "artifacts/transfer_predictions.csv",
+      "sha256": "af6486af5b7919f93a7353c4c4ecad61c4fe5efb19eec6d49bb876336e4faa1a",
+      "after_sha256": "af6486af5b7919f93a7353c4c4ecad61c4fe5efb19eec6d49bb876336e4faa1a",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/vif.csv",
+      "after": "artifacts/vif.csv",
+      "sha256": "92f7c0f626aef530b92fea26a41cb5c5bb6ca0f4562011428034884911bbb715",
+      "after_sha256": "92f7c0f626aef530b92fea26a41cb5c5bb6ca0f4562011428034884911bbb715",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/xgb_2022.joblib",
+      "after": "artifacts/xgb_2022.joblib",
+      "sha256": "9cb951c10b483e6ad397d727ff53a3f58560affefa1d492d3954b07e28c40093",
+      "after_sha256": "9cb951c10b483e6ad397d727ff53a3f58560affefa1d492d3954b07e28c40093",
+      "unchanged": true
+    },
+    {
+      "before": "artifacts/year_summary.csv",
+      "after": "artifacts/year_summary.csv",
+      "sha256": "6cda2d4bc85d6eb4451acf531d802885e47ddef5731be8d753de94982fda16a3",
+      "after_sha256": "6cda2d4bc85d6eb4451acf531d802885e47ddef5731be8d753de94982fda16a3",
+      "unchanged": true
+    },
+    {
+      "before": "reports/北京租房_四页双栏.pdf",
+      "after": "reports/course_paper/北京租房_四页双栏.pdf",
+      "sha256": "4cdbe13c74e34d93d9808bd8e8c99a3ec1855a2d78783bc8987826ce0acf9b14",
+      "after_sha256": "4cdbe13c74e34d93d9808bd8e8c99a3ec1855a2d78783bc8987826ce0acf9b14",
+      "unchanged": true
+    },
+    {
+      "before": "reports/北京租房_完整项目报告.pdf",
+      "after": "reports/project/北京租房_完整项目报告.pdf",
+      "sha256": "2fcb44733eb9c141cdc860d3819722bb4f14e254600a8e60fb0a55e5ea4b5419",
+      "after_sha256": "2fcb44733eb9c141cdc860d3819722bb4f14e254600a8e60fb0a55e5ea4b5419",
+      "unchanged": true
+    },
+    {
+      "before": "reports/北京租房_数据集报告.pdf",
+      "after": "reports/dataset/北京租房_数据集报告.pdf",
+      "sha256": "b3c5da58d49cd107b83361d36a0eae71385fae34cb9a45014d49000b20eb42f2",
+      "after_sha256": "b3c5da58d49cd107b83361d36a0eae71385fae34cb9a45014d49000b20eb42f2",
+      "unchanged": true
+    },
+    {
+      "before": "reports/北京租房项目简要介绍.docx",
+      "after": "reports/introduction/北京租房项目简要介绍.docx",
+      "sha256": "4dee61a2a0d4cc3c62c95a21772c02e1a761a834ad4dffda08e5358f38ee5b21",
+      "after_sha256": "4dee61a2a0d4cc3c62c95a21772c02e1a761a834ad4dffda08e5358f38ee5b21",
+      "unchanged": true
+    },
+    {
+      "before": "reports/course_paper/main.tex",
+      "after": "reports/course_paper/main.tex",
+      "sha256": "550c936f426333fd00a5af371ae4aa1e3e9f22565a55b9ed16b3a1aa809bfacf",
+      "after_sha256": "550c936f426333fd00a5af371ae4aa1e3e9f22565a55b9ed16b3a1aa809bfacf",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/importance.pdf",
+      "after": "reports/figures/importance.pdf",
+      "sha256": "32d25990616ea7b5fe931350a2ee20ed17c3d0784eccaca2459eb1acba738329",
+      "after_sha256": "32d25990616ea7b5fe931350a2ee20ed17c3d0784eccaca2459eb1acba738329",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/importance.png",
+      "after": "reports/figures/importance.png",
+      "sha256": "cd03e44146861121db9346b818f2aaeb7ef83443f755dba1dac66513e908676c",
+      "after_sha256": "cd03e44146861121db9346b818f2aaeb7ef83443f755dba1dac66513e908676c",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/metro_association.pdf",
+      "after": "reports/figures/metro_association.pdf",
+      "sha256": "4a39e42355ecbb120039259b1fbd42823af6af5796739f2686b29a23040c7be1",
+      "after_sha256": "4a39e42355ecbb120039259b1fbd42823af6af5796739f2686b29a23040c7be1",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/metro_association.png",
+      "after": "reports/figures/metro_association.png",
+      "sha256": "21183f783c7629433c18f7b5784d79242dd212231baea07a50a61472133ca520",
+      "after_sha256": "21183f783c7629433c18f7b5784d79242dd212231baea07a50a61472133ca520",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/metro_gradient.pdf",
+      "after": "reports/figures/metro_gradient.pdf",
+      "sha256": "0f18390429af658fb9848c9144516ea818b043880df035bd37d38455bd93f9dc",
+      "after_sha256": "0f18390429af658fb9848c9144516ea818b043880df035bd37d38455bd93f9dc",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/metro_gradient.png",
+      "after": "reports/figures/metro_gradient.png",
+      "sha256": "d5288037e964ba1697abcffe9453de9c3edd84d0d66caa1183beded06fc8ce9b",
+      "after_sha256": "d5288037e964ba1697abcffe9453de9c3edd84d0d66caa1183beded06fc8ce9b",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/prediction_scatter.pdf",
+      "after": "reports/figures/prediction_scatter.pdf",
+      "sha256": "723703df58b1a6919cce0ce6e2b549c415b19efc676a788ae2636f2a7472b9d5",
+      "after_sha256": "723703df58b1a6919cce0ce6e2b549c415b19efc676a788ae2636f2a7472b9d5",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/prediction_scatter.png",
+      "after": "reports/figures/prediction_scatter.png",
+      "sha256": "7387273e230f14ccf2b23b227cb310efb9910e63710fbb5ec44c45fe69c69083",
+      "after_sha256": "7387273e230f14ccf2b23b227cb310efb9910e63710fbb5ec44c45fe69c69083",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/sample_shift.pdf",
+      "after": "reports/figures/sample_shift.pdf",
+      "sha256": "bbc024124d5d9ebb4cfadca4932cf7e3edad05dca6bd311c71e730a0d3288429",
+      "after_sha256": "bbc024124d5d9ebb4cfadca4932cf7e3edad05dca6bd311c71e730a0d3288429",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/sample_shift.png",
+      "after": "reports/figures/sample_shift.png",
+      "sha256": "08425556b64fa638d1264bbe242d6e569c7bdaf8b9b185b4e39df7f3a5f376d3",
+      "after_sha256": "08425556b64fa638d1264bbe242d6e569c7bdaf8b9b185b4e39df7f3a5f376d3",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/spatial_rent.pdf",
+      "after": "reports/figures/spatial_rent.pdf",
+      "sha256": "5695afdca9122b324ae8d038be96217108c98ec1a872075c9404fb3cc98b34c0",
+      "after_sha256": "5695afdca9122b324ae8d038be96217108c98ec1a872075c9404fb3cc98b34c0",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/spatial_rent.png",
+      "after": "reports/figures/spatial_rent.png",
+      "sha256": "a084932e617060a3476ab1cb68042f54c95ae23a765d43149785e302d451f255",
+      "after_sha256": "a084932e617060a3476ab1cb68042f54c95ae23a765d43149785e302d451f255",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/transfer_error.pdf",
+      "after": "reports/figures/transfer_error.pdf",
+      "sha256": "b87036fce9187ede816d1b7b7c378a14fe3b05736625417bb68917d7f850e99d",
+      "after_sha256": "b87036fce9187ede816d1b7b7c378a14fe3b05736625417bb68917d7f850e99d",
+      "unchanged": true
+    },
+    {
+      "before": "reports/figures/transfer_error.png",
+      "after": "reports/figures/transfer_error.png",
+      "sha256": "e52ebcfbabd4b0ebea05e6febb06d202973f35ba61ff5b0a2c27af59dc22c18b",
+      "after_sha256": "e52ebcfbabd4b0ebea05e6febb06d202973f35ba61ff5b0a2c27af59dc22c18b",
+      "unchanged": true
+    },
+    {
+      "before": "reports/presentation/Group43_BeijingRent.pptx",
+      "after": "reports/presentation/Group43_BeijingRent.pptx",
+      "sha256": "609997fde90a92f6585b8a7c8a779f292e5d308fef928f36c9fd0ccb10b8f91c",
+      "after_sha256": "609997fde90a92f6585b8a7c8a779f292e5d308fef928f36c9fd0ccb10b8f91c",
+      "unchanged": true
+    },
+    {
+      "before": "reports/course_paper/images/importance.pdf",
+      "after": "reports/course_paper/images/importance.pdf",
+      "sha256": "f1163c4a441beabf221932f7a14f0d667e0d16c0911c39a28956fb72f018e81c",
+      "after_sha256": "f1163c4a441beabf221932f7a14f0d667e0d16c0911c39a28956fb72f018e81c",
+      "unchanged": true
+    },
+    {
+      "before": "reports/course_paper/images/map.pdf",
+      "after": "reports/course_paper/images/map.pdf",
+      "sha256": "f14ca92fab02757c86963a03371c81f077e4c346825322423147d79a03aa2c2f",
+      "after_sha256": "f14ca92fab02757c86963a03371c81f077e4c346825322423147d79a03aa2c2f",
+      "unchanged": true
+    },
+    {
+      "before": "reports/course_paper/images/transfer.pdf",
+      "after": "reports/course_paper/images/transfer.pdf",
+      "sha256": "b39236458a03dbd28a2caec526c4cb3d5adfd6ba434ee48c0f2172bf48c2b86e",
+      "after_sha256": "b39236458a03dbd28a2caec526c4cb3d5adfd6ba434ee48c0f2172bf48c2b86e",
+      "unchanged": true
+    }
+  ],
+  "verified_unchanged_count": 66,
+  "models_retrained": false,
+  "run_script_hash_unchanged": true
+}

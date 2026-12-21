@@ -1,0 +1,64 @@
+{
+  "fixed_groups": [
+    "S07P001",
+    "S07P003",
+    "S07P004",
+    "S07P006",
+    "S07P008",
+    "S07P010"
+  ],
+  "bench_group": "S07P004",
+  "slot_count": 18,
+  "models": {
+    "fp32": {
+      "model": "work\\formal\\s01-cnn\\parts_fp32.tflite",
+      "model_bytes": 27756,
+      "merged_firmware_bytes": 625552,
+      "sha256": "f1f5e03296d4027794ab417209682d9bf0d14c9fcbab84a60b195c9cb6ea0700",
+      "top1_agreements": 18,
+      "correct": 17,
+      "high_conf_correct": 9,
+      "max_prob_delta": 5.06501674651938e-06,
+      "arena_reserved": 393216,
+      "arena_used": 165704,
+      "benchmark": {
+        "single_invoke": {
+          "n": 300,
+          "p50_ms": 509.358,
+          "p95_ms": 509.393
+        },
+        "three_rois": {
+          "n": 100,
+          "p50_ms": 1533.018,
+          "p95_ms": 1533.021
+        }
+      }
+    },
+    "int8": {
+      "model": "work\\formal\\s01-cnn\\parts_int8.tflite",
+      "model_bytes": 11776,
+      "merged_firmware_bytes": 609568,
+      "sha256": "9e4d78cdd77eb3dbea7ab0b235ba65fb5292effcbf0c2022aa811780a6bb7420",
+      "top1_agreements": 18,
+      "correct": 17,
+      "high_conf_correct": 10,
+      "max_prob_delta": 0.027342500000000047,
+      "arena_reserved": 393216,
+      "arena_used": 43628,
+      "benchmark": {
+        "single_invoke": {
+          "n": 300,
+          "p50_ms": 177.501,
+          "p95_ms": 177.567
+        },
+        "three_rois": {
+          "n": 100,
+          "p50_ms": 535.044,
+          "p95_ms": 535.091
+        }
+      },
+      "raw_vectors_equal": 16,
+      "max_raw_delta": 7
+    }
+  }
+}

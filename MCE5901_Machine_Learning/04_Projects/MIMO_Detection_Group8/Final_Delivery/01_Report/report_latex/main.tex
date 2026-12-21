@@ -1,0 +1,267 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{bm}
+
+\begin{document}
+
+\title{Lightweight Unfolded MIMO Signal Detection Under Imperfect Channel Information}
+
+\author{\IEEEauthorblockN{Yuxiang Xie, Xingrun Zhao, Yushi Zheng, Xi Luo (Group 8)}
+\IEEEauthorblockA{School of Science and Engineering, The Chinese University of Hong Kong, Shenzhen\\
+\small E-mails: \{memberA, memberB, memberC, memberD\}@link.cuhk.edu.cn}
+}
+
+\maketitle
+
+\begin{abstract}
+Multiple-input multiple-output (MIMO) systems boost wireless throughput through spatial multiplexing, but recovering transmitted bits accurately and quickly becomes difficult when channel state information (CSI) is imperfect or antennas are spatially correlated. We systematically evaluate five detectors on a shared $4\times4$ 4-QAM benchmark covering 97,500 transmissions and 17 operating conditions: three conventional baselines---Zero-Forcing (ZF), Minimum Mean Square Error (MMSE), and Exhaustive Maximum Likelihood (ML)---and two learning-based models---an 8-layer physics-unfolded detector (M1, only 24 trainable parameters) and a 4-layer multilayer perceptron (M2, 110,472 parameters). All learned models train solely on clean, independent Rayleigh channels and are tested under clean, imperfect-CSI, and spatially correlated regimes. Our results yield three clear findings: (1) under 5\%--10\% CSI error at 10 dB, M1 beats MMSE by 1.14 to 3.95 percentage points (up to 40\% lower BER) while running at 0.97 $\mu$s/sample on CPU (20$\times$ faster than ML); (2) M1 dominates M2 across all 17 conditions despite using 4,600$\times$ fewer parameters; and (3) strong spatial correlation ($\rho=0.9$) is a clear failure boundary where M1 rises to 19.98\% BER versus 12.42\% for MMSE.
+\end{abstract}
+
+\begin{IEEEkeywords}
+MIMO signal detection, deep unfolding, imperfect CSI, spatial correlation, MMSE, maximum likelihood.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Multiple-input multiple-output (MIMO) transmission is a cornerstone of modern 5G and emerging 6G wireless networks because it transmits multiple data streams simultaneously over the same time-frequency resource \cite{letaief2019roadmap}. At the receiver, however, all spatial streams arrive superimposed with additive noise, requiring reliable detection algorithms to separate them \cite{yang2015fifty}.
+
+Classical detectors exhibit a sharp trade-off between accuracy and speed. Linear equalizers such as Zero-Forcing (ZF) and Minimum Mean Square Error (MMSE) run in microseconds via a single matrix inversion, yet degrade rapidly when channel estimates are noisy or ill-conditioned. Conversely, exhaustive Maximum Likelihood (ML) search achieves optimal error rates, but its candidate count grows exponentially as $M^{N_t}$ with modulation order M and transmit antennas $N_t$, making it impractical beyond small arrays \cite{yang2015fifty}.
+
+Recent work applies deep learning to bridge this gap. Rather than training generic black-box networks, model-driven deep unfolding converts classical iterative optimization steps into a compact sequence of trainable layers. DetNet \cite{samuel2019detnet} unfolds projected gradient descent into a neural detector; OAMP-Net \cite{he2020oampnet} adds a handful of learned scalars to orthogonal approximate message passing and analyzes CSI mismatch; and MMNet \cite{khani2020mmnet} shows that fixed unfolded parameters degrade under strong spatial correlation unless adapted to the correlated channel distribution.
+
+Motivated by these studies, our project asks a direct question: Can a lightweight unfolded detector with only 24 scalar parameters achieve a better balance of bit error rate (BER), CSI-error robustness, and inference speed than conventional linear, ML, and black-box MLP detectors?
+
+To answer this cleanly and fairly, our team built a unified verified dataset with zero channel leakage (Yuxiang Xie), implemented and verified ZF, MMSE, and ML baselines across all 17 test conditions (Xingrun Zhao), trained and verified the M1 unfolded and M2 MLP detectors across three random seeds (Yushi Zheng), and unified all five detectors under identical test splits and batch-256 CPU timing (Xi Luo).
+
+\section{Problem Description and Modelling}
+
+\subsection{MIMO Signal and Power Model}
+We study an uncoded $4\times4$ MIMO link ($N_t=N_r=4$) using Gray-mapped 4-QAM (QPSK), where each transmit vector carries 8 bits (2 bits per antenna). Each symbol $x_k$ $(k=1,\ldots,4)$ maps bits $(b_{2k-1},b_{2k})\in\{0,1\}^2$ as
+\begin{equation}
+x_k = \frac{(1 - 2b_{2k-1}) + j(1 - 2b_{2k})}{\sqrt{2}},
+\label{eq:qam}
+\end{equation}
+so average symbol energy is $\mathbb{E}[|x_k|^2]=E_s=1$ and bit energy is $E_b=E_s/\log_2(4)=0.5$. The complex baseband received vector is
+\begin{equation}
+\mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{n},
+\label{eq:mimo}
+\end{equation}
+where $\mathbf{H}\in\mathbb{C}^{4\times4}$ is the channel matrix and $\mathbf{n}\sim\mathcal{CN}(\mathbf{0},N_0\mathbf{I}_4)$ is circular complex Gaussian noise. For a per-bit SNR $\gamma=10^{(E_b/N_0)_{\rm dB}/10}$, the noise variance per receive antenna is $N_0=1/(2\gamma)$ \cite{tse2005fundamentals}.
+
+\subsection{Imperfect CSI and Spatial Correlation Models}
+To measure practical receiver robustness, we introduce two realistic channel mismatches during testing:
+\begin{itemize}
+\item \textbf{Imperfect CSI:} Detectors receive a noisy channel estimate rather than the true matrix H:
+\begin{equation}
+\hat{\mathbf{H}} = \mathbf{H} + \mathbf{E}, \quad E_{ij} \stackrel{\text{i.i.d.}}{\sim} \mathcal{CN}(0, \sigma_e^2),
+\label{eq:csi}
+\end{equation}
+with $\sigma_e^2\in\{0,0.01,0.05,0.10\}$ representing 0\% to 10\% estimation error energy.
+\item \textbf{Kronecker Spatial Correlation:} For correlated antennas with coefficient $\rho\in\{0,0.3,0.6,0.9\}$,
+\begin{equation}
+\mathbf{H} = \mathbf{R}_r^{1/2} \mathbf{H}_w \mathbf{R}_t^{1/2}, \quad [\mathbf{R}]_{a,b} = \rho^{|a-b|},
+\label{eq:corr}
+\end{equation}
+where $\mathbf{H}_w$ has i.i.d. $\mathcal{CN}(0,1)$ entries and $\mathbf{R}_r=\mathbf{R}_t=\mathbf{R}$. Higher $\rho$ strengthens inter-antenna coupling and raises the channel condition number.
+\end{itemize}
+
+\subsection{Dataset Design and Anti-Leakage Verification}
+Table~\ref{tab:dataset} summarizes our shared simulation dataset generated with master seed 20261130. To prevent data leakage, splits are partitioned strictly by unique channel realization ID (\texttt{channel\_id}), guaranteeing zero channel overlap between training, validation, and testing. Crucially, training and validation use only matched clean i.i.d. channels ($\rho=0,\ \sigma_e^2=0$) across mixed SNR (0--20 dB), whereas CSI errors (E2) and spatial correlation (E3) appear strictly in testing. Automatic verification confirms exact signal consistency ($\max\|\mathbf{y}-\mathbf{H}\mathbf{x}-\mathbf{n}\|/\text{scale}\le1.39\times10^{-7}$) and noise/CSI variances within $\pm$1.2\% across all 17 test conditions.
+
+\begin{table}[!t]
+\centering
+\caption{Simulation Dataset Splits and 17 Evaluation Conditions}
+\label{tab:dataset}
+\resizebox{\columnwidth}{!}{\begin{tabular}{llrr}
+\toprule
+\textbf{Split / Exp.} & \textbf{Channel Conditions} & \textbf{Channels} & \textbf{Samples} \\
+\midrule
+Train & $\rho=0,\ \sigma_e^2=0$, $E_b/N_0=0,2,\dots,20$ dB & 1,000 & 10,000 \\
+Validation & $\rho=0,\ \sigma_e^2=0$, $E_b/N_0=0,2,\dots,20$ dB & 250 & 2,500 \\
+\midrule
+Test -- E1 (11) & $\rho=0,\ \sigma_e^2=0$, $E_b/N_0 = 0,2,\dots,20$ dB & 1,100 & 55,000 \\
+Test -- E2 (3) & $E_b/N_0=10$ dB, $\rho=0$, $\sigma_e^2 \in \{.01,.05,.10\}$ & 300 & 15,000 \\
+Test -- E3 (3) & $E_b/N_0=10$ dB, $\sigma_e^2=0$, $\rho \in \{.3,.6,.9\}$ & 300 & 15,000 \\
+\midrule
+\textbf{Total} & \textbf{Zero channel\_id overlap across splits} & \textbf{2,950} & \textbf{97,500} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Algorithm}
+Every detector receives identical inputs $(\mathbf{y},\hat{\mathbf{H}},N_0)$ and recovers the 8 transmitted bits via hard sign decisions on the real and imaginary symbol components.
+
+\subsection{Conventional Baselines (ZF, MMSE, and ML)}
+\begin{enumerate}
+\item \textbf{Zero-Forcing (ZF):} Computes the pseudoinverse $\hat{\mathbf{x}}_{\rm ZF}=(\hat{\mathbf{H}}^H\hat{\mathbf{H}})^{-1}\hat{\mathbf{H}}^H\mathbf{y}$ to remove inter-stream interference directly, which can amplify noise on ill-conditioned channels.
+\item \textbf{MMSE:} Adds noise-variance regularization before inversion:
+\begin{equation}
+\hat{\mathbf{x}}_{\text{MMSE}} = (\hat{\mathbf{H}}^H \hat{\mathbf{H}} + N_0 \mathbf{I}_4)^{-1} \hat{\mathbf{H}}^H \mathbf{y},
+\label{eq:mmse}
+\end{equation}
+striking an optimal linear balance between interference cancellation and noise amplification.
+\item \textbf{Exhaustive ML:} Searches all $4^4=256$ valid 4-QAM vectors $\mathbf{c}\in\mathcal{A}^4$ and selects $\hat{\mathbf{x}}_{\rm ML}=\arg\min_{\mathbf{c}}\|\mathbf{y}-\hat{\mathbf{H}}\mathbf{c}\|_2^2$, setting the accuracy ceiling on $\hat{\mathbf{H}}$.
+\end{enumerate}
+
+\subsection{Learning-Based Detectors (M1 Unfolded vs.\ M2 MLP)}
+For real-valued neural layers, we form the equivalent 8-dimensional real system $\mathbf{r}=[\Re(\mathbf{y});\Im(\mathbf{y})]\in\mathbb{R}^8$ and
+\begin{equation}
+\mathbf{A} = \begin{bmatrix} \Re(\hat{\mathbf{H}}) & -\Im(\hat{\mathbf{H}}) \\ \Im(\hat{\mathbf{H}}) & \Re(\hat{\mathbf{H}}) \end{bmatrix} \in \mathbb{R}^{8 \times 8}.
+\end{equation}
+
+\textbf{M1 (8-Layer Unfolded Detector, 24 Parameters):} Rather than inverting $\mathbf{A}^T\mathbf{A}$, M1 unfolds 8 regularized gradient steps with soft constellation projection (Algorithm 1). Each layer learns only three scalars---step size $\alpha_t$, regularization weight $\lambda_t$, and slope $\beta_t$---giving $3\times8=24$ parameters total. The bounded $\tanh(\cdot)/\sqrt{2}$ output softly pushes estimates toward $\pm1/\sqrt{2}$ and acts as a natural brake against noisy channel errors.
+
+\begin{algorithm}[!t]
+\caption{M1 8-Layer Unfolded MIMO Detector}
+\label{alg:m1}
+\KwIn{Real vector $\mathbf{r} \in \mathbb{R}^8$, matrix $\mathbf{A} \in \mathbb{R}^{8\times 8}$, noise power $N_0$}
+\KwOut{Symbol estimate $\mathbf{x}_8 \in \mathbb{R}^8$ (bits from $\operatorname{sign}(\mathbf{x}_8)$)}
+Compute Gram matrix $\mathbf{G} = \mathbf{A}^T\mathbf{A}$, matched filter $\mathbf{b} = \mathbf{A}^T\mathbf{r}$\;
+Compute scale $s = \max(\|\mathbf{G}\|_F, 10^{-6})$ and initialize $\mathbf{x}_0 = \mathbf{0}$\;
+\For{$t = 1$ \KwTo $8$}{
+  $q_t = \operatorname{softplus}(\lambda_t) \cdot N_0$\;
+  $\mathbf{g}_t = \mathbf{b} - \mathbf{G}\mathbf{x}_{t-1} - q_t \mathbf{x}_{t-1}$\;
+  $\mathbf{z}_t = \mathbf{x}_{t-1} + \frac{2\sigma(\alpha_t)}{s + q_t} \mathbf{g}_t$\;
+  $\mathbf{x}_t = \frac{1}{\sqrt{2}} \tanh\!\big(\operatorname{softplus}(\beta_t)\,\mathbf{z}_t\big)$\;
+}
+\Return $\mathbf{x}_8$\;
+\end{algorithm}
+
+\textbf{M2 (Plain MLP Control, 110,472 Parameters):} As a direct black-box baseline, M2 concatenates r, $\Re(\hat{\mathbf{H}})$, $\Im(\hat{\mathbf{H}})$, and $N_0$ into a 41-dimensional input vector fed through dense layers $41\to256\to256\to128\to8$ with ReLU hidden activations and a scaled $\tanh(\cdot)/\sqrt{2}$ output.
+
+\subsection{Training Setup and Convergence}
+Both M1 and M2 are trained on the exact same 10,000 training and 2,500 validation samples across three random seeds (42, 123, 2026) using AdamW \cite{loshchilov2019adamw} (learning rates 0.02 for M1 and 0.001 for M2, weight decay $10^{-4}$), MSE loss, batch size 256, gradient clipping at 1.0, and early stopping (patience 20, max 150 epochs). Best checkpoints minimize validation BER.
+
+Fig.~\ref{fig:train} compares validation BER curves over epochs. Guided by explicit physics structure, M1 converges rapidly in roughly 12 epochs to a validation BER of 3.08\% with near-zero variance across seeds. In sharp contrast, M2 stalls around 17.7\% validation BER while its training MSE keeps falling, showing severe overfitting.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/fig5_training_en.png}
+\caption{Validation BER convergence over training epochs (3-seed mean and min-max band). M1 converges within $\sim$12 epochs using 24 parameters, whereas the 110,472-parameter MLP (M2) stalls near 17.7\%.}
+\label{fig:train}
+\end{figure}
+
+\section{Experiment and Results}
+All five detectors were evaluated on the identical 85,000-sample test set (5,000 samples / 40,000 bits per condition across 17 conditions). M1 and M2 report 3-seed means; all ZF, MMSE, and ML counts passed independent cross-checks with zero bit discrepancies.
+
+\subsection{Experiment E1: Perfect CSI Across SNR (0--20 dB)}
+Fig.~\ref{fig:e1} compares all five detectors under clean, independent Rayleigh channels ($\rho=0,\ \sigma_e^2=0$) from 0 to 20 dB. In the heavy-noise regime at 0 dB, M1 achieves 6.55\% BER, slightly outperforming linear MMSE (6.86\%) and more than halving ZF's error rate (15.99\%). Here, M1's per-layer tanh projection acts as a nonlinear denoiser that suppresses large noise excursions. At 2 dB, M1 (4.75\%) matches MMSE (4.73\%).
+
+From 4 dB to 20 dB, however, linear equalizers steadily approach zero error: MMSE drops from 3.04\% (4 dB) to 0.78\% (10 dB) and 0.02\% (20 dB), while ML records zero observed errors at $\ge$10 dB. By contrast, M1 reaches an error floor near 2.3\%--2.8\%. Because M1 runs only eight first-order gradient iterations from zero without exact matrix inversion, residual inter-stream interference remains once noise vanishes. Meanwhile, M2 stays flat at 17.4\%--19.8\% across all SNR levels, confirming that unstructured regression cannot generalize across random MIMO matrices with 10,000 training samples.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_E1_snr_en.png}
+\caption{Experiment E1: Bit error rate versus per-bit SNR $E_b/N_0$ under perfect CSI and independent Rayleigh fading ($\rho=0,\ \sigma_e^2=0$).}
+\label{fig:e1}
+\end{figure}
+
+\subsection{Experiment E2: Robustness Under Imperfect CSI}
+Fig.~\ref{fig:e2} and Table~\ref{tab:e2} present the central finding of our study: detector robustness at 10 dB as CSI estimation error variance $\sigma_e^2$ increases from 0\% to 10\%. Because linear equalizers invert the noisy estimate $\hat{\mathbf{H}}$ directly as if it were exact, channel errors are amplified severely. As $\sigma_e^2$ moves from 0 to 0.10, MMSE's BER surges 12.5$\times$ (from 0.78\% to 9.80\%), and ZF climbs to 13.99\%.
+
+Remarkably, even though M1 was trained strictly on perfect-CSI data ($\sigma_e^2=0$), its error rate rises only 2.2$\times$ (from 2.66\% to 5.85\%). M1 crosses below MMSE between 1\% and 5\% CSI error---achieving 3.90\% vs. 5.04\% at $\sigma_e^2=0.05$ (23\% relative reduction)---and widens its lead to 5.85\% vs. 9.80\% at $\sigma_e^2=0.10$, saving 3.95 percentage points (40\% relative BER reduction) and cutting ZF errors by more than half.
+
+Why does a 24-parameter unfolded detector resist unseen CSI noise so well? Two built-in mechanisms explain this behavior: first, learned per-layer damping softens the gradient step instead of performing an aggressive matrix inverse; second, the bounded $\tanh(\cdot)/\sqrt{2}$ mapping clips oversized updates at every layer, preventing corrupted entries in $\hat{\mathbf{H}}$ from throwing symbol estimates far off the constellation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_E2_csi_en.png}
+\caption{Experiment E2: Bit error rate versus CSI error variance $\sigma_e^2$ at 10 dB ($\rho=0$). M1 overtakes MMSE at 5\% error and achieves a 40\% relative BER reduction at 10\% error.}
+\label{fig:e2}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{BER Under Imperfect CSI (E2, $E_b/N_0=10$ dB, $\rho=0$)}
+\label{tab:e2}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+$\bm{\sigma_e^2}$ & \textbf{ZF} & \textbf{MMSE} & \textbf{ML} & \textbf{M1} & \textbf{M2} & \textbf{M1 vs.\ MMSE} \\
+\midrule
+0.00 & 2.05\% & 0.78\% & 0.00\% & 2.66\% & 17.79\% & $+1.88$ pp \\
+0.01 & 4.53\% & 1.80\% & 0.01\% & 3.13\% & 17.55\% & $+1.33$ pp \\
+0.05 & 8.82\% & 5.04\% & 0.54\% & \textbf{3.90\%} & 18.66\% & \textbf{$-$1.14 pp ($-$23\%)} \\
+0.10 & 13.99\% & 9.80\% & 2.68\% & \textbf{5.85\%} & 19.19\% & \textbf{$-$3.95 pp ($-$40\%)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Experiment E3: Spatial Correlation Failure Boundary}
+Fig.~\ref{fig:e3} evaluates out-of-distribution generalization under Kronecker antenna correlation ($\rho\in\{0,0.3,0.6,0.9\}$ at 10 dB, perfect CSI). Under mild correlation ($\rho=0.3$), M1 degrades gently from 2.66\% to 3.67\%. At moderate correlation ($\rho=0.6$), M1 rises to 8.13\%, slightly behind ZF (7.62\%) and MMSE (2.60\%).
+
+Under severe correlation ($\rho=0.9$), closely spaced antennas receive nearly collinear mixtures, making H heavily ill-conditioned. Here M1 jumps to 19.98\% BER---trailing MMSE (12.42\%) by 7.56 percentage points, while still beating ZF (27.97\%) and M2 (29.18\%). This cleanly identifies M1's main operating boundary: fixed step sizes learned solely on independent channels converge too slowly within eight gradient steps on highly correlated matrices, mirroring observations in MMNet \cite{khani2020mmnet}. Including correlated channels during training or increasing layer depth directly addresses this gap.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_E3_corr_en.png}
+\caption{Experiment E3: Bit error rate versus spatial correlation coefficient $\rho$ at 10 dB ($\sigma_e^2=0$). Strong correlation ($\rho=0.9$) exposes M1's primary out-of-distribution boundary.}
+\label{fig:e3}
+\end{figure}
+
+\subsection{Complexity and Unified Runtime Trade-Off}
+To measure computational efficiency on a level playing field, we counted nominal real-scalar FLOPs per sample for all five detectors and timed every detector on the exact same CPU hardware using vectorized float32/complex64 batch processing (batch = 256). Fig.~\ref{fig:tradeoff} illustrates both the accuracy-latency frontier at 10\% CSI error and per-sample computational cost.
+
+On CPU, M1 runs in 0.97 $\mu$s/sample (2,767 FLOPs)---within 1.6$\times$ of MMSE (0.59 $\mu$s, 922 FLOPs) while running 20.5$\times$ faster than ML (19.90 $\mu$s, 36,608 FLOPs). Importantly, while 256-candidate ML remains feasible at $4\times4$, scaling to an $8\times8$ 4-QAM system increases ML candidates to $4^8=65{,}536$, whereas M1 scales polynomially with antenna count. On GPU (RTX 5060, batch 256), dense matrix multiplication allows M2 (0.91 $\mu$s) to execute faster than M1's sequential 8-step loop (5.50 $\mu$s), showing that kernel-launch overhead affects small sequential layers on GPUs---though M2 remains unusable due to its $\sim$18\%--29\% BER.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_tradeoff_en.png}
+\caption{Accuracy-efficiency trade-off across all five detectors: (a) BER under 10\% CSI error at 10 dB versus unified CPU batch-256 latency; (b) nominal real-scalar FLOPs per sample. M1 sits directly in the high-value sweet spot between fast linear MMSE and slow exhaustive ML.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Unified Summary of All Five MIMO Detectors (4$\times$4 4-QAM, Batch = 256)}
+\label{tab:summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Detector} & \textbf{Params} & \textbf{FLOPs/Sample} & \textbf{CPU Latency} & \textbf{E1 (0 dB)} & \textbf{E1 (10 dB)} & \textbf{E2 ($\sigma_e^2=0.10$)} & \textbf{E3 ($\rho=0.9$)} \\
+\midrule
+ZF (Linear) & 0 & 918 & 0.68 $\mu$s & 15.99\% & 2.05\% & 13.99\% & 27.97\% \\
+MMSE (Linear) & 0 & 922 & \textbf{0.59 $\mu$s} & 6.86\% & 0.78\% & 9.80\% & 12.42\% \\
+ML (Exhaustive) & 0 & 36,608 & 19.90 $\mu$s & \textbf{2.73\%} & \textbf{0.00\%} & \textbf{2.68\%} & \textbf{1.54\%} \\
+\textbf{M1 (8-Layer Unfolded)} & \textbf{24} & \textbf{2,767} & \textbf{0.97 $\mu$s} & \textbf{6.55\%} & 2.66\% & \textbf{5.85\%} & 19.98\% \\
+M2 (4-Layer MLP) & 110,472 & 219,656 & 1.92 $\mu$s & 19.76\% & 17.79\% & 19.19\% & 29.18\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Conclusion}
+We presented a unified, reproducible evaluation of three conventional MIMO detectors (ZF, MMSE, ML) and two learning-based detectors (M1 unfolded network and M2 MLP) across 17 clean and mismatched $4\times4$ 4-QAM channel conditions. Table~\ref{tab:summary} consolidates all accuracy, parameter, and latency measurements into a clear practical selection guide:
+\begin{itemize}
+\item \textbf{Moderate-to-High CSI Errors ($\sigma_e^2=0.05\text{--}0.10$):} Choose M1. With just 24 parameters and 0.97 $\mu$s CPU latency, M1 cuts BER by 23\%--40\% relative to MMSE and runs 20$\times$ faster than ML, making it the best choice for resource-limited receivers with imperfect channel estimates.
+\item \textbf{Accurate CSI or Strong Correlation:} Choose MMSE. When channel estimates are clean (0.78\% at 10 dB; 0.02\% at 20 dB) or antennas are strongly correlated (12.42\% at $\rho=0.9$), MMSE remains the fastest (0.59 $\mu$s) and most dependable baseline.
+\item \textbf{Small $4\times4$ Arrays With Ample Compute:} Choose ML. Exhaustive ML delivers the lowest BER across every single regime, though exponential complexity prohibits scaling to larger arrays such as $8\times8$.
+\item \textbf{Avoid Pure Black-Box Regression:} M2 consumes 4,600$\times$ more parameters and 79$\times$ more FLOPs than M1 yet finishes last in all 17 conditions ($\sim$18\%--29\% BER), proving that physics-guided network design is essential for MIMO detection.
+\end{itemize}
+Natural next steps include mixing correlated channels into training to close M1's $\rho=0.9$ gap, testing deeper unfolded layers on $8\times8$ arrays where ML is intractable, and integrating realistic pilot-based channel estimation.
+
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+
+\begin{table}[!b]
+\centering
+\caption{Group Division of Substantive Contributions}
+\label{tab:contrib}
+\begin{tabular}{lp{0.68\columnwidth}}
+\toprule
+\textbf{Member} & \textbf{Primary Deliverables \& Verification} \\
+\midrule
+Yuxiang Xie & 4$\times$4 4-QAM simulation generator, 97,500-sample zero-leakage dataset, data dictionary, and baseline checker. \\
+Xingrun Zhao & 4-QAM mapper and ZF, MMSE, and exhaustive ML baseline detectors verified against reference calculations. \\
+Yushi Zheng & M1 (8-layer unfolded, 24 params) and M2 (MLP) training over 3 seeds, checkpoints, and convergence curves. \\
+Xi Luo & Full 17-condition alignment across all 5 detectors, unified batch-256 CPU timing, figures, report, and slides. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

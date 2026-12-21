@@ -1,0 +1,486 @@
+{
+  "passed": 96,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "sample conservation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one row identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "price arithmetic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "log arithmetic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no target leakage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "finite observed inputs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "training adequate sample",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no unmatched districts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "only 2022 in CV",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "locations never cross CV folds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks never cross CV folds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 0 100m buffer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 0 sample counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 1 100m buffer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 1 sample counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 2 100m buffer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 2 sample counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 3 100m buffer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "fold 3 sample counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "test row identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median RMSE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median MAE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median R2 recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median serialized feature names",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median serialized prediction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge RMSE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge MAE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge R2 recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge serialized feature names",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge serialized prediction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb RMSE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb MAE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb R2 recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb serialized feature names",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb serialized prediction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "district_median RMSE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "district_median MAE recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "district_median R2 recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "median complete unique OOF",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ridge complete unique OOF",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "xgb complete unique OOF",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023 price support disclosed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "location overlap disclosed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dictionary coverage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CSV-Parquet row consistency",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 2022.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 2023.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 beijing-rent-dataset.zip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 district_gcj02.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 rent.zip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 stations_2020.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 stations_LICENSE.txt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 stations_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 2022.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 2023.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 beijing_districts_16.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source SHA256 beijing_metro_stations.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF exists project/北京租房_完整项目报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF nonempty text project/北京租房_完整项目报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF exists dataset/北京租房_数据集报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF nonempty text dataset/北京租房_数据集报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF exists course_paper/北京租房_四页双栏.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDF nonempty text course_paper/北京租房_四页双栏.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "course paper exactly four pages",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PPTX exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "11 main slides, 10 minutes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all slides have notes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "native editable evidence charts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "native chart source values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/introduction/北京租房项目简要介绍.docx",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/project/北京租房_完整项目报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/project/项目完整报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/course_paper/北京租房_四页双栏.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/course_paper/main.tex",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/presentation/Group43_BeijingRent.pptx",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link docs/guides/组员阅读与答辩指南.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link docs/proposal/选题改进与要求核查.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/dataset/北京租房_数据集报告.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/dataset/数据集报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link code/README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link data/README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link artifacts/README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link docs/delivery/目录与交付说明.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link code/README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link reports/dataset/数据集报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link THIRD_PARTY_NOTICES.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../reports/dataset/数据集报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../../code/README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../../README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/spatial_rent.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/sample_shift.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/metro_association.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/transfer_error.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/prediction_scatter.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/importance.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "link ../figures/metro_gradient.pdf",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,9 +1,32 @@
-# Allowlist: original lectures/homework/personal files stay local.
-*
-!/.gitignore
-!/.gitattributes
-!/README.md
-!/5918/
-!/5918/study-guides/
-!/5918/study-guides/2026-midterm/
-!/5918/study-guides/2026-midterm/**
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Environments, caches, and build outputs
+.venv/
+venv/
+.runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+target/
+.tmp_qa/
+.codex-handoff/
+.ctx/
+
+# Large local datasets excluded from GitHub (kept locally on disk)
+MCE5901_Machine_Learning/02_Assignments/Local_Large_Data/
+MCE5901_Machine_Learning/02_Assignments/Homework4/data/
+MCE5901_Machine_Learning/04_Projects/MIMO_Detection_Group8/Code_and_Experiments/data/*.npz
+MCE5901_Machine_Learning/04_Projects/MIMO_Detection_Group8/Code_and_Experiments/data/test/
+CIE6053_AI_Chip_and_Applications/04_Projects/Project_ESP32S3/captures/
+
+# Legacy local directory with NTFS-locked obsolete files
+/6001/

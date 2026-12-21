@@ -1,0 +1,33 @@
+{
+  "firmware_sha256": "a425c16cf7b8ec7bb1e0a7a562d2318504f4fcde11158669237186ac9679425c",
+  "model_sha256": "5713738b632bda826ea76e8f5c728b603d58bec9e9f96ddc24e9a1a9e84b2311",
+  "model_bytes": 7624,
+  "s39_board": {
+    "count": 60,
+    "correct": 56,
+    "top1_acc": 0.9333,
+    "accepted_correct_0.80": 53,
+    "accepted_wrong_0.80": 4,
+    "recheck_0.80": 3,
+    "pc_top1_matches": 60,
+    "max_prob_delta": 5e-05,
+    "mismatches": []
+  },
+  "s07_board": {
+    "count": 30,
+    "correct": 30,
+    "accepted_correct_0.80": 30
+  },
+  "benchmark_S39P001": {
+    "single_invoke": {
+      "n": 300,
+      "p50_ms": 1.249,
+      "p95_ms": 1.256
+    },
+    "three_rois": {
+      "n": 100,
+      "p50_ms": 398.675,
+      "p95_ms": 398.676
+    }
+  }
+}

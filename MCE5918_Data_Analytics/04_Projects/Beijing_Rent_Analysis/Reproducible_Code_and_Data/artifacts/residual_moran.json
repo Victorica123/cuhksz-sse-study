@@ -1,0 +1,8 @@
+{
+  "n_unique_locations": 3247,
+  "k": 8,
+  "I": 0.17427208365165378,
+  "permutations": 499,
+  "two_sided_permutation_p": 0.002,
+  "interpretation": "Residual spatial dependence diagnostic; cluster SE do not establish causal identification"
+}

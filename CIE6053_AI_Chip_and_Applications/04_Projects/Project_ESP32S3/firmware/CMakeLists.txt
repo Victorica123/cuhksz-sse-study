@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+if(PARTS_OPENCV_DIR)
+    list(APPEND EXTRA_COMPONENT_DIRS "${PARTS_OPENCV_DIR}")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(parts_tray)

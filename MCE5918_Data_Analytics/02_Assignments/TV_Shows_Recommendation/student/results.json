@@ -1,0 +1,71 @@
+{
+  "shape": [
+    9985,
+    563
+  ],
+  "interactions": 758878,
+  "density": 0.13499432096635183,
+  "alex_degree": 98,
+  "hidden_positive_count": 0,
+  "user_user": [
+    [
+      96,
+      908.4800534761259,
+      "FOX 28 News at 10pm"
+    ],
+    [
+      74,
+      861.1759992873294,
+      "Family Guy"
+    ],
+    [
+      45,
+      827.6012954743547,
+      "2009 NCAA Basketball Tournament"
+    ],
+    [
+      60,
+      784.7819589039735,
+      "NBC 4 at Eleven"
+    ],
+    [
+      9,
+      757.6011181024219,
+      "Two and a Half Men"
+    ]
+  ],
+  "item_item": [
+    [
+      96,
+      31.364701678342403,
+      "FOX 28 News at 10pm"
+    ],
+    [
+      74,
+      30.00114179887778,
+      "Family Guy"
+    ],
+    [
+      60,
+      29.396797773402543,
+      "NBC 4 at Eleven"
+    ],
+    [
+      45,
+      29.22700156150048,
+      "2009 NCAA Basketball Tournament"
+    ],
+    [
+      82,
+      28.97127767405556,
+      "Access Hollywood"
+    ]
+  ],
+  "overlap": [
+    "2009 NCAA Basketball Tournament",
+    "FOX 28 News at 10pm",
+    "Family Guy",
+    "NBC 4 at Eleven"
+  ],
+  "sanity_checks_passed": true
+}

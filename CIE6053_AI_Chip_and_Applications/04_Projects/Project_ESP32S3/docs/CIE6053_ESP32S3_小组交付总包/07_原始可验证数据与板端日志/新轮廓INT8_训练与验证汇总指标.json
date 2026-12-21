@@ -1,0 +1,79 @@
+{
+  "manifest": "work\\formal\\available-data\\combined.csv",
+  "manifest_sha256": "59bb2563c125240125049db03f00d0d5d501a8d8730fa3eb30470195d3ecf8ec",
+  "opencv": "4.11.0",
+  "class_order": [
+    "empty",
+    "nut",
+    "washer",
+    "screw"
+  ],
+  "training_count": 312,
+  "augmented_training_count": 3744,
+  "augment_rotations": 12,
+  "input_features": 343,
+  "model_bytes": 7624,
+  "model_sha256": "5713738b632bda826ea76e8f5c728b603d58bec9e9f96ddc24e9a1a9e84b2311",
+  "splits": {
+    "val": {
+      "count": 24,
+      "correct": 22,
+      "confusion": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    "test": {
+      "count": 66,
+      "correct": 65,
+      "confusion": [
+        [
+          16,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16
+        ]
+      ]
+    }
+  }
+}

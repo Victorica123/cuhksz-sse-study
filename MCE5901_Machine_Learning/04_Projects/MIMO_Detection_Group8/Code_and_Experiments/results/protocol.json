@@ -1,0 +1,60 @@
+{
+  "train_each": 60000,
+  "val_each": 10000,
+  "test_per_condition": 100000,
+  "test_conditions": 35,
+  "test_total": 3500000,
+  "max_epochs": 120,
+  "seeds": [
+    2,
+    7,
+    19
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "halve_every_epochs": 20,
+  "patience_epochs": 15,
+  "batch_size": 256,
+  "fixed_grid": {
+    "step": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "slope": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ]
+  },
+  "dataset_id": "MCE5901-SionnaPHY-MIMO4x4-QPSK-v1",
+  "simulator": "NVIDIA Sionna PHY 2.2.0",
+  "manifest_sha256": "070e197d8b234f9d1a8dae3f1eeb947ed5a807e9c25a2a9aa80fe1edd4ca4081",
+  "train_seed": 62001,
+  "val_seed": 62002,
+  "mixed_train_seed": 62003,
+  "mixed_val_seed": 62004,
+  "test_seed_start": 63001,
+  "timing_shard": "test/rho00_nmse05_ebn0_10dB.npz",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "python": "3.12.14",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "timing_threads": 1,
+  "training_threads": 2,
+  "verified": [
+    "identity channel all 256 vectors",
+    "independent float64 exhaustive search",
+    "Torch and NumPy unfolding agree"
+  ]
+}

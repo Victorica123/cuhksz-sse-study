@@ -1,0 +1,19 @@
+[package]
+name = "ece4002_phy"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "ECE4002 / MCE5922 student digital PHY (import sim_radio for channel + ADC/DAC)"
+readme = "README.md"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+# Private org crate — needs team students-2026 Read + `gh auth login`.
+# Pin a commit so student CI is reproducible; bump when staff release sim-radio.
+sim_radio = { git = "https://github.com/digital-comm-cuhksz/sim-radio.git", rev = "1e037e64ea21835b6b1030dee749327b12564271" }
+libm = "0.2"
+rand = "0.8"
+
+[profile.release]
+lto = true

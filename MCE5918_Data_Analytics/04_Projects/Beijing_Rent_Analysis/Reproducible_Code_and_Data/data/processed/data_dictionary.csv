@@ -1,0 +1,38 @@
+﻿field,dtype,unit,construction,role
+log_area,float64,log m2,log(area),input
+log_metro,float64,log km,log(1+metro_m/1000),input
+log_center,float64,log km,log(1+center_m/1000),input
+total_floors,int64,count,source 层数,"input, not actual occupied floor"
+south,int64,0/1,positive category exact match only,input
+finished,int64,0/1,finishing category,input
+elevator,int64,0/1,yes category,input
+gas,int64,0/1,yes category,input
+floor_band,str,category,source 高层/低层,input
+heating,str,category,English/Chinese aligned,input
+district,str,category,"point in DataV boundary, source GCJ frame",input; operational datum assumption
+row_id,str,string,source year + original position,"row identity, never an input"
+year,int64,year,"CSV filename label, unverified exact collection date",OLS control / split only
+lon,float64,degrees,source x_84,WGS84 operational coordinates
+lat,float64,degrees,source y_84,WGS84 operational coordinates
+lon_gcj,float64,degrees,source x_火星,GCJ02 operational coordinates
+lat_gcj,float64,degrees,source y_火星,GCJ02 operational coordinates
+monthly_rent,int64,CNY/month,source 价格,target component; excluded from inputs
+area,float64,m2,source 房间面积,positive observed area
+unit_rent,float64,CNY/m2/month,monthly_rent / area,original-scale target
+log_unit,float64,log CNY/m2/month,natural log(unit_rent),training target
+source_unit_rent,float64,CNY/m2/month,source 单位价格,consistency audit only
+source_metro,float64,unknown,source differently named metro field,not a model input
+metro_m,float64,m,haversine to nearest 2020 station center,legacy network straight-line proxy
+center_m,float64,m,distance in source GCJ frame to Tiananmen reference,city-center proxy
+station_2020,str,name,nearest author station record,audit only
+block_1000,str,ID,floor of UTM coordinates /1000,OLS cluster ID
+block_2000,str,ID,floor of UTM coordinates /2000,CV / bootstrap ID
+location,str,ID,"WGS84 lon,lat rounded 5 decimals","location proxy, not property ID"
+x_m,float64,m,EPSG32650 easting,grouping only
+y_m,float64,m,EPSG32650 northing,grouping only
+cv_fold,int64,ID,"2022 GroupKFold, 2023=-1",never a feature
+train_role,str,category,development / transfer_test,split role
+seen_2022_location,bool,bool,rounded location present in 2022,subgroup audit
+nearest_2022_m,float64,m,minimum UTM distance to 2022 point,subgroup audit
+district_wgs_direct,str,category,alternate datum assignment,sensitivity only
+metro_datum_alt_m,float64,m,alternate coordinate interpretation,sensitivity only

@@ -1,0 +1,500 @@
+{
+  "status": "PASS",
+  "dataset_id": "MCE5901-SionnaPHY-MIMO4x4-QPSK-v1",
+  "manifest_sha256": "070e197d8b234f9d1a8dae3f1eeb947ed5a807e9c25a2a9aa80fe1edd4ca4081",
+  "files_scanned": 39,
+  "samples_scanned": 3640000,
+  "split_counts": {
+    "train": 120000,
+    "validation": 20000,
+    "test": 3500000
+  },
+  "nonfinite_values": 0,
+  "duplicate_sample_ids": 0,
+  "exact_duplicate_channels": 0,
+  "bit_mapping_errors": 0,
+  "discarded_or_imputed_samples": 0,
+  "max_link_residual": 1.2653688561290674e-06,
+  "normalized_noise_power_range": [
+    0.9956114292144775,
+    1.0101596117019653
+  ],
+  "fraction_one_bits_range": [
+    0.498525,
+    0.5014875
+  ],
+  "shards": [
+    {
+      "path": "train_clean.npz",
+      "samples": 60000,
+      "max_link_residual": 8.830768534625514e-07,
+      "average_channel_entry_power": 0.9996413588523865,
+      "normalized_noise_power": 0.9983870983123779,
+      "fraction_one_bits": 0.5002520833333334,
+      "adjacent_rx_correlation": 0.0010702774161472917,
+      "adjacent_tx_correlation": 0.00017715776630211622,
+      "measured_nmse": {}
+    },
+    {
+      "path": "validation_clean.npz",
+      "samples": 10000,
+      "max_link_residual": 8.010639658697924e-07,
+      "average_channel_entry_power": 0.9988187551498413,
+      "normalized_noise_power": 1.0101596117019653,
+      "fraction_one_bits": 0.5014875,
+      "adjacent_rx_correlation": 0.0010713733499869704,
+      "adjacent_tx_correlation": -0.0026643441524356604,
+      "measured_nmse": {}
+    },
+    {
+      "path": "train_mixed.npz",
+      "samples": 60000,
+      "max_link_residual": 8.636889865747159e-07,
+      "average_channel_entry_power": 1.002908706665039,
+      "normalized_noise_power": 1.0022672414779663,
+      "fraction_one_bits": 0.50110625,
+      "adjacent_rx_correlation": 0.0017024717526510358,
+      "adjacent_tx_correlation": 2.1385085346992128e-05,
+      "measured_nmse": {
+        "0.01": 0.009950676001608372,
+        "0.05": 0.049716342240571976,
+        "0.10": 0.09996671974658966
+      }
+    },
+    {
+      "path": "validation_mixed.npz",
+      "samples": 10000,
+      "max_link_residual": 6.909865776209683e-07,
+      "average_channel_entry_power": 0.9986137747764587,
+      "normalized_noise_power": 1.0011552572250366,
+      "fraction_one_bits": 0.5013125,
+      "adjacent_rx_correlation": -0.0013823952758684754,
+      "adjacent_tx_correlation": 0.001030409592203796,
+      "measured_nmse": {
+        "0.01": 0.009950336068868637,
+        "0.05": 0.0501696914434433,
+        "0.10": 0.10129616409540176
+      }
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.149443770538402e-07,
+      "average_channel_entry_power": 0.9997920393943787,
+      "normalized_noise_power": 1.001490831375122,
+      "fraction_one_bits": 0.49980625,
+      "adjacent_rx_correlation": -0.00038234167732298374,
+      "adjacent_tx_correlation": -0.0007786795613355935,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 7.836267241544202e-07,
+      "average_channel_entry_power": 1.0017380714416504,
+      "normalized_noise_power": 0.9982520937919617,
+      "fraction_one_bits": 0.50012125,
+      "adjacent_rx_correlation": 0.0016815871931612492,
+      "adjacent_tx_correlation": -0.000347849796526134,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.35644584376448e-07,
+      "average_channel_entry_power": 1.000466227531433,
+      "normalized_noise_power": 0.999610185623169,
+      "fraction_one_bits": 0.49969875,
+      "adjacent_rx_correlation": 0.0007193444762378931,
+      "adjacent_tx_correlation": -0.0013313672970980406,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.120769775310044e-07,
+      "average_channel_entry_power": 0.9993947148323059,
+      "normalized_noise_power": 0.9963178634643555,
+      "fraction_one_bits": 0.499845,
+      "adjacent_rx_correlation": -0.00014039463712833822,
+      "adjacent_tx_correlation": -0.0004585256683640182,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.674599954783073e-07,
+      "average_channel_entry_power": 0.9983888864517212,
+      "normalized_noise_power": 1.000307321548462,
+      "fraction_one_bits": 0.50143125,
+      "adjacent_rx_correlation": -0.0005590860964730382,
+      "adjacent_tx_correlation": 0.0005616975831799209,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.374041427800379e-07,
+      "average_channel_entry_power": 1.0002795457839966,
+      "normalized_noise_power": 0.9992989301681519,
+      "fraction_one_bits": 0.49980375,
+      "adjacent_rx_correlation": -0.000325667264405638,
+      "adjacent_tx_correlation": 0.0012117186561226845,
+      "measured_nmse": {
+        "0.01": 0.00999471265822649
+      }
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.27433602209559e-07,
+      "average_channel_entry_power": 0.9993181824684143,
+      "normalized_noise_power": 0.998798131942749,
+      "fraction_one_bits": 0.50099,
+      "adjacent_rx_correlation": -0.0005256239674054086,
+      "adjacent_tx_correlation": -0.00070061074802652,
+      "measured_nmse": {
+        "0.01": 0.010003428906202316
+      }
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.666895338080839e-07,
+      "average_channel_entry_power": 0.9996799826622009,
+      "normalized_noise_power": 1.0025464296340942,
+      "fraction_one_bits": 0.5002675,
+      "adjacent_rx_correlation": 0.00022342181182466447,
+      "adjacent_tx_correlation": -0.0003324973804410547,
+      "measured_nmse": {
+        "0.01": 0.010009168647229671
+      }
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 7.891648806100904e-07,
+      "average_channel_entry_power": 0.9988546967506409,
+      "normalized_noise_power": 1.0029746294021606,
+      "fraction_one_bits": 0.49926,
+      "adjacent_rx_correlation": -0.00034925766522064805,
+      "adjacent_tx_correlation": -0.0009962387848645449,
+      "measured_nmse": {
+        "0.01": 0.010008520446717739
+      }
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.17984221857838e-07,
+      "average_channel_entry_power": 1.0002329349517822,
+      "normalized_noise_power": 0.9992271661758423,
+      "fraction_one_bits": 0.50142125,
+      "adjacent_rx_correlation": -0.0013706295285373926,
+      "adjacent_tx_correlation": 0.00019316312682349235,
+      "measured_nmse": {
+        "0.01": 0.009994483552873135
+      }
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.856225719905202e-07,
+      "average_channel_entry_power": 0.9988927841186523,
+      "normalized_noise_power": 0.9962978363037109,
+      "fraction_one_bits": 0.50053,
+      "adjacent_rx_correlation": -0.0009459851426072419,
+      "adjacent_tx_correlation": -0.00035877732443623245,
+      "measured_nmse": {
+        "0.05": 0.05007066950201988
+      }
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.464465782854823e-07,
+      "average_channel_entry_power": 1.0004587173461914,
+      "normalized_noise_power": 1.0011377334594727,
+      "fraction_one_bits": 0.49885375,
+      "adjacent_rx_correlation": -0.0004155085189267993,
+      "adjacent_tx_correlation": -0.0008512141066603363,
+      "measured_nmse": {
+        "0.05": 0.049996890127658844
+      }
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.490673627184721e-07,
+      "average_channel_entry_power": 1.0000637769699097,
+      "normalized_noise_power": 0.9985354542732239,
+      "fraction_one_bits": 0.49994375,
+      "adjacent_rx_correlation": -1.661998248891905e-05,
+      "adjacent_tx_correlation": 0.0007093481835909188,
+      "measured_nmse": {
+        "0.05": 0.04991469532251358
+      }
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.327071691771162e-07,
+      "average_channel_entry_power": 0.9994674921035767,
+      "normalized_noise_power": 1.0026718378067017,
+      "fraction_one_bits": 0.4999,
+      "adjacent_rx_correlation": 0.00020158938423264772,
+      "adjacent_tx_correlation": 0.00025675882352516055,
+      "measured_nmse": {
+        "0.05": 0.0501033216714859
+      }
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.415109401379913e-07,
+      "average_channel_entry_power": 1.0000184774398804,
+      "normalized_noise_power": 1.0018048286437988,
+      "fraction_one_bits": 0.4992875,
+      "adjacent_rx_correlation": 0.0005787441623397171,
+      "adjacent_tx_correlation": -0.0007960455841384828,
+      "measured_nmse": {
+        "0.05": 0.05000147968530655
+      }
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.299113179585844e-07,
+      "average_channel_entry_power": 0.9989153146743774,
+      "normalized_noise_power": 0.9997161030769348,
+      "fraction_one_bits": 0.49937875,
+      "adjacent_rx_correlation": 0.0004772331449203193,
+      "adjacent_tx_correlation": -0.0004011716227978468,
+      "measured_nmse": {
+        "0.10": 0.10018612444400787
+      }
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.107251528705918e-07,
+      "average_channel_entry_power": 0.9976995587348938,
+      "normalized_noise_power": 0.9997578263282776,
+      "fraction_one_bits": 0.50012125,
+      "adjacent_rx_correlation": -0.00023348472313955426,
+      "adjacent_tx_correlation": -0.0001464623201172799,
+      "measured_nmse": {
+        "0.10": 0.10013807564973831
+      }
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.136226879661867e-07,
+      "average_channel_entry_power": 1.000925898551941,
+      "normalized_noise_power": 0.9985578656196594,
+      "fraction_one_bits": 0.50056,
+      "adjacent_rx_correlation": -0.0007276504766196012,
+      "adjacent_tx_correlation": -0.0009688524878583848,
+      "measured_nmse": {
+        "0.10": 0.09994322806596756
+      }
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.187830555393058e-07,
+      "average_channel_entry_power": 0.9991147518157959,
+      "normalized_noise_power": 0.9998440742492676,
+      "fraction_one_bits": 0.498525,
+      "adjacent_rx_correlation": -0.00027749521541409194,
+      "adjacent_tx_correlation": 0.0002167931670555845,
+      "measured_nmse": {
+        "0.10": 0.10011561959981918
+      }
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.647807878426025e-07,
+      "average_channel_entry_power": 1.0003117322921753,
+      "normalized_noise_power": 0.9979538917541504,
+      "fraction_one_bits": 0.49982,
+      "adjacent_rx_correlation": -0.0004971115267835557,
+      "adjacent_tx_correlation": 0.0005252739647403359,
+      "measured_nmse": {
+        "0.10": 0.09993421286344528
+      }
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.648422309307836e-07,
+      "average_channel_entry_power": 0.9990071058273315,
+      "normalized_noise_power": 0.9994760155677795,
+      "fraction_one_bits": 0.50021625,
+      "adjacent_rx_correlation": 0.2993508577346802,
+      "adjacent_tx_correlation": 0.2999761402606964,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.928584207201034e-07,
+      "average_channel_entry_power": 1.0003199577331543,
+      "normalized_noise_power": 1.0004620552062988,
+      "fraction_one_bits": 0.500345,
+      "adjacent_rx_correlation": 0.30039742588996887,
+      "adjacent_tx_correlation": 0.2995070517063141,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 7.896794423124544e-07,
+      "average_channel_entry_power": 1.0014245510101318,
+      "normalized_noise_power": 1.0014522075653076,
+      "fraction_one_bits": 0.5001525,
+      "adjacent_rx_correlation": 0.3000718057155609,
+      "adjacent_tx_correlation": 0.30052605271339417,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.327737934412797e-07,
+      "average_channel_entry_power": 1.0009082555770874,
+      "normalized_noise_power": 0.9956114292144775,
+      "fraction_one_bits": 0.50121,
+      "adjacent_rx_correlation": 0.300651878118515,
+      "adjacent_tx_correlation": 0.30073118209838867,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.291838381843269e-07,
+      "average_channel_entry_power": 1.0011072158813477,
+      "normalized_noise_power": 0.9980804920196533,
+      "fraction_one_bits": 0.50008375,
+      "adjacent_rx_correlation": 0.2997882068157196,
+      "adjacent_tx_correlation": 0.30072179436683655,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.685771049341074e-07,
+      "average_channel_entry_power": 1.0019943714141846,
+      "normalized_noise_power": 1.0034828186035156,
+      "fraction_one_bits": 0.499785,
+      "adjacent_rx_correlation": 0.6009435653686523,
+      "adjacent_tx_correlation": 0.6008749008178711,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.0337501501837299e-06,
+      "average_channel_entry_power": 1.0002387762069702,
+      "normalized_noise_power": 0.9984282851219177,
+      "fraction_one_bits": 0.49993375,
+      "adjacent_rx_correlation": 0.5990954637527466,
+      "adjacent_tx_correlation": 0.599348247051239,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.0013834012221936e-06,
+      "average_channel_entry_power": 1.0012286901474,
+      "normalized_noise_power": 1.000836730003357,
+      "fraction_one_bits": 0.50045625,
+      "adjacent_rx_correlation": 0.600199282169342,
+      "adjacent_tx_correlation": 0.6004433035850525,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.2653688561290674e-06,
+      "average_channel_entry_power": 0.998690128326416,
+      "normalized_noise_power": 0.9999344348907471,
+      "fraction_one_bits": 0.50058875,
+      "adjacent_rx_correlation": 0.5995948910713196,
+      "adjacent_tx_correlation": 0.5997953414916992,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 8.474763873734921e-07,
+      "average_channel_entry_power": 1.0005747079849243,
+      "normalized_noise_power": 0.9972265362739563,
+      "fraction_one_bits": 0.49980875,
+      "adjacent_rx_correlation": 0.5997102856636047,
+      "adjacent_tx_correlation": 0.6006543040275574,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_00dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.0144609115609676e-06,
+      "average_channel_entry_power": 0.9997121095657349,
+      "normalized_noise_power": 0.9978470206260681,
+      "fraction_one_bits": 0.500595,
+      "adjacent_rx_correlation": 0.899709165096283,
+      "adjacent_tx_correlation": 0.9000299572944641,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_05dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.2247611128008632e-06,
+      "average_channel_entry_power": 0.9995409250259399,
+      "normalized_noise_power": 1.0003025531768799,
+      "fraction_one_bits": 0.50007125,
+      "adjacent_rx_correlation": 0.9005038142204285,
+      "adjacent_tx_correlation": 0.9002680778503418,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_10dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.2314803027117695e-06,
+      "average_channel_entry_power": 0.9980826377868652,
+      "normalized_noise_power": 1.0014848709106445,
+      "fraction_one_bits": 0.4996025,
+      "adjacent_rx_correlation": 0.8998648524284363,
+      "adjacent_tx_correlation": 0.8997724652290344,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_15dB.npz",
+      "samples": 100000,
+      "max_link_residual": 1.0389719634965605e-06,
+      "average_channel_entry_power": 1.003796100616455,
+      "normalized_noise_power": 1.0002893209457397,
+      "fraction_one_bits": 0.49989,
+      "adjacent_rx_correlation": 0.9007125496864319,
+      "adjacent_tx_correlation": 0.9005916714668274,
+      "measured_nmse": {}
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_20dB.npz",
+      "samples": 100000,
+      "max_link_residual": 9.459386599643448e-07,
+      "average_channel_entry_power": 0.994983434677124,
+      "normalized_noise_power": 0.999864935874939,
+      "fraction_one_bits": 0.499215,
+      "adjacent_rx_correlation": 0.8993797898292542,
+      "adjacent_tx_correlation": 0.899145245552063,
+      "measured_nmse": {}
+    }
+  ],
+  "exactly_regenerated_shards": [
+    "train_mixed.npz",
+    "test/rho00_nmse05_ebn0_10dB.npz",
+    "test/rho90_nmse00_ebn0_20dB.npz"
+  ]
+}

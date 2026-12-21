@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-27T17:21:33.175986+08:00",
+  "tag": "demo_missing_b",
+  "note": "A washer, B empty (missing), C vertical screw (live demo 2)",
+  "firmware_sha256": "a425c16cf7b8ec7bb1e0a7a562d2318504f4fcde11158669237186ac9679425c",
+  "checks": 5,
+  "image": "E:\\CUHKSZ Term1\\CIE 6053\\Project_ESP32S3\\work\\hardware\\fixed-roi\\demo_missing_b.png",
+  "tray_counts": {
+    "NG": 5
+  },
+  "end_to_end_ms": {
+    "p50": 1090.21,
+    "p95": 1108.4
+  },
+  "results": [
+    {
+      "check": 1,
+      "slots": {
+        "A": {
+          "expected": "washer",
+          "got": "washer",
+          "status": "OK",
+          "confidence": 0.91
+        },
+        "B": {
+          "expected": "nut",
+          "got": "empty",
+          "status": "MISSING",
+          "confidence": 0.992
+        },
+        "C": {
+          "expected": "screw",
+          "got": "screw",
+          "status": "OK",
+          "confidence": 0.965
+        }
+      },
+      "tray": "NG",
+      "latency_us": 1090210,
+      "threshold": 0.8
+    },
+    {
+      "check": 2,
+      "slots": {
+        "A": {
+          "expected": "washer",
+          "got": "washer",
+          "status": "OK",
+          "confidence": 0.938
+        },
+        "B": {
+          "expected": "nut",
+          "got": "empty",
+          "status": "MISSING",
+          "confidence": 0.992
+        },
+        "C": {
+          "expected": "screw",
+          "got": "screw",
+          "status": "OK",
+          "confidence": 0.961
+        }
+      },
+      "tray": "NG",
+      "latency_us": 1095771,
+      "threshold": 0.8
+    },
+    {
+      "check": 3,
+      "slots": {
+        "A": {
+          "expected": "washer",
+          "got": "washer",
+          "status": "OK",
+          "confidence": 0.965
+        },
+        "B": {
+          "expected": "nut",
+          "got": "empty",
+          "status": "MISSING",
+          "confidence": 0.992
+        },
+        "C": {
+          "expected": "screw",
+          "got": "screw",
+          "status": "OK",
+          "confidence": 0.949
+        }
+      },
+      "tray": "NG",
+      "latency_us": 1079944,
+      "threshold": 0.8
+    },
+    {
+      "check": 4,
+      "slots": {
+        "A": {
+          "expected": "washer",
+          "got": "washer",
+          "status": "OK",
+          "confidence": 0.953
+        },
+        "B": {
+          "expected": "nut",
+          "got": "empty",
+          "status": "MISSING",
+          "confidence": 0.992
+        },
+        "C": {
+          "expected": "screw",
+          "got": "screw",
+          "status": "OK",
+          "confidence": 0.941
+        }
+      },
+      "tray": "NG",
+      "latency_us": 1077473,
+      "threshold": 0.8
+    },
+    {
+      "check": 5,
+      "slots": {
+        "A": {
+          "expected": "washer",
+          "got": "washer",
+          "status": "OK",
+          "confidence": 0.934
+        },
+        "B": {
+          "expected": "nut",
+          "got": "empty",
+          "status": "MISSING",
+          "confidence": 0.992
+        },
+        "C": {
+          "expected": "screw",
+          "got": "screw",
+          "status": "OK",
+          "confidence": 0.969
+        }
+      },
+      "tray": "NG",
+      "latency_us": 1111558,
+      "threshold": 0.8
+    }
+  ]
+}

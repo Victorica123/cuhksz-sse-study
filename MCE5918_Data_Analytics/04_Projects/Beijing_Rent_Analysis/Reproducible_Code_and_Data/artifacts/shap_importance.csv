@@ -1,0 +1,30 @@
+feature,mean_abs_SHAP_log_rent
+num__log_center,0.21394671
+num__log_area,0.11017342
+num__finished,0.049568497
+cat__district_丰台区,0.036930956
+num__log_metro,0.03565166
+cat__district_海淀区,0.025852844
+num__elevator,0.022600707
+cat__district_大兴区,0.019240972
+num__total_floors,0.014461845
+cat__district_昌平区,0.0073910533
+cat__district_顺义区,0.006083553
+cat__district_房山区,0.005189429
+num__south,0.0032266895
+cat__district_朝阳区,0.0024020285
+cat__heating_central,0.0022840407
+cat__floor_band_high floor,0.0022680967
+cat__district_西城区,0.0013187461
+cat__district_石景山区,0.0010087609
+num__gas,0.0006864334
+cat__heating_individual,0.0004453849
+cat__floor_band_low floor,0.00044095886
+cat__district_东城区,0.00023092053
+cat__district_通州区,0.00019349405
+cat__floor_band_middle floor,0.00010725115
+cat__district_门头沟区,9.235023e-05
+cat__floor_band_地下室,0.0
+cat__district_怀柔区,0.0
+cat__district_密云区,0.0
+cat__district_平谷区,0.0

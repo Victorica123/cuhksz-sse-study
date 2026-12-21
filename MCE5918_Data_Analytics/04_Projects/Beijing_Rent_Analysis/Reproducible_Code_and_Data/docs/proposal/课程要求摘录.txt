@@ -1,0 +1,72 @@
+Source: D:\dandan123\dandan\coursehw\5918data\课件\L1-Intro.pdf
+SHA256: df6eafae287495dce1b0285903fcc02383cfc4cfc025c69b0ff542e624c24572
+
+PDF PAGE 4
+• Homework(10%): 10% for 1 assignment
+• In-class quiz (10%): each 5% for 2 quizzes
+• Mid-term Exam (30%)
+• Project (at most 5 students as a group) (50%): 
+• Practical applications of data analysis
+• Implementation of algorithms on your selected data
+• Project presentation (25%)
+• Academic report (25%)
+- For your information, you can work in teams of up to 5 people. We do 
+expect that projects done with 5 people have more impressive writeup and 
+results than projects done with fewer people.  While we encourage that 
+you work in teams, you may also work alone.
+Course Information CIE6006/MCE5918
+PDF PAGE 5
+• Assessment Scheme: 
+✓ Homework (10%)
+➢ coding exercises, problem-solving, and short analyses
+✓ In-class quiz(10%)
+➢ includes both multiple-choice items and problem-solving tasks
+✓ Mid-term exam(30%)
+➢ includes both multiple-choice items and problem-solving tasks
+✓ Project presentation (25%)
+➢ introduces the topic, dataset, results, and discussion in 10 min + 3 
+mins Q&A
+✓ Academic report (25%)
+➢ excluding supplementary, 4 pages, double column (template will be 
+provided). 
+Course Information CIE6006/MCE5918
+PDF PAGE 6
+• Topic Scope: 
+✓ Focus on a single city or multiple cities (cross-city comparison 
+is strongly encouraged).
+✓ Address a real urban problem, such as:
+➢ Environment & sustainability (air quality, heat island)
+➢ Functional zoning & land-use planning
+➢ Urban vitality & spatial quality (activity, perception)
+➢ Transportation & mobility (congestion, travel patterns)
+➢ Public services & facilities (accessibility, equity)
+➢ Governance & citizen feedback (social media, complaint data)
+➢ …
+➢ …
+Project Guidelines – Urban Data Analysis
+PDF PAGE 7
+• Data Requirements
+✓ Use at least two different data sources (e.g., remote sensing 
+imagery+ Weibo data, Point of interest data + census, taxi GPS 
++ weather, street-view images + land-use maps).
+✓ Collect data independently – provide clear documentation of 
+sources (APIs, official statistics, web scraping, open datasets).
+✓ Ensure the dataset is large enough for robust statistical 
+analysis (e.g., >1000 records for regression, or full spatial 
+coverage for a city).
+Project Guidelines – Urban Data Analysis
+PDF PAGE 8
+• Analytical Methods
+✓ Your project must include at least one inferential or 
+predictive model:
+➢ Inferential statistics – regression, hypothesis testing (with p-values, 
+diagnostics like VIF).
+➢ Classical machine learning – clustering (K-means, DBSCAN), 
+classification, tree-based models (Random Forest, XGBoost) with 
+feature importance.
+➢ Deep learning – use CNN  or Transformer , etc. – only when data 
+structure justifies it.
+➢ large language models (LLM) / Multimodal large language models 
+(MLLM )– for multimodal understanding (explain your prompt design 
+and output quantification).
+Project Guidelines – Urban Data Analysis

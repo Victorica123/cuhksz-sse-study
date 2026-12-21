@@ -1,0 +1,4 @@
+Project 1 actual-course-radio measurement set
+sim_radio rev 1e037e64ea21835b6b1030dee749327b12564271
+All measured error rates are SER (symbol errors / symbols sent).
+No shifted prediction replaces the ML prediction in Table 2.

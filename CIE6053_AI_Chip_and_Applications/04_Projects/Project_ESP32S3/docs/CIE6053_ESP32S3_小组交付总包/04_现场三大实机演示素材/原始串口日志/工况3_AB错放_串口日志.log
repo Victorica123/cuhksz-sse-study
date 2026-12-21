@@ -1,0 +1,44 @@
+CHECK 1
+inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.977
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.953
+TRAY NG latency_us=1110352 threshold=0.80
+tray> 
+tray> 
+
+CHECK 2
+inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.973
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.957
+TRAY NG latency_us=1119174 threshold=0.80
+tray> 
+tray> 
+
+CHECK 3
+inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.941
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.949
+TRAY NG latency_us=1134221 threshold=0.80
+tray> 
+tray> 
+
+CHECK 4
+inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.965
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.945
+TRAY NG latency_us=1099334 threshold=0.80
+tray> 
+tray> 
+
+CHECK 5
+inspect
+SLOT A expected=washer got=nut status=WRONG confidence=0.980
+SLOT B expected=nut got=washer status=WRONG confidence=0.996
+SLOT C expected=screw got=screw status=OK confidence=0.945
+TRAY NG latency_us=1116068 threshold=0.80
+tray> 
+tray> 

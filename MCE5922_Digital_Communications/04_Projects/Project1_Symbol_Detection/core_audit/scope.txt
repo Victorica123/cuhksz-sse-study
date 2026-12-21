@@ -1,0 +1,1 @@
+Direct mapper/detector check only. No radio was opened; no AWGN was generated. These are not course-radio measurements.

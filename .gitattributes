@@ -1,4 +1,21 @@
 *.md text eol=lf
 *.html text eol=lf
 *.json text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+
 *.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.onnx binary
+*.pt binary
+*.bin binary
+*.zip binary
+*.joblib binary
+*.parquet binary

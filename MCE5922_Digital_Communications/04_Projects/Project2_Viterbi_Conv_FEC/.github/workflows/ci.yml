@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+
+jobs:
+  test:
+    name: fmt, clippy, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (matches rust-toolchain.toml)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Require SIM_RADIO_READ_TOKEN
+        run: |
+          if [ -z "${{ secrets.SIM_RADIO_READ_TOKEN }}" ]; then
+            echo "Missing Actions secret SIM_RADIO_READ_TOKEN (fine-grained or classic PAT with repo read on digital-comm-cuhksz/sim-radio)."
+            exit 1
+          fi
+
+      - name: Auth for private sim-radio
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.SIM_RADIO_READ_TOKEN }}@github.com/".insteadOf "https://github.com/"
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test

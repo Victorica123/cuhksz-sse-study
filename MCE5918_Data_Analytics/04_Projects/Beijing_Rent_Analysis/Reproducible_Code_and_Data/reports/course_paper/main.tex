@@ -1,0 +1,115 @@
+\documentclass[12pt,twocolumn,a4paper]{article}
+\usepackage[margin=1.7cm,columnsep=.6cm]{geometry}
+\usepackage{mathptmx,amsmath,booktabs,graphicx,url}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{.8em}
+\setlength{\textfloatsep}{8pt}
+\raggedbottom
+\title{\vspace{-1cm}\Large Spatial Rental Price Variation, Legacy Metro Proximity,\\and Cross-Snapshot Transfer in Beijing}
+\author{\small Group43, CIE6006/MCE5918 Data Analytics}
+\date{\small 2 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We integrate two year-labelled rental archives, district boundaries and an independent 2020 metro station table for Beijing. Removing 882 identical within-year records leaves 7,621 whole-unit listings. A hedonic regression with spatially clustered uncertainty associates greater legacy metro distance with lower unit rent. Fixed XGBoost achieves four-fold spatial RMSE 22.74 CNY/m$^2$/month in 2022 and cross-snapshot RMSE 16.85 with $R^2=0.736$ in the 2023-labelled sample. The incremental predictive gain from metro distance is small. Different price support, repeated locations, uncertain collection metadata and residual spatial dependence constrain market-wide and causal interpretations. We provide auditable inputs, predictions, sensitivity analyses and reproducible code.
+\end{abstract}
+
+\section{Urban problem and contribution}
+Rental listings reflect both housing attributes and urban location. We ask how observed rents vary spatially, whether proximity to the pre-existing metro network remains associated with unit rent after observable controls, and whether a model transfers between two year-labelled archives.
+
+Our contribution extends an earlier single-source descriptive rental exercise through independent spatial data integration, category harmonization, dependence-aware evaluation and explicit sample-support diagnostics. OLS, XGBoost and SHAP are established methods, not algorithmic novelties. Without income, travel times or a causal design, the project does not estimate household affordability or infrastructure investment returns.
+
+\section{Sources and data construction}
+The supplied proposal identifies the rent archive as Kaggle's \texttt{lumoscheng/beijing-rent-dataset}, attributed to Lianjia. Its page and API returned 404 during this work. We use the existing local download, retaining its unmodified ZIP and SHA256. Scraping dates, sampling rules and original platform records could not be independently certified. Filenames label 2022 and 2023; they do not establish a precise forecasting timeline.
+
+DataV supplies 16 district polygons. An independent research repository supplies 340 distinct station coordinates described as being available by 2020 \cite{jiang}. We freeze commit \texttt{e9426599} and retain its MIT notice. Rent and boundary redistribution terms remain unverified. Local files support coursework review; public release requires checking publisher terms.
+
+The supplied P10 directory also includes 430 OSM nodes. They mix 425 stations with stops, construction objects and an entrance, and lack a historical snapshot timestamp. We archive and audit them without treating current objects as historical accessibility.
+
+The archive contains 3,791 and 4,712 rows. Within each year we remove identical observed records, ignoring source sequence numbers. We retain 3,437 and 4,184 rows after removing 882 duplicates. All retained records have positive rent and area and plausible coordinates. Unit rent is recomputed as monthly rent divided by area, agreeing with the supplied unit price within $5\times10^{-8}$. No target winsorization or price-quantile filtering is applied.
+
+\section{Spatial features and comparability}
+South-facing and heating categories differ in language between files and are explicitly harmonized. Floor bands and total floor counts are retained separately; an exact occupied-floor ratio cannot be recovered. Both files contain only whole-unit rentals. Original metro fields and POI counts have insufficiently documented definitions and are excluded. The 2023 metro field contains continuous values, contradicting its interpretation as a count in the initial proposal.
+
+Metro distance is the haversine distance to the nearest station in the fixed 2020 table. This measures \emph{legacy-network proximity}, not complete 2022/2023 accessibility, walking distance or entrance access. Source station datum is not explicit; a WGS84 interpretation is operationally assumed from landmark agreement. WGS84 points are projected to UTM50N for spatial grouping only. DataV polygons are operationally matched to the supplied GCJ02 listing columns. Direct WGS84-to-polygon matching changes 435 district assignments, motivating a joint datum sensitivity analysis. Such sensitivity does not certify positional accuracy. Tiananmen is the fixed city-center reference, not a CBD measurement.
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Observed characteristic & 2022 & 2023\\\midrule
+Clean records & 3,437 & 4,184\\
+Median monthly rent, CNY & 6,500 & 5,500\\
+Maximum monthly rent, CNY & 70,000 & 8,000\\
+Median unit rent & 97.64 & 83.70\\
+Median area, m$^2$ & 67.00 & 61.45\\\bottomrule
+\end{tabular}\end{center}
+About 22.0\% of 2022 records exceed the entire observed 2023 rent range. Whether this reflects collection filtering is unknown. Consequently, raw or adjusted year differences are not a Beijing market rent index.
+
+\begin{center}
+\includegraphics[width=.98\columnwidth]{images/map.pdf}
+\par\footnotesize Observed locations; color clipped for display only.
+\end{center}
+
+\section{Models and evaluation protocol}
+The response is $\log(P/A)$, where $P$ is monthly rent and $A$ is area. The hedonic regression includes log area, $\log(1+d_{metro,km})$, $\log(1+d_{center,km})$, finish, orientation, elevator, gas, floor band, total floors, heating, district and year effects. We report p-values, VIF and 95\% intervals using 1km spatial-cluster covariance with t-based inference \cite{sm}. These intervals depend on model and between-cluster assumptions.
+
+Predictors exclude every price column, IDs, original metro/POI fields and year. Models use the same 11 observed structure/location features. Baselines are global median and Ridge with $\alpha=10$. XGBoost uses 240 trees, depth 3, learning rate 0.04, minimum child weight 15, L2 penalty 10 and seed 5918 \cite{xgb}. Row/column subsampling is 0.85/0.9. Parameters are fixed without transfer-score selection, tuning or early stopping. Direct exponentiation of log predictions is used without mean-bias correction; these predictions need not minimize original-scale RMSE.
+
+\section{Results}
+\subsection{Conditional rent associations}
+Pooled adjusted $R^2$ is 0.752. The metro distance coefficient is $-0.1455$ (cluster SE 0.0159, 95\% CI $[-0.1768,-0.1142]$, $p=3.8\times10^{-19}$). For the chosen transform, comparing 0.5km with 1.5km implies approximately 7.72\% higher unit rent at the closer location, holding included controls fixed (95\% CI 6.01--9.45\%). It is not a constant elasticity and does not identify an effect of building a station.
+
+The metro coefficients are $-0.1703$ in 2022, $-0.1265$ in 2023 and $-0.1299$ within common observed price support. A negative association persists across these specifications. Orientation is not stable across years, warning against interpreting every coefficient as a housing preference.
+
+Metro and center-distance VIF are 1.95 and 4.69; a district dummy reaches 7.18. We retain economically relevant controls and report the diagnostic rather than claim all VIF values satisfy an arbitrary cutoff. Heteroskedasticity and non-normality diagnostics reject simple classical-error assumptions. On 3,247 unique rounded locations, residual 8-nearest-neighbor Moran's $I=0.174$ (499 permutations, $p=0.002$). Spatial-cluster SE do not remove remaining confounding or cross-cluster dependence.
+
+\subsection{Spatial evaluation and snapshot transfer}
+Within 2022, four folds group fixed 2km UTM blocks. Each fold additionally excludes training observations within 100m of any validation point. Imputation, scaling and category encoding use only the retained training fold. All candidates are reported. Mean fold RMSE is 40.28 for median, 24.98 for Ridge and 22.74 for XGBoost; mean fold $R^2$ for XGBoost is 0.665. Mean fold $R^2$ is not pooled out-of-fold $R^2$.
+
+Models then fit all 2022 records and transfer to 2023. A district-median baseline maps 2023 districts to 2022 medians, falling back to the global median if needed.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Model & RMSE & MAE & $R^2$\\\midrule
+Global median & 34.49 & 28.59 & -0.106\\
+District median & 24.46 & 18.62 & 0.444\\
+Ridge & 19.46 & 14.17 & 0.648\\
+XGBoost & 16.85 & 12.24 & 0.736\\\bottomrule
+\end{tabular}\par\footnotesize Errors in CNY/m$^2$/month, 4,184 identical test rows.
+\end{center}
+
+XGBoost reduces RMSE relative to Ridge by 13.39\%, with MAPE 15.55\% and mean signed error $+6.81$. A paired 2km block bootstrap (401 test blocks, 500 resamples) gives an XGBoost-minus-Ridge RMSE difference interval $[-3.35,-1.95]$. This conditions on fitted models and the available sample, excluding source, selection and refitting uncertainty.
+
+\begin{center}
+\includegraphics[width=.98\columnwidth]{images/transfer.pdf}
+\end{center}
+
+\section{Dependence and sensitivity}
+Rounded coordinates proxy locations, not unique properties. Of 2023 records, 2,452 (58.6\%) share a rounded location with 2022. On 1,732 unseen-location rows, XGBoost achieves RMSE 17.66 and $R^2=0.729$. On 1,627 rows more than 100m from any training point, RMSE is 17.59 and $R^2=0.732$. These diagnostics reduce concern that transfer performance comes exclusively from repeated locations; they do not establish independence at larger spatial scales.
+
+Removing only metro distance changes XGBoost RMSE from 16.85 to 16.96, a gain of about 0.62\% from inclusion. Removing metro distance, center distance and district together raises RMSE to 23.30. A statistically significant metro association therefore coexists with modest incremental predictive information. Correlated location variables can substitute for each other.
+
+Training on 2022 records with monthly rent no greater than CNY8,000 improves 2023 XGBoost RMSE to 14.66. This is a target-defined, post-hoc support diagnostic, not a deployable filtering policy or replacement headline score. The joint coordinate-assumption alternative gives RMSE 16.87, showing aggregate predictive stability without certifying individual assignments.
+
+\section{Explanation and urban interpretation}
+Five-repeat permutation importance measures increased 2023 log-MAE for each raw input. SHAP explains 512 fixed random 2023 rows with the trained 2022 tree model; per-row values and transformed-feature summaries are saved. Both are post-hoc diagnostics, not selection criteria or causal effects. Correlation among inputs can distribute importance.
+
+\begin{center}
+\includegraphics[width=.98\columnwidth]{images/importance.pdf}
+\end{center}
+
+The evidence supports sample-specific comparisons of similar whole-unit listings and motivates follow-up research on transport access. It does not justify claims about station-construction returns, household welfare or city-wide annual rent changes. Missing property IDs, collection dates, bedroom counts and neighborhood quality limit interpretation. The legacy network omits later expansion and uses straight-line station-center distances. Exact datum, sampling and publisher provenance remain partly unresolved.
+
+\section{Reproducibility and conclusion}
+The local package includes raw hashes, CSV/Parquet tables, row-level splits, exclusions, a pre-fit script protocol, models, out-of-fold and transfer predictions, coefficients, diagnostics, bootstrap results and editable report sources. The protocol was designed after inspecting raw sample distributions, not externally preregistered. Reproduction uses archived raw files and does not depend on the old project or unavailable API. The final course template, member details and current announcement still require submission-time checks.
+
+Spatial rent prediction is feasible in these archives, and legacy metro proximity has a negative conditional distance association. The predictive value of overall location is stronger than the incremental contribution of metro alone. Better collection metadata and dated, datum-explicit station data should precede stronger temporal or causal claims.
+
+\begin{thebibliography}{9}\small
+\bibitem{rent} Rental archive identified by the supplied proposal. \url{https://www.kaggle.com/datasets/lumoscheng/beijing-rent-dataset}. Current URL unavailable; preserved local ZIP.
+\bibitem{datav} Alibaba DataV. Beijing district boundaries. \url{https://geo.datav.aliyun.com/areas_v3/bound/110000_full.json}.
+\bibitem{jiang} Z. Jiang et al. Quantifying navigation complexity in transportation networks. \emph{PNAS Nexus}, 1(3), pgac126, 2022. \url{https://github.com/Jzjsnow/navi-complexity}.
+\bibitem{sm} statsmodels. Cluster robust covariance documentation. \url{https://www.statsmodels.org/stable/}.
+\bibitem{xgb} T. Chen and C. Guestrin. XGBoost: A scalable tree boosting system. \emph{KDD}, 2016.
+\end{thebibliography}
+\end{document}

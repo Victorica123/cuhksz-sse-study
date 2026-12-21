@@ -1,0 +1,5 @@
+part,input,interleaver,encoder_1_code,encoder_2_code,hand_check,hard_viterbi,soft_viterbi,BCJR_Lapp,BCJR_Le,turbo_1_iteration_APP
+A,10,,11011100,,one hard-bit error; true terminated path remains nearest,,10,,,
+A-soft,10,,11011100,,same received signs; Euclidean ML,,10,,,
+B,1,,sys111|par101,,candidate u=1 path log-weight 6; u=0 path -4; Lapp=logP0/P1=-10; Le=-10-(-2)=-8,,,,-10.000000,-8.000000,
+C,10,1-0,sys1001|par1111,sys0111|par0101 ,pi[j]=original index; decoder-2 sys LLR uses same common samples in permuted order,,,,,,10 APP=-71.9997/79.3069

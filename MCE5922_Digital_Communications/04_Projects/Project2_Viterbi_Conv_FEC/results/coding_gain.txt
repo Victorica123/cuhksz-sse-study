@@ -1,0 +1,4 @@
+target_uncoded_BER=1.0e-4
+uncoded_EbN0_dB=8.3983
+soft_Viterbi_EbN0_dB=4.9790
+coding_gain_dB=3.4192

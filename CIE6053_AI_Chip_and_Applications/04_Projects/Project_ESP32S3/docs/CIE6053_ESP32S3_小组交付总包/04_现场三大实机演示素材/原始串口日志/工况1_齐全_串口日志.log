@@ -1,0 +1,45 @@
+CHECK 1
+inspect
+[ INFO:0@473.424] global registry_parallel.impl.hpp:96 ParallelBackendRegistry core(parallel): Enabled backends(0, sorted by priority): N/A
+SLOT A expected=washer got=washer status=OK confidence=0.938
+SLOT B expected=nut got=nut status=OK confidence=0.980
+SLOT C expected=screw got=screw status=OK confidence=0.992
+TRAY OK latency_us=1116023 threshold=0.80
+tray> 
+tray> 
+
+CHECK 2
+inspect
+SLOT A expected=washer got=washer status=OK confidence=0.930
+SLOT B expected=nut got=nut status=OK confidence=0.980
+SLOT C expected=screw got=screw status=OK confidence=0.992
+TRAY OK latency_us=1120297 threshold=0.80
+tray> 
+tray> 
+
+CHECK 3
+inspect
+SLOT A expected=washer got=washer status=OK confidence=0.953
+SLOT B expected=nut got=nut status=OK confidence=0.988
+SLOT C expected=screw got=screw status=OK confidence=0.992
+TRAY OK latency_us=1116894 threshold=0.80
+tray> 
+tray> 
+
+CHECK 4
+inspect
+SLOT A expected=washer got=washer status=OK confidence=0.934
+SLOT B expected=nut got=nut status=OK confidence=0.980
+SLOT C expected=screw got=screw status=OK confidence=0.992
+TRAY OK latency_us=1133521 threshold=0.80
+tray> 
+tray> 
+
+CHECK 5
+inspect
+SLOT A expected=washer got=washer status=OK confidence=0.957
+SLOT B expected=nut got=nut status=OK confidence=0.980
+SLOT C expected=screw got=screw status=OK confidence=0.988
+TRAY OK latency_us=1096444 threshold=0.80
+tray> 
+tray> 

@@ -1,0 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.3.5
+torch==2.8.0+cpu
+matplotlib==3.10.8
+reportlab==4.4.9

@@ -1,0 +1,10 @@
+/target/
+**/target/
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+/tmp/
+/output/
+__pycache__/

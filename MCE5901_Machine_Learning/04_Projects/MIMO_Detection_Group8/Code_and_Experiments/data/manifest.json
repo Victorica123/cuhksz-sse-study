@@ -1,0 +1,568 @@
+{
+  "dataset_id": "MCE5901-SionnaPHY-MIMO4x4-QPSK-v1",
+  "origin": "Synthetic baseband communication link",
+  "simulator": "NVIDIA Sionna PHY 2.2.0",
+  "device": "CPU",
+  "simulator_blocks": [
+    "Mapper(qam, 2)",
+    "GenerateFlatFadingChannel(4, 4)",
+    "KroneckerModel",
+    "ApplyFlatFadingChannel",
+    "AWGN"
+  ],
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4"
+  },
+  "sampling_unit": "One independent 4x4 channel and one four-stream QPSK vector",
+  "axis_order": {
+    "channel": [
+      "sample",
+      "receive_antenna",
+      "transmit_antenna"
+    ],
+    "bits": [
+      "sample",
+      "transmit_antenna",
+      "real_or_imag"
+    ]
+  },
+  "Es_per_stream": 1,
+  "Eb_per_stream": 0.5,
+  "bits_per_vector": 8,
+  "formula": "y = H_true @ x + noise; H_hat = H_true + E; N0 = 0.5 * 10^(-ebn0_db/10)",
+  "fields": {
+    "H_true": {
+      "dtype": "complex64",
+      "per_sample_shape": [
+        4,
+        4
+      ]
+    },
+    "H_hat": {
+      "dtype": "complex64",
+      "per_sample_shape": [
+        4,
+        4
+      ]
+    },
+    "x": {
+      "dtype": "complex64",
+      "per_sample_shape": [
+        4
+      ]
+    },
+    "y": {
+      "dtype": "complex64",
+      "per_sample_shape": [
+        4
+      ]
+    },
+    "noise": {
+      "dtype": "complex64",
+      "per_sample_shape": [
+        4
+      ]
+    },
+    "bits": {
+      "dtype": "uint8",
+      "per_sample_shape": [
+        4,
+        2
+      ]
+    },
+    "N0": {
+      "dtype": "float32",
+      "per_sample_shape": []
+    },
+    "ebn0_db": {
+      "dtype": "float32",
+      "per_sample_shape": []
+    },
+    "nmse": {
+      "dtype": "float32",
+      "per_sample_shape": []
+    },
+    "rho": {
+      "dtype": "float32",
+      "per_sample_shape": []
+    },
+    "sample_id": {
+      "dtype": "uint32",
+      "per_sample_shape": []
+    }
+  },
+  "total_samples": 3640000,
+  "size_bytes": 1383304052,
+  "files": [
+    {
+      "path": "train_clean.npz",
+      "split": "train",
+      "rows": 60000,
+      "seed": 62001,
+      "start_id": 0,
+      "ebn0_db": null,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "b9c0b33ae8abd18162505c381bb4b24e52e8c096445e7408216864103af40b3b",
+      "bytes": 22802668
+    },
+    {
+      "path": "validation_clean.npz",
+      "split": "validation",
+      "rows": 10000,
+      "seed": 62002,
+      "start_id": 60000,
+      "ebn0_db": null,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "6066ee53372a9c6869d310ee7673dc93616cac3e5a0eb0eaaa9eb5cf033d57c6",
+      "bytes": 3802668
+    },
+    {
+      "path": "train_mixed.npz",
+      "split": "train",
+      "rows": 60000,
+      "seed": 62003,
+      "start_id": 70000,
+      "ebn0_db": null,
+      "rho": 0.0,
+      "nmse": "mixed",
+      "sha256": "aa5f2f10a7a7f29ba858b1691ca2d521b6ce2069d0e55809dc4960b5d35b5886",
+      "bytes": 22802668
+    },
+    {
+      "path": "validation_mixed.npz",
+      "split": "validation",
+      "rows": 10000,
+      "seed": 62004,
+      "start_id": 130000,
+      "ebn0_db": null,
+      "rho": 0.0,
+      "nmse": "mixed",
+      "sha256": "8a7318f5928edbb1a5f8f7a9399c7b9e25feb65f9527b98b1330dc47eabd0b38",
+      "bytes": 3802668
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63001,
+      "start_id": 140000,
+      "ebn0_db": 0,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "4bb6029ce6cfa89a4224a75624242cab1e1577ffcf145f847f04ac1201cfca65",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63002,
+      "start_id": 240000,
+      "ebn0_db": 5,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "3a1a61810feef3b124fa7401b5b05271a2f76c8f97f4990a458d63ed66b1a722",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63003,
+      "start_id": 340000,
+      "ebn0_db": 10,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "f4ed1964683456d06aa3f44d266cebbafd9c3d70f145944eae03059a4effc7b9",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63004,
+      "start_id": 440000,
+      "ebn0_db": 15,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "4506db8d6c024d935573114d2974ee0a956d6ce7ea5af6e5b6b4a08ebf430721",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse00_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63005,
+      "start_id": 540000,
+      "ebn0_db": 20,
+      "rho": 0.0,
+      "nmse": 0.0,
+      "sha256": "927d141152f8dfaa29df2e62e51ddba1f5f1ab0c66832d29d5536e44a9547c26",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63006,
+      "start_id": 640000,
+      "ebn0_db": 0,
+      "rho": 0.0,
+      "nmse": 0.01,
+      "sha256": "4c0aa97611c722c279e129f0100cbb40e08bdd1ed4d25705fe9ac2b3241bc5b8",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63007,
+      "start_id": 740000,
+      "ebn0_db": 5,
+      "rho": 0.0,
+      "nmse": 0.01,
+      "sha256": "96e4c81c4cd3ddc9e70e4f42ccf2a2dbd749a6d5e7fa8b384eda4fd64654411e",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63008,
+      "start_id": 840000,
+      "ebn0_db": 10,
+      "rho": 0.0,
+      "nmse": 0.01,
+      "sha256": "b9ad08b3ac47aeea70a6b971135608c8de0b0cbad4cbc9ba5a171766d70ce091",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63009,
+      "start_id": 940000,
+      "ebn0_db": 15,
+      "rho": 0.0,
+      "nmse": 0.01,
+      "sha256": "1310e504894ccd9460ef24a6f0236f4818c48f6dfd71b316c2a5d913f4d8dca7",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse01_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63010,
+      "start_id": 1040000,
+      "ebn0_db": 20,
+      "rho": 0.0,
+      "nmse": 0.01,
+      "sha256": "a3dc09554952cabdb8f276aaff4548a1f16fab34f533047a174f9872d1f1db74",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63011,
+      "start_id": 1140000,
+      "ebn0_db": 0,
+      "rho": 0.0,
+      "nmse": 0.05,
+      "sha256": "54c0082c8f8af8dc2c6fa26db75bb88281f60b732c7f5137804daea703941368",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63012,
+      "start_id": 1240000,
+      "ebn0_db": 5,
+      "rho": 0.0,
+      "nmse": 0.05,
+      "sha256": "cd151db489b3964ecee0a1bc3063734542ac55e6cd02fcf8ecf4363b0b69a059",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63013,
+      "start_id": 1340000,
+      "ebn0_db": 10,
+      "rho": 0.0,
+      "nmse": 0.05,
+      "sha256": "4c1e4b6a0e114ea85ae482627acf81eed06a11c25c87b240ff95431ff97bd38c",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63014,
+      "start_id": 1440000,
+      "ebn0_db": 15,
+      "rho": 0.0,
+      "nmse": 0.05,
+      "sha256": "12342f0a321513de5329a6ad159153a36dc4286f13239f05726e3154f63e381f",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse05_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63015,
+      "start_id": 1540000,
+      "ebn0_db": 20,
+      "rho": 0.0,
+      "nmse": 0.05,
+      "sha256": "aa1f13e6baad3d540bb8efa77d01d40f716fa5579776358cb9f86a361f97b73b",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63016,
+      "start_id": 1640000,
+      "ebn0_db": 0,
+      "rho": 0.0,
+      "nmse": 0.1,
+      "sha256": "349f484a6a5bae7c6cc824ae1644712465703c80946e317e2e865cf37e41a1bc",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63017,
+      "start_id": 1740000,
+      "ebn0_db": 5,
+      "rho": 0.0,
+      "nmse": 0.1,
+      "sha256": "994cb63eb979b3aa16088475934505f1a2cc43b7f76f194a81d4f042464ec4aa",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63018,
+      "start_id": 1840000,
+      "ebn0_db": 10,
+      "rho": 0.0,
+      "nmse": 0.1,
+      "sha256": "df1216a3dc5b43cd4e21b79530e2f1bee8d863fbd0222cefa972c2263a71a906",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63019,
+      "start_id": 1940000,
+      "ebn0_db": 15,
+      "rho": 0.0,
+      "nmse": 0.1,
+      "sha256": "c84dc02dd86c2632a848928bf6fe3cb4df406a1d387b16ec7bdbf0ea1242212b",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho00_nmse10_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63020,
+      "start_id": 2040000,
+      "ebn0_db": 20,
+      "rho": 0.0,
+      "nmse": 0.1,
+      "sha256": "b5475d9217ed107862479830e64d3b3216e148ffc26b3902282fe833765b4c7a",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63021,
+      "start_id": 2140000,
+      "ebn0_db": 0,
+      "rho": 0.3,
+      "nmse": 0.0,
+      "sha256": "f5122570b025b38048ee4c476ad9e00c5b8090d0924d2145746422ad82351c50",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63022,
+      "start_id": 2240000,
+      "ebn0_db": 5,
+      "rho": 0.3,
+      "nmse": 0.0,
+      "sha256": "3fc8762fe2f8568ab284e52d4e533337211d74cd6b1a3d56a84d8cc46ac88bfd",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63023,
+      "start_id": 2340000,
+      "ebn0_db": 10,
+      "rho": 0.3,
+      "nmse": 0.0,
+      "sha256": "e66f08aa97c775bdbd0711478ed9affced4774c1a82002cad2568dab2658a56f",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63024,
+      "start_id": 2440000,
+      "ebn0_db": 15,
+      "rho": 0.3,
+      "nmse": 0.0,
+      "sha256": "898164f872ff8627da93b0c0686805390bb08621e502e607b72d993988dddfc5",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho30_nmse00_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63025,
+      "start_id": 2540000,
+      "ebn0_db": 20,
+      "rho": 0.3,
+      "nmse": 0.0,
+      "sha256": "bd49d4d059ced80bf6692b93097052aea4eb86ab57c4fa647c616f06f8e1b078",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63026,
+      "start_id": 2640000,
+      "ebn0_db": 0,
+      "rho": 0.6,
+      "nmse": 0.0,
+      "sha256": "bbb0531815a9efe9a5d33a5d6e8b8cf11f005d928cda94b2f87cdd06c11c06b6",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63027,
+      "start_id": 2740000,
+      "ebn0_db": 5,
+      "rho": 0.6,
+      "nmse": 0.0,
+      "sha256": "90e9ff162a9bd9d7b3433bdcc06a8c6bcc1b890b7dcdd91d4f0b9e9dc7a108fd",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63028,
+      "start_id": 2840000,
+      "ebn0_db": 10,
+      "rho": 0.6,
+      "nmse": 0.0,
+      "sha256": "eb85e66eda9844cd9a4fca0d190ab9453d504255fdc23adc5953b3ac10a020d1",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63029,
+      "start_id": 2940000,
+      "ebn0_db": 15,
+      "rho": 0.6,
+      "nmse": 0.0,
+      "sha256": "2ccd9441a38e308972eebfd7bc597e41b7d2745f5dea37939b7be52a43daf6e0",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho60_nmse00_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63030,
+      "start_id": 3040000,
+      "ebn0_db": 20,
+      "rho": 0.6,
+      "nmse": 0.0,
+      "sha256": "c3b7feed243cc2d65aeb906f2c5b4b6b77dd2cb1142c2a5183ebb97d329fe39a",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_00dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63031,
+      "start_id": 3140000,
+      "ebn0_db": 0,
+      "rho": 0.9,
+      "nmse": 0.0,
+      "sha256": "7ea3d11203a3640fbc74cad653a5e15ee69511429b28b35ff1db14dc438f38a6",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_05dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63032,
+      "start_id": 3240000,
+      "ebn0_db": 5,
+      "rho": 0.9,
+      "nmse": 0.0,
+      "sha256": "ecf351729644b016e9f195adbc4c8fb50d4e75772dbe7cf382bd007655cd3b96",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_10dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63033,
+      "start_id": 3340000,
+      "ebn0_db": 10,
+      "rho": 0.9,
+      "nmse": 0.0,
+      "sha256": "fb34c6f900d010e029ac4bfcd6041e93ccb3afe7ac74a2a1d0989924b6cb6fa2",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_15dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63034,
+      "start_id": 3440000,
+      "ebn0_db": 15,
+      "rho": 0.9,
+      "nmse": 0.0,
+      "sha256": "4a67dc496e1fdb65fbcfe2904ceb38ffa976b0a1c93a7601022bde00b5aa5a4d",
+      "bytes": 38002668
+    },
+    {
+      "path": "test/rho90_nmse00_ebn0_20dB.npz",
+      "split": "test",
+      "rows": 100000,
+      "seed": 63035,
+      "start_id": 3540000,
+      "ebn0_db": 20,
+      "rho": 0.9,
+      "nmse": 0.0,
+      "sha256": "11deb00ea49099b37fd8d12bec7c46234b2dfbbb76f752b0a0fb76e73a9a9a66",
+      "bytes": 38002668
+    }
+  ]
+}

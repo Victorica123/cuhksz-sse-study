@@ -1,0 +1,24 @@
+{
+  "archive_extraction": "passed",
+  "archive_sha256": "passed",
+  "file_hashes": "passed",
+  "independent_directory_validation": "passed",
+  "project_checks_passed": 96,
+  "source_count": 12,
+  "source_files": [
+    "code/audit_supplied_sources.py",
+    "code/build_slides.mjs",
+    "code/make_project_intro.py",
+    "code/package_project.py",
+    "code/paper_figures.py",
+    "code/pdf_vector_figure.py",
+    "code/render_reports.py",
+    "code/render_slides.mjs",
+    "code/run_project.py",
+    "code/validate_project.py",
+    "code/verify_package.py",
+    "code/write_reports.py"
+  ],
+  "tex_source_included": true,
+  "excluded_build_and_runtime_paths_absent": true
+}

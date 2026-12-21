@@ -1,0 +1,21 @@
+{
+  "sample_condition": "same fixed B-missing arrangement",
+  "live_n": 20,
+  "live_all_states_correct": 20,
+  "live_b_missing": 20,
+  "live_rechecks": 0,
+  "live_b_confidence": [
+    0.957,
+    0.957
+  ],
+  "live_end_to_end": {
+    "n": 20,
+    "p50_ms": 1095.599,
+    "p95_ms": 1096.5327
+  },
+  "adjusted_firmware_sha256": "086780828447fd0aa7a5f249031878e9bad4f383cd98c2f39e8a62ef7872d5d5",
+  "model_sha256": "a0b6c2a812bf1e530c5d03bb7ac876ee9b37b2e1924e9716555ae16cda359641",
+  "s07_count": 30,
+  "s07_correct": 30,
+  "s07_correct_above_0.80": 30
+}

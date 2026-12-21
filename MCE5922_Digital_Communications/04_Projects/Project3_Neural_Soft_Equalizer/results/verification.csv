@@ -1,0 +1,14 @@
+check,max_abs_error
+"One-step BCJR hand example, LLR",1.1102230246251565e-16
+"One-step pmf, minus then plus",0.0
+Causal ISI with a nonzero prefix,0.0
+"BCJR vs 16 sequences, channel 1",3.3306690738754696e-16
+"BCJR marginal evidence, channel 1",1.5612511283791264e-17
+"Viterbi vs 16 sequences, channel 1",0.0
+"BCJR vs 16 sequences, channel 2",1.1102230246251565e-16
+"BCJR marginal evidence, channel 2",1.0408340855860843e-17
+"Viterbi vs 16 sequences, channel 2",0.0
+Tap mixture vs 32 joint hypotheses,2.220446049250313e-16
+Noiseless LS with 4 pilot samples,2.7755575615628914e-17
+One-step linear MMSE incl. known offset,0.0
+Zero-memory AWGN odds,1.3322676295501878e-15

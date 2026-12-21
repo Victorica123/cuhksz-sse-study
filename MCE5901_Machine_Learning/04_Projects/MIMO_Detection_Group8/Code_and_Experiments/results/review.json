@@ -1,0 +1,214 @@
+{
+  "dataset": {
+    "status": "PASS",
+    "dataset_id": "MCE5901-SionnaPHY-MIMO4x4-QPSK-v1",
+    "manifest_sha256": "070e197d8b234f9d1a8dae3f1eeb947ed5a807e9c25a2a9aa80fe1edd4ca4081",
+    "files_scanned": 39,
+    "samples_scanned": 3640000,
+    "split_counts": {
+      "train": 120000,
+      "validation": 20000,
+      "test": 3500000
+    },
+    "nonfinite_values": 0,
+    "duplicate_sample_ids": 0,
+    "exact_duplicate_channels": 0,
+    "bit_mapping_errors": 0,
+    "discarded_or_imputed_samples": 0,
+    "max_link_residual": 1.2653688561290674e-06,
+    "normalized_noise_power_range": [
+      0.9956114292144775,
+      1.0101596117019653
+    ],
+    "fraction_one_bits_range": [
+      0.498525,
+      0.5014875
+    ],
+    "exactly_regenerated_shards": [
+      "train_mixed.npz",
+      "test/rho00_nmse05_ebn0_10dB.npz",
+      "test/rho90_nmse00_ebn0_20dB.npz"
+    ]
+  },
+  "training": {
+    "fixed": {
+      "Fixed-5": {
+        "candidates": 63,
+        "alpha": 2.5,
+        "beta": 1.5
+      },
+      "Fixed-10": {
+        "candidates": 63,
+        "alpha": 2.5,
+        "beta": 1.5
+      }
+    },
+    "learned": {
+      "M1-5/2": {
+        "first_mse": 0.18031355394124984,
+        "last_mse": 0.0561575324912866,
+        "epochs_run": 64,
+        "best_epoch": 49,
+        "first_validation_ber": 0.0368,
+        "selected_validation_ber": 0.0187875
+      },
+      "M1-5/7": {
+        "first_mse": 0.1803166635632515,
+        "last_mse": 0.0558948527654012,
+        "epochs_run": 108,
+        "best_epoch": 93,
+        "first_validation_ber": 0.0369875,
+        "selected_validation_ber": 0.0187
+      },
+      "M1-5/19": {
+        "first_mse": 0.18016963503758113,
+        "last_mse": 0.05636205974419912,
+        "epochs_run": 51,
+        "best_epoch": 36,
+        "first_validation_ber": 0.0369,
+        "selected_validation_ber": 0.01885
+      },
+      "M1-10/2": {
+        "first_mse": 0.13032495436271033,
+        "last_mse": 0.03194387952884038,
+        "epochs_run": 91,
+        "best_epoch": 76,
+        "first_validation_ber": 0.024475,
+        "selected_validation_ber": 0.009575
+      },
+      "M1-10/7": {
+        "first_mse": 0.1306762899875641,
+        "last_mse": 0.03171823061903318,
+        "epochs_run": 120,
+        "best_epoch": 116,
+        "first_validation_ber": 0.024475,
+        "selected_validation_ber": 0.009425
+      },
+      "M1-10/19": {
+        "first_mse": 0.13015048087437947,
+        "last_mse": 0.03225985552867253,
+        "epochs_run": 71,
+        "best_epoch": 56,
+        "first_validation_ber": 0.024425,
+        "selected_validation_ber": 0.0096375
+      },
+      "M1-mixed/2": {
+        "first_mse": 0.2073023162285487,
+        "last_mse": 0.09809542849858602,
+        "epochs_run": 114,
+        "best_epoch": 99,
+        "first_validation_ber": 0.0477875,
+        "selected_validation_ber": 0.0316375
+      },
+      "M1-mixed/7": {
+        "first_mse": 0.2071539309501648,
+        "last_mse": 0.09822130899031957,
+        "epochs_run": 70,
+        "best_epoch": 55,
+        "first_validation_ber": 0.04775,
+        "selected_validation_ber": 0.031675
+      },
+      "M1-mixed/19": {
+        "first_mse": 0.20753473765055339,
+        "last_mse": 0.09826979862848918,
+        "epochs_run": 61,
+        "best_epoch": 46,
+        "first_validation_ber": 0.0478,
+        "selected_validation_ber": 0.0316875
+      }
+    }
+  },
+  "test_replay": {
+    "conditions": 35,
+    "method_condition_rows": 490,
+    "label_source": "bits stored at transmission"
+  },
+  "sensitivity_at_10_db": [
+    {
+      "nmse": 0.0,
+      "bits": 800000,
+      "errors": {
+        "mmse": 6794,
+        "learned_five_seed2": 10555,
+        "exhaustive": 11,
+        "mmse_with_nmse": 6794,
+        "bit_map_with_nmse": 11
+      },
+      "ber": {
+        "mmse": 0.0084925,
+        "learned_five_seed2": 0.01319375,
+        "exhaustive": 1.375e-05,
+        "mmse_with_nmse": 0.0084925,
+        "bit_map_with_nmse": 1.375e-05
+      },
+      "distribution_check": {}
+    },
+    {
+      "nmse": 0.01,
+      "bits": 800000,
+      "errors": {
+        "mmse": 12840,
+        "learned_five_seed2": 12453,
+        "exhaustive": 127,
+        "mmse_with_nmse": 11900,
+        "bit_map_with_nmse": 130
+      },
+      "ber": {
+        "mmse": 0.01605,
+        "learned_five_seed2": 0.01556625,
+        "exhaustive": 0.00015875,
+        "mmse_with_nmse": 0.014875,
+        "bit_map_with_nmse": 0.0001625
+      },
+      "distribution_check": {
+        "abs_channel_error_correlation": 0.0009650478621722783,
+        "abs_noise_pseudo_covariance": 0.0020429710322763563
+      }
+    },
+    {
+      "nmse": 0.05,
+      "bits": 800000,
+      "errors": {
+        "mmse": 42535,
+        "learned_five_seed2": 23108,
+        "exhaustive": 4027,
+        "mmse_with_nmse": 30469,
+        "bit_map_with_nmse": 3606
+      },
+      "ber": {
+        "mmse": 0.05316875,
+        "learned_five_seed2": 0.028885,
+        "exhaustive": 0.00503375,
+        "mmse_with_nmse": 0.03808625,
+        "bit_map_with_nmse": 0.0045075
+      },
+      "distribution_check": {
+        "abs_channel_error_correlation": 0.00106948497247566,
+        "abs_noise_pseudo_covariance": 0.0023589569981635836
+      }
+    },
+    {
+      "nmse": 0.1,
+      "bits": 800000,
+      "errors": {
+        "mmse": 75825,
+        "learned_five_seed2": 42086,
+        "exhaustive": 19553,
+        "mmse_with_nmse": 48980,
+        "bit_map_with_nmse": 16948
+      },
+      "ber": {
+        "mmse": 0.09478125,
+        "learned_five_seed2": 0.0526075,
+        "exhaustive": 0.02444125,
+        "mmse_with_nmse": 0.061225,
+        "bit_map_with_nmse": 0.021185
+      },
+      "distribution_check": {
+        "abs_channel_error_correlation": 0.0004962297301781942,
+        "abs_noise_pseudo_covariance": 0.001975689402896629
+      }
+    }
+  ],
+  "metrics_sha256": "6a16cebfb36fdbacb06ee54273f1d9718f173507081d0cfb587012f71cd95a95"
+}

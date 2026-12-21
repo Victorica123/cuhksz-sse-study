@@ -1,0 +1,32 @@
+{
+  "seed": 5918,
+  "training_year": 2022,
+  "transfer_year": 2023,
+  "cv": "4 folds by fixed 2km UTM50 blocks, 100m exclusion buffer",
+  "run_script_sha256": "8403f9f5a96edaf764f50d1f24288f98ebb73201d5bffe369614e1b6cff3380c",
+  "model_table_sha256": "5cb36323fa78151cedd86abfc33d3ff9a1649ec570d00d78b2b89b904a3f3d33",
+  "target": "log(monthly_rent/area)",
+  "features": [
+    "log_area",
+    "log_metro",
+    "log_center",
+    "total_floors",
+    "south",
+    "finished",
+    "elevator",
+    "gas",
+    "floor_band",
+    "heating",
+    "district"
+  ],
+  "candidate_models": [
+    "median",
+    "ridge",
+    "xgb"
+  ],
+  "xgb": "fixed 240 trees, depth 3, eta .04, min_child_weight 15, L2 10",
+  "selection": "No test-driven model or parameter selection; all prespecified models reported",
+  "price_processing": "positive-value checks only; no quantile trimming or winsorization",
+  "metro": "fixed 2020 legacy network proxy, not complete contemporaneous network",
+  "inference": "observational association, 1km spatial cluster covariance; no causal identification"
+}

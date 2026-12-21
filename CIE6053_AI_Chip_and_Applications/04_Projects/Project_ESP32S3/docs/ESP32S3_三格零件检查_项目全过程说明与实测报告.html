@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ESP32-S3 三格零件完整性检查 —— 项目全过程说明与实测报告</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @bottom-left {
+      content: "CIE6053 · ESP32-S3 三格零件完整性检查项目报告";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8.2pt;
+      color: #6b7280;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8.2pt;
+      color: #6b7280;
+    }
+  }
+  @page :first {
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.75;
+    color: #1f2937;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Clean Academic Header */
+  .doc-header {
+    padding-bottom: 14px;
+    border-bottom: 2px solid #1e3a5f;
+    margin-bottom: 18px;
+  }
+  .doc-kicker {
+    font-size: 8.8pt;
+    color: #4b5563;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  .doc-title {
+    font-size: 19pt;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+    margin: 0 0 6px 0;
+  }
+  .doc-subtitle {
+    font-size: 10.5pt;
+    color: #4b5563;
+    margin: 0 0 12px 0;
+  }
+  .doc-meta {
+    font-size: 8.8pt;
+    color: #4b5563;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Abstract Box (Minimalist left rule only) */
+  .abstract {
+    border-left: 3px solid #1e3a5f;
+    padding: 6px 0 6px 14px;
+    margin: 14px 0 18px 0;
+    color: #374151;
+  }
+  .abstract-label {
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 4px;
+    font-size: 10pt;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin: 22px 0 10px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #d1d5db;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #111827;
+    margin: 15px 0 6px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+
+  /* Minimalist Note Block */
+  .note {
+    background: #f8fafc;
+    border-left: 3px solid #64748b;
+    padding: 9px 13px;
+    margin: 10px 0 14px 0;
+    font-size: 9.5pt;
+    color: #334155;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .note strong { color: #111827; }
+
+  /* Academic Three-Line Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 15px 0;
+    font-size: 9pt;
+    line-height: 1.5;
+    border-top: 1.5px solid #1e3a5f;
+    border-bottom: 1.5px solid #1e3a5f;
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  th {
+    background: #f4f6f8;
+    color: #111827;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid #94a3b8;
+  }
+  td {
+    padding: 6.5px 8px;
+    border-bottom: 0.5px solid #e5e7eb;
+    vertical-align: top;
+    color: #1f2937;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.emph td {
+    background: #f4f7fa;
+    font-weight: 600;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .center { text-align: center; }
+
+  /* Figures */
+  .figure {
+    margin: 14px 0 16px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 0.5px solid #e5e7eb;
+  }
+  .caption {
+    font-size: 8.8pt;
+    color: #4b5563;
+    line-height: 1.55;
+    margin-top: 7px;
+    text-align: justify;
+  }
+
+  .mono {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+  .sub-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 12px 0 16px 0;
+    padding: 10px 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .stat-item .val {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1e3a5f;
+    line-height: 1.3;
+  }
+  .stat-item .lbl {
+    font-size: 8.4pt;
+    color: #6b7280;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-kicker">CIE6053 · AI Chips and Applications · 课程项目全过程技术说明</div>
+  <h1 class="doc-title">ESP32-S3 三格零件完整性检查：实验全过程与实测报告</h1>
+  <div class="doc-subtitle">涵盖工位标定、11 轮试训演进、同板 FP32/INT8 量化对照、360° 旋转增强轮廓模型部署与真实物理边界分析</div>
+  <div class="doc-meta">
+    <span>硬件平台：Waveshare ESP32-S3-CAM (GC0308)</span>
+    <span>软件环境：ESP-IDF 5.5.2 · TFLite Micro · OpenCV 4.10</span>
+    <span>实机录像：ESP32S3_实机演示录像.mp4 (121 s)</span>
+    <span>日期：2026-11-27</span>
+  </div>
+</div>
+
+<div class="abstract">
+  <div class="abstract-label">摘要</div>
+  本项目在低成本微控制器 ESP32-S3（240 MHz、16 MB Flash、8 MB PSRAM）上实现了一套三格五金零件托盘的端侧完整性视觉检查系统。系统固定顶视拍摄 320×240 画面，按标定坐标裁剪 A、B、C 三张 64×64 灰度区域（ROI），依次判断每格属于空位、螺母、垫片还是螺钉，并与合格清单（<strong>A 垫片、B 螺母、C 螺钉</strong>）核对，通过 USB 串口直接输出逐格状态与整盘结论（合格、异常或请复检）。<br>
+  实验严格完成了同权重 CNN 的 FP32 与全整数 INT8 同板量化对照（模型体积缩小 57.6%，工作区内存减少 73.7%，三格推理延迟由 1533.0 ms 降至 535.1 ms，提速 2.86×）。针对小样本和金属反光下纯 CNN 容易混淆螺母与垫片的问题，本项目进一步设计并上板了“背景差分 + 轮廓几何/HOG 特征 + 360° 旋转增强 INT8 轻量分类器（7,624 B）”，在未参与训练与调参的全新独立测试集 S39（60 张新实物 ROI）上达到 <strong>93.3%（56/60）</strong> 准确率（45 个金属零件全部正确），板端与电脑端 <strong>60/60 完全一致</strong>，三格板端处理进一步缩短至 <strong>398.7 ms</strong>（较 CNN FP32 提速 3.85×），在齐全、缺件与错放三大现场实机工况中实现 <strong>15/15</strong> 全部准确判定（端到端双帧延迟 P95 ≤ 1.131 s）。
+</div>
+
+<div class="sub-summary">
+  <div class="stat-item">
+    <div class="val">2.86× / 3.85×</div>
+    <div class="lbl">同板三格 P95 加速<br>CNN INT8 / 轮廓 INT8 对比 FP32</div>
+  </div>
+  <div class="stat-item">
+    <div class="val">93.3% (56/60)</div>
+    <div class="lbl">独立测试集 S39 准确率<br>45 个真实金属件 100% 正确</div>
+  </div>
+  <div class="stat-item">
+    <div class="val">60/60 (100%)</div>
+    <div class="lbl">ESP32-S3 与 PC 逐图一致<br>最大概率差仅 0.00005</div>
+  </div>
+  <div class="stat-item">
+    <div class="val">15/15 · 1.13 s</div>
+    <div class="lbl">齐全 / 缺件 / 错放实机验证<br>双帧端到端 P95 响应时间</div>
+  </div>
+</div>
+
+<!-- 1 -->
+<h2>一、项目背景、任务定义与课程主题对应</h2>
+
+<p>在小型五金件装配和打包前，需要核对标准托盘的三个格位是否齐全、有无放错零件。如果直接在整张图里运行通用目标检测网络，微控制器（MCU）的算力与内存会迅速吃紧；而采用固定顶视机位后，三个格位在画面中的像素坐标恒定，系统只需完成“裁剪三格 64×64 灰度小图 → 复用同一四分类模型依次推理 → 按清单状态机汇总整盘结果”，非常适合在 ESP32-S3 这类百元级边缘芯片上落地。</p>
+
+<p>按照 CIE6053 Final Project Guideline 至少覆盖三个课程主题的要求，本项目完整落地了以下三项核心主题：</p>
+
+<ul>
+  <li><strong>神经网络（Neural Networks）</strong>：构建并对比了两代面向四分类任务的轻量网络——6,020 参数的 3 层卷积 CNN 基线，以及基于 343 维轮廓/梯度特征的 16 单元轻量 MLP 分类器，并在同一份独立实拍测试集上定量对比两者的精度与混淆模式。</li>
+  <li><strong>量化（Quantization）</strong>：从同一份训练权重导出 FP32 与全整数 INT8（输入输出均为 int8，使用训练集代表性样本校准），在同一块 ESP32-S3 上运行 100 轮固定输入测速，实证量化对模型体积、推理内存与执行延迟的改善，并核对量化前后的精度偏差。</li>
+  <li><strong>边缘计算（Edge Computing）</strong>：完整打通 ESP32-S3 的摄像头取图、灰度缩放、片上特征提取、TFLite Micro 推理、双帧防抖判定与 USB 串口实时输出，并结合真实桌面环境定量分析光照、反光、阴影和摆放角度对端侧系统的影响边界。</li>
+</ul>
+
+<p><strong>托盘清单与双帧判定逻辑：</strong> 正确清单固定为 A 格垫片（washer）、B 格螺母（nut）、C 格螺钉（screw），任一格识别为空位（empty）即判定缺件（MISSING），识别为其他非预期零件即判定错放（WRONG）。现场执行 <code>inspect</code> 时，板子会连续采集两帧（间隔约 100 ms）分别推理；只有当某一格两帧预测类别一致且最低置信度均达到 0.80 时才给出确定结论，否则标记为 UNKNOWN 并触发整盘 RECHECK（请复检），优先防止异常托盘被误放行。</p>
+
+<!-- 2 -->
+<h2>二、与原 Proposal 计划的逐项对齐与差异声明</h2>
+
+<div class="note">
+  <strong>重要口径声明：</strong> 本项目以 33 页课程实施手册（ESP32S3_INT8）为设计依据，但在实际桌面搭建、手工拍图和算法排错过程中，对采集规模、光照组数、模型路线及现场整盘测试次数做了务实调整。下表逐项如实说明原计划与实际完成情况，<strong>本文所有统计均严格按实际分母报告，绝不将开发验证集或同盘复测混充为独立测试。</strong>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:17%;">对照项目</th>
+      <th style="width:27%;">原 Proposal 计划</th>
+      <th style="width:36%;">本项目实际完成情况（真实分母）</th>
+      <th style="width:20%;">差异原因与说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>数据集规模</strong><br>（手册第 12 页）</td>
+      <td>10 场 × 40 次 = 400 次摆放（1,200 张 ROI）：训练 720、验证 240、测试 240。</td>
+      <td>正式表先缩减至 200 次，实际采完并人工核对有效数据 <strong>462 张实拍 ROI</strong>：训练集 <strong>312 张</strong>（桌面 174 + 早期试采 138）；开发验证与留出 <strong>90 张</strong>（旧 val 24、桌面 S07 30、留出 S25 36）；全新独立测试集 S39 <strong>60 张</strong>（20 组，采用未进训练的 05–06 号新实物）。</td>
+      <td>手工逐组摆放耗时较高，按需暂停了剩余批量补拍；通过 360° 旋转增强（312→3,744 样本）弥补样本量，同时严格保留了 60 张新实物独立盲测集。</td>
+    </tr>
+    <tr>
+      <td><strong>光照条件</strong><br>（手册第 6/12 页）</td>
+      <td>两种受控光照（L0 / L1）交错采集。</td>
+      <td><strong>单一固定桌面漫射光照</strong>（前期另做过室内暗光 S24 补采与整体 ±20 灰度敏感度诊断）。</td>
+      <td>实测发现剧烈光照变化会显著削弱纯灰度模型；统一为固定桌面光照，并在第 七 章明确写明光照适用边界。</td>
+    </tr>
+    <tr>
+      <td><strong>识别模型路线</strong><br>（手册第 15 页）</td>
+      <td>单一 6,020 参数四分类 CNN（FP32 与 INT8 对照）。</td>
+      <td><strong>两条路线并行</strong>：① 完整保留原 CNN 同权重 FP32 vs INT8 同板量化对照；② 新增“轮廓+HOG+360° 旋转增强 INT8 轻量分类器”作为实际部署方案。</td>
+      <td>纯 CNN 在真实小样本与金属反光下易混淆螺母和垫片（S39 仅 55%–60%）；报告严格区分“量化带来的加速”与“特征改进带来的精度提升”。</td>
+    </tr>
+    <tr>
+      <td><strong>同板测速与资源</strong><br>（手册第 23 页）</td>
+      <td>预热 10 轮 + 固定内存图计时 100 轮，记录字节数、工作区和 P50/P95。</td>
+      <td><strong>完全达标</strong>：CNN FP32、CNN INT8（bench S07P004）及最终轮廓 INT8（bench S39P001）均在同一块 ESP32-S3 上完成 100 轮测速并存档原始日志。</td>
+      <td>指标口径、单位与测试方式与原手册第 23 页完全一致。</td>
+    </tr>
+    <tr>
+      <td><strong>现场整盘验收</strong><br>（手册第 24 页）</td>
+      <td>100 次独立摆放（齐全 30、缺件 30、错放 30、混合 10）+ 20 次边界压力测试。</td>
+      <td><strong>缩减规模实机验证</strong>：① S39 20 盘独立新实物（60 ROI）板端 SD 卡实时回放；② 齐全、B 缺件（含 C 竖放）、A/B 错放三大工况现场各连测 5 次（共 15 次双帧实测）；③ 前期 B 缺件复测 20 次。<strong>未执行 100 次现场独立摆放验收。</strong></td>
+      <td>明确区分“同盘连续复测（验证稳定性）”与“独立摆放泛化（以 S39 20 盘 / 60 ROI 为正式独立分母）”。</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 3 -->
+<h2>三、硬件工位搭建、USB 预览与 ROI 标定演进</h2>
+
+<p>硬件采用 Waveshare ESP32-S3-CAM-GC0308 开发板，配合支架固定在透明十二格零件盒正上方，使用台灯漫射桌面光照。固件基于 ESP-IDF 5.5.2 开发，摄像头以 320×240 RGB565 格式采集到 PSRAM 帧缓冲（150 KiB），在片上完成灰度转换与双线性缩放至 64×64，并同时支持 microSD 卡存储（8.3 命名 PGM）和 USB 串口传图。</p>
+
+<p>为了避免频繁拔插 SD 卡，项目专门编写了桌面端“USB 实时彩色预览与采集界面”（实测 6.14 FPS，单帧解码中位数 157 ms），实时叠加固件中定义的三个 ROI 方框，并支持按摆放表逐组提示、一键存卡并经 USB 同步回电脑（经两次读回逐字节校验无误）。</p>
+
+<p>在真实工位标定中，ROI 坐标共经历了三次迭代并最终冻结：</p>
+<ol>
+  <li><strong>初次标定</strong>：按十二格塑料盒同一排三格初步定位，验证了同一颗螺母轮流放进 A、B、C 时仅对应小图出现目标。</li>
+  <li><strong>扩框重裁</strong>：首轮实拍发现 M6×20 螺钉斜放或偏边时容易被框裁切，因此将三框加宽 5–6 像素、加高 16–17 像素，并利用脚本对已有 37 组历史整图重新裁剪，验证电脑重裁与板端裁图逐像素完全一致。</li>
+  <li><strong>B 框上沿微调并冻结</strong>：实测发现 B 格上沿贴近塑料盒暗色隔板边，将 B 框上沿下移 7 像素后，最终锁定 320×240 画面中的三格坐标为：<strong>A (54, 89, 64, 74)、B (135, 104, 62, 61)、C (206, 96, 62, 68)</strong>（顺序为左、上、宽、高）。</li>
+</ol>
+
+<!-- 4 -->
+<h2>四、模型试训与算法迭代全过程（11 轮实验演进）</h2>
+
+<p>项目并非一开始就切换至轮廓方案，而是严格沿着原手册路线，从合成图到真实实拍经历了 <strong>11 轮有数据支撑的受控迭代</strong>。每一轮改动均基于上一轮暴露的具体误差（整合前期全部试训记录与最新实机调试）：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%;">轮次</th>
+      <th style="width:21%;">实验主题与改动</th>
+      <th style="width:23%;">数据与对照口径</th>
+      <th style="width:27%;">关键实测结果</th>
+      <th style="width:23%;">结论与下一步决策</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td>合成图打通与轻量 CNN 对照</td>
+      <td>120 张绘制测试图，原架构 vs stride=2 轻量版</td>
+      <td>原 INT8 119/120（≥0.80: 115）；轻量版 MAC 降 75%，120/120（≥0.80: 110）；均 11,776 B。</td>
+      <td>验证端到端训练、INT8 导出、查表加速与规则单测；保留原 CNN 架构作基线。</td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td>首批实拍试训与类别平衡</td>
+      <td>87 张实拍小图（63 训 / 24 验）</td>
+      <td>原配置 INT8 8/24 → 加类别权重与 batch=8 升至 <strong>18/24</strong>（FP32 17/24），但无样本达 0.80。</td>
+      <td>6 张错分全被判为垫片；确认小样本不平衡影响显著，需要扩大 ROI 并补拍。</td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td>新旧裁框受控对照</td>
+      <td>111 张小图（87 训 / 24 验），同超参只换框</td>
+      <td>旧框 INT8 11/24（≥0.80: 1）→ 大框 INT8 <strong>12/24</strong>（≥0.80: 4）。</td>
+      <td>大框减少了零件边缘截断，但跨场次亮度波动导致识别仍不稳定。</td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td>亮度敏感度诊断与室内光微调</td>
+      <td>24 张验证图整体 ±20 灰度；补拍暗光 S24 24 张</td>
+      <td>原图 12/24 → 整体 +20 灰度骤降至 <strong>8/24</strong>；从旧权重微调 S24 后达 17/24。</td>
+      <td>证实纯灰度 CNN 对整体亮度高度敏感，必须固定桌面照明并做归一化预处理。</td>
+    </tr>
+    <tr>
+      <td class="center">5</td>
+      <td>P5–P95 对比度拉伸接入板端</td>
+      <td>111 训 / 24 验 / 留出 S25 36 张；Python/C++ 核对</td>
+      <td>S25 上 INT8 由 9/36 提至 <strong>19/36</strong>，原验证集 20/24；174 张图 Python/C++ 输出逐像素一致。</td>
+      <td>低反差显著缓解，S25 上空位和螺钉各 9/9，但垫片 1/9、螺母 0/9 依然难分。</td>
+    </tr>
+    <tr>
+      <td class="center">6</td>
+      <td>螺母/垫片定向补采（S26）</td>
+      <td>训练集扩至 138 张，同 S25 36 张对比</td>
+      <td>S25 仅微升至 22/36（螺母 1/9、垫片 3/9）；尝试 2×2/4×4 空间池化反而降至 19–20/36。</td>
+      <td><strong>关键转折：</strong> 纯 CNN 全局平均池化丢失精细形状，靠小幅堆图无法根治螺母/垫片混淆。</td>
+    </tr>
+    <tr>
+      <td class="center">7</td>
+      <td>轮廓几何 + HOG + INT8 方案探索</td>
+      <td>同一份 138 训 / 24 验 / S25 36 张数据</td>
+      <td>S25 由 CNN 22/36 跃升至 <strong>36/36</strong>（四类全 9/9！SVM 对照 35/36）；模型头仅 7,624 B。</td>
+      <td>背景差分 + 居中轮廓 + 径向均值 + HOG 彻底区分垫片中孔与螺母厚壁。</td>
+    </tr>
+    <tr>
+      <td class="center">8</td>
+      <td>桌面 S01/S07 实采与 CNN 同板对照</td>
+      <td>加入桌面 S01 训练，同权重导出 CNN FP32 / INT8 刷机</td>
+      <td>S07 18 图同板均答对 17/18（与 PC 一致 18/18）；三格 P95：FP32 1533.0 ms → INT8 535.1 ms。</td>
+      <td>正式完成课程要求的全整数 INT8 同板公平量化对比基准。</td>
+    </tr>
+    <tr>
+      <td class="center">9</td>
+      <td>混合 312 图训练与轮廓 INT8 上板</td>
+      <td>桌面 174 + 旧试采 138 = 312 张训，板端回放 S07 30 张</td>
+      <td>OpenCV 4.10 静态编入 ESP32-S3；S07 板端 <strong>30/30</strong> 全达 0.80，10,290 项输入与 PC 0 误差，三格 420.5 ms。</td>
+      <td>板端一致性验证完美，但现场测 B 格空位时受塑料隔板上沿阴影干扰反复报复检。</td>
+    </tr>
+    <tr>
+      <td class="center">10</td>
+      <td>贴边弱暗影过滤规则</td>
+      <td>跳过接触 ROI 边界且背景差分峰值 &lt; 38 的弱连通域</td>
+      <td>固定 B 缺件现场连测由 0/20 跃升至 <strong>20/20</strong> 准确报缺件（P95 1.097 s），S07 保持 30/30。</td>
+      <td>解决 B 格空位阴影；但紧接着测齐全摆法时，C 格竖放螺钉连测 5 次报 UNKNOWN。</td>
+    </tr>
+    <tr class="emph">
+      <td class="center">11</td>
+      <td>360° 12 角度旋转增强（最终冻结版）</td>
+      <td>312 训练图每 30° 旋转扩增至 3,744 特征样本；<strong>全新独立测试集 S39（60 图）盲测</strong></td>
+      <td>C 螺钉 360°（24 角度）24/24 全 ≥0.80；独立测试 S39 板端 <strong>56/60（93.3%）</strong>，45 金属件 100%；三格 P95 <strong>398.7 ms</strong>；现场三工况 <strong>15/15</strong>。</td>
+      <td>在不改动板端 C++ 且保持 7,624 B 零体积增长的前提下，彻底解决 HOG 方向敏感问题。</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 5 -->
+<h2>五、模型架构、INT8 量化参数与 0.80 门槛依据</h2>
+
+<h3>5.1 两套部署模型架构</h3>
+<p><strong>基线模型（CNN FP32 / INT8）：</strong> 输入 64×64×1 经 P5–P95 对比度拉伸的灰度图，依次经过三层 3×3 卷积（8、16、32 通道，前两层后接 2×2 最大池化）、16×16 全局平均池化与 4 类全连接 Softmax，共 6,020 个参数，单格计算量约 2.65M MAC（三格 7.96M MAC）。板端 INT8 固件在初始化时构建 256 字节灰度到 int8 的查找表，省去每格 4,096 次逐像素浮点换算。</p>
+
+<p><strong>最终部署模型（轮廓特征 + 360° 旋转增强 INT8 MLP）：</strong> 对 64×64 灰度小图做 3×3 高斯平滑后，用 27×27 椭圆结构元执行形态学闭运算估计局部背景，计算前景差分图 <code>detail = close(smooth) − smooth</code>。在 16、27、38 三档阈值下搜索合法尺寸的连通域，并过滤贴边且峰值低于 38 的弱阴影区域；随后提取 19 维几何/灰度/径向圆环均值特征，以及零件居中缩放至 32×32 后的 324 维 HOG 方向梯度特征，合并为 343 维标准化向量送入“16 单元 ReLU + 4 单元 Softmax”全整数 INT8 分类器。训练阶段以 30° 为步长做 12 角度 360° 旋转增强，板端特征提取代码无需任何改动。</p>
+
+<h3>5.2 FP32 与 INT8 的用途区别及量化对结果的实际影响</h3>
+<p>在端侧 AI 部署中，FP32（32 位单精度浮点）与 INT8（8 位有符号整数）承担着完全不同的工程角色，二者并非“谁更好”的替代关系，而是<strong>“基线对照”与“端侧落地”</strong>的配合关系：</p>
+
+<ul>
+  <li><strong>FP32 的用途（训练与精度基准）</strong>：模型在电脑端训练和验证阶段默认使用 FP32，每个权重和中间激活值占 4 字节，动态范围宽、数值精度高。在本项目中，FP32 模型专门作为<strong>未量化的公平参照基线</strong>——一方面用来确认模型本身在真实数据上的精度上限，另一方面用来精确衡量量化到底带来了多少精度损失与速度收益。</li>
+  <li><strong>INT8 的用途（MCU 端侧实际部署）</strong>：将同一份训练好的权重及中间激活值压缩为 1 字节的 8 位整数（取值范围 -128 到 127），并通过训练集代表性样本校准确定缩放因子（Scale）和零点（Zero Point）。在本项目中，INT8 是<strong>最终烧录上板、面向现场实时检查的部署版本</strong>（包括 CNN INT8 对照固件和 7.4 KiB 轮廓 INT8 最终固件）。</li>
+</ul>
+
+<p>结合本项目同一块 ESP32-S3 与同一批实拍图的对照实测，<strong>从 FP32 量化到 INT8 对结果产生的具体影响</strong>可归纳为四个方面：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:18%;">影响维度</th>
+      <th style="width:28%;">FP32 → INT8 实测变化</th>
+      <th style="width:54%;">对系统结果的实际意义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>分类准确率</strong></td>
+      <td>S07 18 图：17/18 → 17/18（0 pp）<br>S39 60 图（combined-cnn）：60.0% → 60.0%（0 pp）<br>S39 60 图（s01-cnn）：58.3% → 55.0%（-3.3 pp）</td>
+      <td><strong>精度几乎无损或仅轻微波动</strong>：在小样本测试集上 Top-1 准确率差在 0 至 -3.3 个百分点之间，未出现量化崩塌；高置信错判数未增加（4→4、10→9）。</td>
+    </tr>
+    <tr>
+      <td><strong>置信度与概率数值</strong></td>
+      <td>单类概率最大偏差约 0.0273（最多 7 个 int8 量化刻度，步长 1/256 ≈ 0.0039）</td>
+      <td><strong>对边界样本偶有微调，对高置信样本无影响</strong>：置信度靠近 0.80 门槛的极少数样本可能因 ±0.02 量化取整而跨越复检线，因此项目配合双帧 0.80 门槛兜底，确保低置信样本进入安全 RECHECK。</td>
+    </tr>
+    <tr>
+      <td><strong>存储与内存占用</strong></td>
+      <td>模型体积：27.1 → 11.5 KiB（-57.6%）<br>工作区 arena：161.8 → 42.6 KiB（-73.7%）</td>
+      <td><strong>显著缓解 MCU 内存瓶颈</strong>：省出超过 119 KiB 连续运行时内存，使系统能够从容与摄像头帧缓冲（150 KiB）、USB 通信及 OpenCV 临时内存共存，避免内存溢出或复位。</td>
+    </tr>
+    <tr>
+      <td><strong>推理速度与实时性</strong></td>
+      <td>三格推理 P95：1533.0 → 535.1 ms（提速 2.86×）<br>双帧整盘耗时：理论 &gt;3.2 s → 实测 ~1.36 s</td>
+      <td><strong>决定端侧能否满足实时交互</strong>：FP32 双帧检查超过 3.2 秒，现场体验明显卡顿；INT8 提速近 3 倍后进入 1.5 秒目标线内（最终轮廓 INT8 更缩短至 1.09–1.13 s）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>严格归因原则：</strong> 量化负责的是“以极小精度代价换取大幅体积、内存与延迟收益”，<strong>量化本身不能提高模型的特征分辨能力</strong>。本项目在 S39 上从 55% 跃升至 93.3% 来自特征工程（背景差分 + 轮廓/HOG）与 360° 旋转增强，而 INT8 量化则让这套改进模型得以仅占 7.4 KiB 与 1.25 ms 单格推理在 ESP32-S3 上高效运行。
+</div>
+
+<h3>5.3 全整数 INT8 量化实测张量参数</h3>
+<p>全整数转换启用 TensorFlow Lite <code>Optimize.DEFAULT</code> 与 <code>TFLITE_BUILTINS_INT8</code>，限定输入输出均为 int8，遵循 <code>q = clip(round(real / S_in) + Z_in, -128, 127)</code> 与 <code>prob = (q_out - Z_out) × S_out</code>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>部署模型</th>
+      <th>输入张量与类型</th>
+      <th>输入量化 (Scale, Zero Point)</th>
+      <th>输出量化 (Scale, Zero Point)</th>
+      <th class="num">模型大小</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CNN FP32 基线（s01-cnn）</td>
+      <td>[1, 64, 64, 1] float32</td>
+      <td>无量化（原始浮点）</td>
+      <td>无量化（原始浮点）</td>
+      <td class="num">27,756 B (27.1 KiB)</td>
+    </tr>
+    <tr>
+      <td>CNN INT8 量化版（s01-cnn）</td>
+      <td>[1, 64, 64, 1] int8</td>
+      <td>(0.00392157, -128)</td>
+      <td>(0.00390625, -128)</td>
+      <td class="num">11,776 B (11.5 KiB)</td>
+    </tr>
+    <tr class="emph">
+      <td>轮廓+旋转 INT8（最终部署版）</td>
+      <td>[1, 343] int8</td>
+      <td>(0.03104517, -66)</td>
+      <td>(0.00390625, -128)</td>
+      <td class="num">7,624 B (7.4 KiB)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>5.4 为什么置信度门槛坚持 0.80 而不下调至 0.70？</h3>
+<p>在已有 90 张开发留出 ROI 上对门槛进行扫描发现：轮廓 INT8 模型判对时的得分高度集中在 0.90–0.996 之间，而落入 0.70–0.79 区间的样本往往是模型拿不准甚至已经判错的样本。当门槛设为 0.80 时，90 张图实现 <strong>85 张正确通过、0 张错判放行、5 张进入安全复检</strong>；一旦降至 0.70，就会将原本被拦下的错误样本放行（例如某张空位以 0.785 被误判为螺钉，以及旧版 C 格竖放螺钉以 0.723 被误判为空位），把“安全复检”变成“确凿误判”。因此最终固件维持 0.80 门槛不变。</p>
+
+<!-- 6 -->
+<h2>六、三大实测实验结果（对齐 Proposal 第 23、25、26 页）</h2>
+
+<h3>6.1 实验 A：全新独立测试集 S39（60 张新实物 ROI）精度与板端一致性</h3>
+<p>S39 共包含 20 次独立摆放产生的 60 张 64×64 灰度 ROI，全部采用从未进入训练集的 05–06 号新零件（空位、螺母、垫片、螺钉各 15 张，均匀分布于三格）。采集完成并核对无误后立即冻结，用于对六套模型做统一盲测：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型与方案（独立测试集 S39，60 张新实物 ROI）</th>
+      <th class="num">ROI Top-1 准确率</th>
+      <th class="num">≥0.80 正确</th>
+      <th class="num">≥0.80 误判</th>
+      <th class="num">复检数</th>
+      <th class="num">金属零件 (45张)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>原 s01-cnn FP32（桌面 S01 + 对比度）</td>
+      <td class="num">35/60 (58.3%)</td>
+      <td class="num">16/60</td>
+      <td class="num">4</td>
+      <td class="num">40</td>
+      <td class="num">20/45 (44.4%)</td>
+    </tr>
+    <tr>
+      <td>原 s01-cnn INT8（同权重量化）</td>
+      <td class="num">33/60 (55.0%)</td>
+      <td class="num">17/60</td>
+      <td class="num">4</td>
+      <td class="num">39</td>
+      <td class="num">18/45 (40.0%)</td>
+    </tr>
+    <tr>
+      <td>混合 312 图 combined-cnn FP32 / INT8</td>
+      <td class="num">36/60 (60.0%)</td>
+      <td class="num">22/60</td>
+      <td class="num">10 / 9</td>
+      <td class="num">28 / 29</td>
+      <td class="num">26/45 (57.8%)</td>
+    </tr>
+    <tr>
+      <td>旧轮廓 INT8（无旋转增强）</td>
+      <td class="num">48/60 (80.0%)</td>
+      <td class="num">44/60</td>
+      <td class="num">0</td>
+      <td class="num">16</td>
+      <td class="num">37/45 (82.2%)</td>
+    </tr>
+    <tr class="emph">
+      <td>新轮廓 INT8（360° 12 角度旋转增强，最终部署版）</td>
+      <td class="num">56/60 (93.3%)</td>
+      <td class="num">53/60</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num">45/45 (100.0%)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>板端与电脑端一致性复核：</strong> 在烧录最终固件的 ESP32-S3 上，直接读取 SD 卡中的 60 张 S39 原图执行 <code>replay</code>，<strong>板上与电脑的 Top-1 预测一致率为 60/60（100.0%）</strong>，240 个输出概率值的最大绝对偏差仅为 0.00005（仅 4 位小数打印四舍五入差异）；同时在开发验证集 S07 上板端回放保持 30/30 全对且全部 ≥ 0.80。新轮廓模型在 S39 上各类召回率为：螺母 15/15（100%）、垫片 15/15（100%）、螺钉 15/15（100%）、空位 11/15（73.3%，4 例误判原因见第七章）。</p>
+
+<div class="figure">
+  <img src="../work/formal/s39-eval/s39-contact.png" alt="S39 独立测试集 20 组 60 张 ROI 核对拼板">
+  <div class="caption"><strong>图 1：独立测试集 S39 全览拼板（20 组共 60 张 64×64 实拍 ROI）。</strong>全部采用 05–06 号新实物拍摄，45 个金属零件在新轮廓 INT8 模型上实现零差错识别。</div>
+</div>
+
+<h3>6.2 实验 B：同板资源占用与 100 轮固定输入延迟对照</h3>
+<p>三套固件依次烧录到同一块 ESP32-S3（CPU 240 MHz，Octal PSRAM 80 MHz），均采用先将 SD 卡三张小图读入内存、预热 10 轮、再连续计时 100 轮（累计 300 次单格调用）的相同流程（1 KiB = 1024 B）：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>同板实测指标（ESP32-S3，100 轮固定输入）</th>
+      <th class="num">CNN FP32</th>
+      <th class="num">CNN INT8</th>
+      <th class="num">轮廓+旋转 INT8</th>
+      <th>关键对比结论</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>模型文件大小</td>
+      <td class="num">27.1 KiB (27,756 B)</td>
+      <td class="num">11.5 KiB (11,776 B)</td>
+      <td class="num">7.4 KiB (7,624 B)</td>
+      <td>CNN INT8 缩小 57.6%；轮廓 INT8 缩小 72.5%</td>
+    </tr>
+    <tr>
+      <td>TFLM 实际工作区（arena_used）</td>
+      <td class="num">161.8 KiB</td>
+      <td class="num">42.6 KiB</td>
+      <td class="num">2.7 KiB*</td>
+      <td>CNN INT8 省 73.7% 内存（*轮廓版另含 OpenCV 堆，PSRAM 仍余 7.8 MB）</td>
+    </tr>
+    <tr>
+      <td>完整合并固件大小（Flash）</td>
+      <td class="num">611 KiB</td>
+      <td class="num">595 KiB</td>
+      <td class="num">1.79 MiB</td>
+      <td>轮廓版静态链接 OpenCV 4.10，使用 3 MiB 应用分区（剩 42%）</td>
+    </tr>
+    <tr>
+      <td>单格模型 Invoke P50 / P95 (n=300)</td>
+      <td class="num">509.4 / 509.4 ms</td>
+      <td class="num">177.5 / 177.6 ms</td>
+      <td class="num">1.25 / 1.26 ms</td>
+      <td>CNN INT8 提速 2.87×；轮廓版主要耗时在 OpenCV 特征提取</td>
+    </tr>
+    <tr class="emph">
+      <td>三格完整处理 P50 / P95 (n=100)</td>
+      <td class="num">1533.0 / 1533.0 ms</td>
+      <td class="num">535.0 / 535.1 ms</td>
+      <td class="num">398.7 / 398.7 ms</td>
+      <td>CNN INT8 提速 2.86×；轮廓 INT8 较 FP32 提速 3.85×</td>
+    </tr>
+    <tr>
+      <td>现场双帧端到端 P50 / P95</td>
+      <td class="num">未实测（理论 &gt;3.2 s）</td>
+      <td class="num">约 1.36 s（单次）</td>
+      <td class="num">1.09 – 1.13 s</td>
+      <td>含两次取图、两轮处理与 100 ms 等待，明显优于 ≤1.5 s 目标</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="figure">
+  <svg viewBox="0 0 740 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+    <rect x="0" y="0" width="740" height="195" fill="#ffffff"/>
+    <!-- Left -->
+    <text x="10" y="20" font-size="11.5" font-weight="700" fill="#1e3a5f">图 2a：同板三格完整处理延迟 P95（ms，越低越快）</text>
+    <line x1="115" y1="36" x2="115" y2="162" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="108" y="61" font-size="10" text-anchor="end" fill="#374151">CNN FP32</text>
+    <rect x="116" y="47" width="195" height="20" fill="#94a3b8"/>
+    <text x="317" y="61" font-size="10" fill="#374151">1533.0 ms</text>
+    <text x="108" y="102" font-size="10" text-anchor="end" fill="#374151">CNN INT8</text>
+    <rect x="116" y="88" width="68" height="20" fill="#4b6b8a"/>
+    <text x="190" y="102" font-size="10" fill="#374151">535.1 ms (2.86×)</text>
+    <text x="108" y="143" font-size="10" text-anchor="end" fill="#111827" font-weight="700">轮廓+旋转 INT8</text>
+    <rect x="116" y="129" width="51" height="20" fill="#1e3a5f"/>
+    <text x="173" y="143" font-size="10" font-weight="700" fill="#1e3a5f">398.7 ms (3.85×)</text>
+    <text x="10" y="182" font-size="9" fill="#6b7280">口径：同板 100 轮固定内存图 bench（含前处理 + 三次推理）</text>
+
+    <line x1="392" y1="12" x2="392" y2="184" stroke="#e5e7eb" stroke-width="1"/>
+
+    <!-- Right -->
+    <text x="410" y="20" font-size="11.5" font-weight="700" fill="#1e3a5f">图 2b：独立测试集 S39 Top-1 准确率（%）</text>
+    <line x1="518" y1="36" x2="518" y2="162" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="511" y="56" font-size="9.8" text-anchor="end" fill="#374151">CNN INT8</text>
+    <rect x="519" y="43" width="96" height="17" fill="#cbd5e1"/>
+    <text x="621" y="56" font-size="9.8" fill="#374151">55.0%</text>
+    <text x="511" y="86" font-size="9.8" text-anchor="end" fill="#374151">混合 CNN</text>
+    <rect x="519" y="73" width="105" height="17" fill="#94a3b8"/>
+    <text x="630" y="86" font-size="9.8" fill="#374151">60.0%</text>
+    <text x="511" y="116" font-size="9.8" text-anchor="end" fill="#374151">旧轮廓 INT8</text>
+    <rect x="519" y="103" width="140" height="17" fill="#4b6b8a"/>
+    <text x="665" y="116" font-size="9.8" fill="#374151">80.0%</text>
+    <text x="511" y="146" font-size="9.8" text-anchor="end" fill="#111827" font-weight="700">旋转增强轮廓</text>
+    <rect x="519" y="133" width="163" height="17" fill="#1e3a5f"/>
+    <text x="688" y="146" font-size="9.8" font-weight="700" fill="#1e3a5f">93.3%</text>
+    <text x="410" y="182" font-size="9" fill="#6b7280">口径：全新 05–06 号实物 60 张 ROI 盲测（金属件 45/45）</text>
+  </svg>
+</div>
+
+<h3>6.3 实验 C：ESP32-S3 现场三大核心工况实机验证</h3>
+<p>在最终冻结固件上，于固定桌面工位依次测试了“齐全合格、B 格缺件（同时故意将 C 格螺钉竖放）、A/B 互换错放”三大典型工况。每种工况均先抓取带框实拍图确认入框，再连续执行 5 次 <code>inspect</code> 双帧实时推理，结果 <strong>15/15 全部准确判定，零复检、零误判</strong>：</p>
+
+<div class="figure">
+  <img src="assets/pdf_live_demos_clean.png" alt="ESP32-S3 三大核心现场工况实拍与三格裁剪图">
+  <div class="caption"><strong>图 3：ESP32-S3 现场实机三大工况抓拍与实测结果。</strong>青色框为板端实裁区域，下方为板端缩放后的 64×64 灰度输入。工况 1 的 -45° 螺钉与工况 2 的 0° 竖放螺钉均为旧版模型失败角度，新版均以 0.94–0.99 高置信度连续 5 次稳定通过。</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>现场工况（每盘连测 5 次）</th>
+      <th>实际摆放（A / B / C）</th>
+      <th>板端判定状态（A / B / C）</th>
+      <th>置信度范围（A / B / C）</th>
+      <th class="center">整盘结果</th>
+      <th class="num">端到端 P50 / P95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>工况 1：齐全合格</td>
+      <td>垫片 / 螺母 / -45° 螺钉</td>
+      <td>OK / OK / OK</td>
+      <td>0.93–0.96 / 0.98–0.99 / 0.99</td>
+      <td class="center">5/5 TRAY OK</td>
+      <td class="num">1116.9 / 1130.9 ms</td>
+    </tr>
+    <tr>
+      <td>工况 2：B 缺件 + C 竖放</td>
+      <td>垫片 / 空位 / 0° 竖螺钉</td>
+      <td>OK / MISSING / OK</td>
+      <td>0.91–0.97 / 0.992 / 0.94–0.97</td>
+      <td class="center">5/5 TRAY NG</td>
+      <td class="num">1090.2 / 1108.4 ms</td>
+    </tr>
+    <tr>
+      <td>工况 3：A/B 互换错放</td>
+      <td>螺母 / 垫片 / 0° 竖螺钉</td>
+      <td>WRONG / WRONG / OK</td>
+      <td>0.94–0.98 / 0.996 / 0.95–0.96</td>
+      <td class="center">5/5 TRAY NG</td>
+      <td class="num">1116.1 / 1131.2 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>6.4 工程闭环：贴边阴影阈值优化与 121 秒全工况实机演示录像</h3>
+<p>在严格保留上述冻结盲测口径（S39 56/60，固件 SHA-256 前缀 a425c16c）的基础上，针对第七章定位出的 A/C 格透明隔板贴边暗影问题（峰值 39–43 vs 金属零件 100+），我们在不改动 ROI 裁框与模型权重的前提下，将“贴边弱轮廓过滤峰值”由 38 提升至 <strong>55</strong>，生成现场演示优化版固件（SHA-256 前缀 fdf7bea1）。实机烧录复验显示：原 S39 中 4 处 A 格空位误判与 2 处 C 格空位复检全部转为高置信 <code>empty</code>（0.957–0.992），全部 15 个 A/B/C 空位实现一遍检出，且原有 90 张验证集零退化。</p>
+
+<p>随后使用自研录像工具录制了 <strong>121 秒 1280×720 高清实机演示录像（ESP32S3_实机演示录像.mp4）</strong>，同步抓取实时彩色顶视画面与 ESP32-S3 USB 串口原始输出（共 12 次连续 <code>inspect</code>，存档于同名 <code>.log</code> 文件）。录像完整展示了<strong>齐全合格（TRAY OK）、A/B/C 各格缺件、三格全空盘（A/B/C 均 0.992 MISSING，耗时 972 ms）、多格互换错放、缺件与错放混合异常</strong>，以及 2 次低置信度触发 <code>TRAY RECHECK</code>（0.738 / 0.770）的安全拦截表现，<strong>全程零误放行</strong>，端到端双帧延迟稳定在 <strong>0.972–1.136 s</strong>。</p>
+
+<!-- 7 -->
+<h2>七、真实物理环境问题与失败案例深度分析</h2>
+
+<p>在桌面真实硬件上部署视觉模型时，真正决定系统成败的往往不是算力，而是<strong>灯光、金属材质反光、容器阴影和零件姿态</strong>四类现实物理扰动。本项目将实测中遇到的每一类问题均做了定量记录与排查：</p>
+
+<ol>
+  <li><strong>环境灯光与整体亮度偏移</strong>：早期受控实验表明，仅将 24 张验证小图整体增亮 20 个灰度级（0–255），原 CNN INT8 正确数即由 12/24 跌落至 8/24；减暗 20 灰度级则会改判 11 张。通过 P5–P95 对比度拉伸以及后续的 27×27 形态学局部背景差分，显著抑制了缓慢的亮度偏移；但更换灯位或出现强逆光仍会改变阴影分布，因此系统适用前提明确限定在相对固定的漫射桌面照明下。</li>
+  <li><strong>金属零件高光反光与低反差</strong>：不锈钢 M6 垫片、螺母和螺钉具有镜面反光特性，在白色底板与侧光夹角下常出现局部过曝亮斑或灰度接近底板（如早期样本 S23P005、S07P002），导致纯灰度 CNN 难以稳定区分垫片与螺母（S39 金属件仅 40%–58%）。改用显式几何轮廓、同心圆环径向均值（专门刻画垫片大中孔与螺母厚壁差异）及 HOG 梯度特征后，S39 上全部 45 个真实金属件实现了 100% 准确识别。</li>
+  <li><strong>半透明塑料盒隔板贴边阴影（S39 唯一 4 例失败根因）</strong>：半透明十二格零件盒在侧光下会在格壁内侧形成细长暗影。前期 B 格空位曾连续 20 次被上沿阴影触发复检，通过 B 框下移 7 像素并引入“贴边且差分峰值 &lt; 38 忽略”规则后，B 缺件已稳定 20/20 通过。但在完全盲测的独立测试集 S39 中，唯一错判的 4 张（S39P009A、S39P011A、S39P016A、S39P019A）全部是 <strong>A 格为空位</strong>时，右上角塑料隔板的贴边阴影峰值达到了 <strong>39–43</strong>，刚好越过预设阈值 38（另 S39P008C、S39P010C 贴边阴影峰值 39–42 触发低分复检）。如图 4 所示，真实金属零件的差分峰值均在 <strong>100–120</strong>，二者之间存在超过 50 个灰度级的清晰物理间隔。为坚守盲测严谨性，本文保留冻结口径的 56/60 成绩，不事后回溯调参。</li>
+  <li><strong>零件摆放角度敏感性（已根治）</strong>：由于 343 维特征中 324 维属于方向敏感的 HOG，未做旋转增强的旧轮廓模型在现场测试竖放（0°）螺钉时连续 5 次报 UNKNOWN（离线判空 0.723），进一步软件旋转扫描更发现其在 -30°/-45° 时会以 0.898–0.914 高置信度严重误判为螺母。引入 360° 12 角度训练增强后，同一张螺钉图绕 360° 每隔 15° 测试 24 个角度全部 ≥ 0.80 识别为螺钉，S39 螺钉准确率由 9/15 提升至 15/15（100%）。</li>
+</ol>
+
+<div class="figure">
+  <img src="assets/pdf_shadow_clean.png" alt="S39 空位隔板贴边阴影与真实金属螺钉的背景差分灰度对比">
+  <div class="caption"><strong>图 4：S39 独立测试集空位贴边阴影失败案例分析。</strong>上排方框标出算法定位到的区域，下排为背景差分响应图（越深表示与背景灰度差越大）。左侧三张空位中仅在边缘出现极淡的隔板阴影（峰值 39–43），与最右侧真实金属螺钉（峰值 108+）存在显著强度鸿沟。</div>
+</div>
+
+<!-- 8 -->
+<h2>八、总结与后续工程改进建议</h2>
+
+<p>本项目完成了从工位搭建、实拍采集、模型量化对照到端侧算法演进与实机验证的完整闭环，得出三项核心结论：</p>
+<ol>
+  <li><strong>INT8 全整数量化在 MCU 上收益明确</strong>：同权重 CNN 从 FP32 量化至 INT8 后，在 ESP32-S3 上实现体积缩小 57.6%、工作区内存减少 73.7%、三格处理加速 2.86×（1533.0 ms → 535.1 ms），且板端与电脑端分类一致。</li>
+  <li><strong>面向真实物理场景的特征工程与旋转增强至关重要</strong>：小样本和金属反光下纯 CNN 泛化受限（S39 仅 55%–60%）；采用背景差分、轮廓几何/HOG 与 360° 旋转增强的轻量 INT8 方案后，在仅 7.4 KiB 模型体积下将 S39 盲测准确率提升至 <strong>93.3%（金属件 45/45 = 100%）</strong>，三格处理缩短至 <strong>398.7 ms（较 CNN FP32 提速 3.85×）</strong>，并在三大现场实机演示中取得 <strong>15/15</strong> 全胜（端到端 P95 ≤ 1.131 s）。</li>
+  <li><strong>清晰的边界与已验证的工程闭环</strong>：当前残余误差根因已精确定位为半透明高隔板塑料盒的贴边阴影（峰值 39–43），并已通过将贴边弱阴影过滤峰值从 38 提升至 55 完成工程修复验证（121 秒全工况录像实证 A/B/C 缺件、全空盘、错放及混合异常一遍检出，全程零误放行）。后续若进一步补做新一批独立多光照样本与 100 次现场独立摆放验收，即可完全覆盖原手册全部扩展项。</li>
+</ol>
+
+<!-- APPENDIX -->
+<h2>附录：Proposal 第 30 页交接清单与追溯记录</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:19%;">交接维度</th>
+      <th style="width:52%;">项目归档路径与核心标识</th>
+      <th style="width:29%;">核对状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>工位坐标与数据集</td>
+      <td class="mono">firmware/main/roi_config.h · collect_plan.csv · work/formal/available-data/combined.csv · work/formal/s39-eval/s39-contact.png</td>
+      <td>三框冻结；S39 60 张 PGM 完整并逐图核对通过</td>
+    </tr>
+    <tr>
+      <td>模型与量化参数</td>
+      <td class="mono">work/formal/s01-cnn/parts_{fp32,int8}.tflite · work/formal/available-data/combined-shape-rot/parts_shape_int8.tflite</td>
+      <td>CNN 同权重双精度及新轮廓 INT8（SHA-256 前缀 5713738b）均已存档</td>
+    </tr>
+    <tr>
+      <td>源码与烧录固件</td>
+      <td class="mono">firmware/main/{main.cpp,shape_features.cpp,model_data.h} · work/hardware/fixed-roi/frozen-s39-shape-rot.bin (a425c16c) · firmware/parts_tray_shape_int8.bin (fdf7bea1)</td>
+      <td>冻结盲测版（peak=38）与现场优化版（peak=55）双版本均完整存档</td>
+    </tr>
+    <tr>
+      <td>实测日志与演示录像</td>
+      <td class="mono">work/formal/s01-device/metrics.json · work/formal/shape-rot-device/{board.log,metrics.json} · docs/ESP32S3_实机演示录像.{mp4,log} · docs/CIE6053_ESP32S3_小组交付总包.zip</td>
+      <td>100 轮测速、60 图板端一致性、121 秒全工况高清录像与小组交付总包齐备</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

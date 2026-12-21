@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-10",
+  "kind": "planning documents, no trained-model or device measurements",
+  "theoretical_costs": [
+    {
+      "hidden": 128,
+      "parameters": 101770,
+      "macs_per_image": 101632
+    },
+    {
+      "hidden": 32,
+      "parameters": 25450,
+      "macs_per_image": 25408
+    }
+  ],
+  "documents": [
+    {
+      "document": "CIE6053_Project_Proposal.md",
+      "pages": 4,
+      "body_bottom_y": [
+        83.39,
+        141.89,
+        56.89,
+        86.89
+      ],
+      "source_sha256": "162bd031953d350759967821254439b79447a4fb7dd9a48bab62499ad89bc2b1"
+    },
+    {
+      "document": "CIE6053_Result_Template.md",
+      "pages": 1,
+      "body_bottom_y": [
+        52.89
+      ],
+      "source_sha256": "9ba0ed0a4b066c29be642a7a34f65648709b00610bc068572378de2719d8bb68"
+    }
+  ]
+}

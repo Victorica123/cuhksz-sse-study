@@ -1,0 +1,185 @@
+{
+  "seed": 2,
+  "batch_size": 256,
+  "max_epochs": 5,
+  "train_size": 50000,
+  "validation_size": 10000,
+  "test_size": 10000,
+  "batch_shapes": [
+    [
+      256,
+      784
+    ],
+    [
+      256
+    ]
+  ],
+  "runs": [
+    {
+      "config": {
+        "name": "SGD",
+        "lr": 0.1,
+        "momentum": 0.9,
+        "weight_decay": 0
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.44292716121673587,
+          "train_accuracy": 0.87072,
+          "val_loss": 0.2057168766260147,
+          "val_accuracy": 0.9397
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.16788158286094665,
+          "train_accuracy": 0.95104,
+          "val_loss": 0.14739424016475677,
+          "val_accuracy": 0.9561
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.11609304287791253,
+          "train_accuracy": 0.96586,
+          "val_loss": 0.12421668881177902,
+          "val_accuracy": 0.964
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.08938104246735573,
+          "train_accuracy": 0.97364,
+          "val_loss": 0.10841866240501404,
+          "val_accuracy": 0.9689
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.07351576016187668,
+          "train_accuracy": 0.97832,
+          "val_loss": 0.09839810257554055,
+          "val_accuracy": 0.9696
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "train_loss": 0.07351576016187668,
+        "train_accuracy": 0.97832,
+        "val_loss": 0.09839810257554055,
+        "val_accuracy": 0.9696
+      }
+    },
+    {
+      "config": {
+        "name": "Adam",
+        "lr": 0.001,
+        "momentum": 0,
+        "weight_decay": 0
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5823327744483948,
+          "train_accuracy": 0.85526,
+          "val_loss": 0.29720026392936705,
+          "val_accuracy": 0.9151
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.26012874791145324,
+          "train_accuracy": 0.92702,
+          "val_loss": 0.2338383766889572,
+          "val_accuracy": 0.9328
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2005079617547989,
+          "train_accuracy": 0.9437,
+          "val_loss": 0.19127462674379347,
+          "val_accuracy": 0.9476
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1613992961502075,
+          "train_accuracy": 0.95476,
+          "val_loss": 0.1658317222237587,
+          "val_accuracy": 0.9546
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.13528317067861556,
+          "train_accuracy": 0.9614,
+          "val_loss": 0.1457630693078041,
+          "val_accuracy": 0.9595
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "train_loss": 0.13528317067861556,
+        "train_accuracy": 0.9614,
+        "val_loss": 0.1457630693078041,
+        "val_accuracy": 0.9595
+      }
+    },
+    {
+      "config": {
+        "name": "AdamW",
+        "lr": 0.001,
+        "momentum": 0,
+        "weight_decay": 0.01
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5824791584587097,
+          "train_accuracy": 0.85526,
+          "val_loss": 0.2973466742515564,
+          "val_accuracy": 0.9152
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.26028215178489683,
+          "train_accuracy": 0.92698,
+          "val_loss": 0.2341152678489685,
+          "val_accuracy": 0.9327
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.20092035185098647,
+          "train_accuracy": 0.94356,
+          "val_loss": 0.191822132396698,
+          "val_accuracy": 0.9475
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.16180354218959808,
+          "train_accuracy": 0.95458,
+          "val_loss": 0.16601239264011383,
+          "val_accuracy": 0.9545
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.13570643618106842,
+          "train_accuracy": 0.9614,
+          "val_loss": 0.1457354533791542,
+          "val_accuracy": 0.9595
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "train_loss": 0.13570643618106842,
+        "train_accuracy": 0.9614,
+        "val_loss": 0.1457354533791542,
+        "val_accuracy": 0.9595
+      }
+    }
+  ],
+  "selected": {
+    "name": "SGD",
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0
+  },
+  "selected_epochs": 5,
+  "test_accuracy": 0.9754,
+  "test_loss": 0.08402694800943136,
+  "torch_version": "2.15.0+cpu"
+}

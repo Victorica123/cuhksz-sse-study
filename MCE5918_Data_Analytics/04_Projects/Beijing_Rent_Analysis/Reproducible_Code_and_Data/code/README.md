@@ -1,0 +1,21 @@
+# Code and reproduction
+
+Python 3.12. All scripts derive the project root from their own location and can be launched from any working directory. Use `requirements.lock.txt` for the recorded full environment. `requirements.txt` lists the smaller functional dependency set without pinning; the lock is the reproducibility reference.
+
+1. `run_project.py`: rebuild the table directly from archived ZIP, harmonize categories, construct spatial features, run buffered spatial CV, fit fixed models, evaluate transfer/ablation/sensitivities, and write inference, diagnostics, SHAP and figures. Default does not redownload existing sources. `--download` forces fresh network downloads and currently fails at the unavailable Kaggle URL rather than fabricating data.
+2. `audit_supplied_sources.py`: audit the supplied P10 CSV/ZIP consistency and the 430-node OSM collection; refresh the complete source manifest. Current OSM nodes are supplementary because date metadata are absent and station/stop/entrance/construction types are mixed.
+3. `write_reports.py`: generate Chinese Markdown, data dictionary and reported facts from result tables.
+4. `render_reports.py`: render the two Chinese PDFs with embedded SimHei and vector figures. This renderer uses `C:/Windows/Fonts/simhei.ttf`; on another OS replace this explicit font path with an installed Chinese TrueType font. The generic vector embedding helper was reused from the earlier Shenzhen report renderer; no old project imports remain.
+5. Run `paper_figures.py` for column-sized vector charts with readable final-size labels. Compile `reports/course_paper/main.tex` with TeX Live `pdflatex`, running twice or using `latexmk -pdf`. Run from that source directory so relative figure paths resolve. Copy the resulting PDF to `reports/course_paper/北京租房_四页双栏.pdf`. Figures retain vectors.
+6. `build_slides.mjs`: produce 11 main slides for 10 minutes, with 3 minutes for questions. It uses `@oai/artifact-tool` from the Codex bundled Node runtime, not Python presentation libraries. Set `PRESENTATION_SKILL_DIR`, `PRESENTATION_PYTHON` and `RUNTIME_NODE_MODULES` to the installed runtime locations when using a different machine. Link `code/node_modules` to the bundled Node package directory. The linkage and third-party runtime are excluded from the ZIP. The local script renders slides, checks structure/layout/fonts/charts, verifies import, and writes a new final PPTX. The finalizer refuses overwriting an existing file: archive a prior final version before rebuilding.
+7. `validate_project.py`: independent checks for sample conservation, no price leakage, disjoint spatial folds, 100m buffer geometry, saved-model predictions, metric recomputation, row-level identity, raw SHA256, four-page PDF, native chart/notes counts and delivered local links.
+8. `package_project.py`: create a self-contained ZIP from source/data/artifacts/reports/docs, with per-file SHA256 and a checked archive. Excludes node_modules, environment, caches, previews and temporary build logs.
+9. `verify_package.py`: verify the ZIP SHA256, every manifest hash, all Python/JavaScript sources and the LaTeX entry point, and rerun result checks in a separate extracted directory under `tmp/builds/`.
+
+Reports are grouped into `reports/introduction/`, `reports/project/`, `reports/dataset/`, `reports/course_paper/` and `reports/presentation/`. Shared full-report figures stay in `reports/figures/`. Report generators use the same paths. Existing report binaries were moved unchanged; rebuilding documents is optional.
+
+The presentation builder uses `tmp/builds/slides/`, and final-deck previews use `tmp/previews/final_slides/`. Old previews, logs and one-off scripts in other tmp subdirectories are historical work records, not current execution entry points.
+
+All original rental data remain preserved in `data/raw/2022.csv`, `2023.csv` and `beijing-rent-dataset.zip`. The working ZIP named `rent.zip` is byte-identical. The supplied district/OSM JSONs remain in `data/geo/`. These duplicates are intentional source snapshots, not extra independent datasets.
+
+The experiment has a fixed seed and deterministic settings; multi-platform numerical versions can still cause tiny differences. Historical source authenticity, market representativeness and causal claims cannot be established by software checks.

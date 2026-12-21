@@ -1,0 +1,24 @@
+{
+  "source": "user-provided data/geo/beijing_metro_stations.json",
+  "generator": "overpass-merged",
+  "n_nodes": 430,
+  "railway_counts": {
+    "station": 425,
+    "stop": 2,
+    "construction": 2,
+    "subway_entrance": 1
+  },
+  "public_transport_counts": {
+    "station": 425,
+    "": 3,
+    "stop_position": 2
+  },
+  "n_distinct_names": 390,
+  "missing_start_date": 399,
+  "missing_opening_date": 429,
+  "osm3s_metadata_present": false,
+  "decision": "Supplementary current node collection only. No dated historical snapshot; stop positions and station objects mixed. Not substituted into 2022/2023 inference.",
+  "rent_archive_identical": true,
+  "2022.csv_matches_archive": true,
+  "2023.csv_matches_archive": true
+}

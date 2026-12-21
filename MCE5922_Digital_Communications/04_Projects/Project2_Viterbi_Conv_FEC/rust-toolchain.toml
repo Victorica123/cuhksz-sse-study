@@ -1,0 +1,5 @@
+# Pin the course workspace to a rust-analyzer-supported stable toolchain.
+# Students: `rustup update stable` if the editor warns about an outdated rustc.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy", "rust-analyzer"]

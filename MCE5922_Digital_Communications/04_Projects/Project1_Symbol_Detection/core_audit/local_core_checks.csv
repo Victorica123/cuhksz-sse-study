@@ -1,0 +1,5 @@
+constellation,symbols,bits,local_mean_es,local_bit_errors,shifted_local_bit_errors
+bpsk,2,2,1.000000000000000,0,0
+qpsk,4,8,1.000000000000000,0,0
+16qam,16,64,1.000000000000000,0,0
+64qam,64,384,1.000000000000000,0,0

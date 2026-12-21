@@ -1,0 +1,31 @@
+{
+  "raw_n": 8503,
+  "duplicates_removed": 882,
+  "invalid_removed": 0,
+  "clean_n": 7621,
+  "year_n": {
+    "2022": 3437,
+    "2023": 4184
+  },
+  "unique_locations": 3247,
+  "unmatched_district": 0,
+  "station_n": 340,
+  "district_datum_disagreement_n": 435,
+  "source_unit_max_abs_error": 4.997758651370532e-08,
+  "year2023_rent_max": 8000.0,
+  "2022_above_8000_pct": 21.9959266802444,
+  "2023_seen_location_pct": 58.604206500956025,
+  "missing_features": {
+    "log_area": 0,
+    "log_metro": 0,
+    "log_center": 0,
+    "total_floors": 0,
+    "south": 0,
+    "finished": 0,
+    "elevator": 0,
+    "gas": 0,
+    "floor_band": 0,
+    "heating": 0,
+    "district": 0
+  }
+}

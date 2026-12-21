@@ -1,0 +1,4 @@
+-r requirements.txt
+scipy==1.18.1
+h5py==3.16.0
+importlib-resources==7.1.0

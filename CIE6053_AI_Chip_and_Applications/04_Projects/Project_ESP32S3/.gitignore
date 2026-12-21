@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+work/
+artifacts/
+captures/
+manifest.csv
+roi_preview.png
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
